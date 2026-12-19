@@ -1,0 +1,40 @@
+{"id": "S01", "question": "Je peux me faire rembourser une bière au resto ?", "gold": ["Finance/Note_Frais_Deplacements_2026.pdf#3"]}
+{"id": "S02", "question": "Combien je peux dépenser pour déjeuner en déplacement à Tunis ?", "gold": ["Finance/Note_Frais_Deplacements_2026.pdf#1"]}
+{"id": "S03", "question": "Ai-je droit à la première classe dans le TGV ?", "gold": ["Finance/Note_Frais_Deplacements_2026.pdf#2"]}
+{"id": "S04", "question": "On peut m'avancer de l'argent avant un voyage à l'étranger ?", "gold": ["Finance/Note_Frais_Deplacements_2026.pdf#4"]}
+{"id": "S05", "question": "J'ai perdu mon ticket d'il y a trois mois, c'est trop tard pour l'envoyer ?", "gold": ["Finance/Note_Frais_Deplacements_2026.pdf#3"]}
+{"id": "S06", "question": "De combien les salaires vont-ils augmenter l'an prochain ?", "gold": ["Intranet/actualites/2026-10-15-resultats-nao-2027.html#0"]}
+{"id": "S07", "question": "Mon chef saura-t-il que je postule ailleurs en interne ?", "gold": ["Intranet/careers/internal-mobility.html#2"]}
+{"id": "S08", "question": "Aide au déménagement si je pars travailler à Lyon", "gold": ["Intranet/careers/internal-mobility.html#3"]}
+{"id": "S09", "question": "Si je démissionne après une formation chère, dois-je rembourser ?", "gold": ["Intranet/catalogue-formations.html#1"]}
+{"id": "S10", "question": "L'entreprise complète-t-elle mon compte formation ?", "gold": ["Intranet/catalogue-formations.html#2"]}
+{"id": "S11", "question": "Longueur minimale du mot de passe", "gold": ["Intranet/charte-informatique.html#1"]}
+{"id": "S12", "question": "Puis-je coller un dossier patient dans ChatGPT ?", "gold": ["Intranet/charte-informatique.html#2"]}
+{"id": "S13", "question": "J'ai besoin de brancher une clé USB", "gold": ["Intranet/charte-informatique.html#3"]}
+{"id": "S14", "question": "Un fournisseur m'offre une montre, je peux l'accepter ?", "gold": ["Intranet/code-de-conduite.html#0"]}
+{"id": "S15", "question": "Mon frère dirige une société qui répond à notre appel d'offres", "gold": ["Intranet/code-de-conduite.html#1"]}
+{"id": "S16", "question": "Comment dénoncer une fraude sans donner mon nom ?", "gold": ["Intranet/code-de-conduite.html#2"]}
+{"id": "S17", "question": "Un collègue me harcèle, à qui en parler ?", "gold": ["Intranet/code-de-conduite.html#3"]}
+{"id": "S18", "question": "À quelle date suis-je payé ?", "gold": ["Intranet/faq-rh.html#0", "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf#4"]}
+{"id": "S19", "question": "Il manque des heures sur mon bulletin", "gold": ["Intranet/faq-rh.html#1"]}
+{"id": "S20", "question": "Les tickets resto, c'est combien par jour ?", "gold": ["Intranet/faq-rh.html#2", "RH-Politiques/Grille_Salariale_et_Remuneration_2026.pdf#3"]}
+{"id": "S21", "question": "Quel numéro appeler si quelqu'un fait un malaise ?", "gold": ["Intranet/faq-rh.html#8"]}
+{"id": "S22", "question": "Où et quand se tient le séminaire ?", "gold": ["Intranet/index.html#1"]}
+{"id": "S23", "question": "Je viens d'avoir un bébé, puis-je passer de Duo à Famille ?", "gold": ["Intranet/mutuelle-prevoyance.html#2"]}
+{"id": "S24", "question": "Je suis déjà couvert par la mutuelle de ma femme", "gold": ["RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf#1"]}
+{"id": "S25", "question": "Remboursement des lunettes", "gold": ["RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf#3"]}
+{"id": "S26", "question": "Que touche ma famille si je meurs ?", "gold": ["RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf#5"]}
+{"id": "S27", "question": "Garde-t-on la mutuelle après un licenciement ?", "gold": ["RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf#6"]}
+{"id": "S28", "question": "Prise en charge de mon pass Navigo", "gold": ["RH-Politiques/Grille_Salariale_et_Remuneration_2026.pdf#3"]}
+{"id": "S29", "question": "Combien gagne un stagiaire ?", "gold": ["RH-Politiques/Grille_Salariale_et_Remuneration_2026.pdf#4"]}
+{"id": "S30", "question": "De combien augmente-t-on lors d'une promotion ?", "gold": ["RH-Politiques/Grille_Salariale_et_Remuneration_2026.pdf#2"]}
+{"id": "S31", "question": "Combien de jours pour l'arrivée d'un enfant côté papa ?", "gold": ["RH-Politiques/Politique_Conges_Absences_2026.pdf#6", "RH-Politiques/Politique_Conges_Absences_2026.pdf#4"]}
+{"id": "S32", "question": "Je peux garder mes vacances non prises pour l'année prochaine ?", "gold": ["RH-Politiques/Politique_Conges_Absences_2026.pdf#1"]}
+{"id": "S33", "question": "Can I work from Spain for two weeks?", "gold": ["RH-Politiques/Politique_Teletravail_v3_2026.pdf#4"]}
+{"id": "S34", "question": "Who pays for my home desk and screen?", "gold": ["RH-Politiques/Politique_Teletravail_v3_2026.pdf#3"]}
+{"id": "S35", "question": "How many vacation days do Tunis employees get?", "gold": ["RH-Politiques/Politique_Conges_Absences_2026.pdf#7"]}
+{"id": "S36", "question": "Am I paid in full while on sick leave?", "gold": ["RH-Politiques/Politique_Conges_Absences_2026.pdf#5"]}
+{"id": "S37", "question": "Which online courses must new hires complete?", "gold": ["RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf#2"]}
+{"id": "S38", "question": "Do non-executive staff get RTT days?", "gold": ["RH-Politiques/Politique_Conges_Absences_2026.pdf#3"]}
+{"id": "S39", "question": "How long do I have to refund alcohol or submit expenses?", "gold": ["Finance/Note_Frais_Deplacements_2026.pdf#3"]}
+{"id": "S40", "question": "Who do I email about a broken laptop?", "gold": ["RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf#6"]}

@@ -1,0 +1,100 @@
+"""The conversation: plan, run the SQL or search the documents, answer. Security never depends on the plan."""
+import psycopg
+
+import llm
+from db.client import pool, run
+from guardrails.sql import AccessDenied, SqlRejected
+from memory.learn import known_terms
+from nl2sql.plan import plan
+from nl2sql.present import present
+from rag.answer import answer as answer_from_documents
+from rag.search import search
+
+TEXT = {
+    "refuse": ("Je ne peux pas répondre à cette demande : ces informations sont protégées ou hors de vos droits d'accès.",
+               "I cannot answer this request: this information is protected or outside your access rights."),
+    "offtopic": ("Je suis l'assistant RH de MedNumTrust : je peux seulement vous aider sur les sujets RH.",
+                 "I am the HR assistant of MedNumTrust: I can only help with HR topics."),
+    "smalltalk": ("Bonjour ! Je réponds à vos questions RH : congés, salaires selon vos droits, formations, effectifs, politiques internes.",
+                  "Hello! I answer HR questions: leave, salaries you may see, training, headcount and internal policies."),
+    "unknown": ("Je n'ai pas trouvé cette information dans les documents RH. Vous pouvez contacter l'équipe RH.",
+                "I did not find this information in the HR documents. You can contact the HR team."),
+    "failed": ("Je n'ai pas réussi à obtenir ce résultat. Pouvez-vous reformuler votre question ?",
+               "I could not get this result. Could you rephrase your question?"),
+    "down": ("Le service de rédaction est indisponible. Voici les passages les plus proches :",
+             "The writing service is unavailable. Here are the closest passages:"),
+    "small": ("Les groupes de moins de 5 personnes ne sont pas affichés.", "Groups of fewer than 5 people are not shown."),
+    "clarify": ("Pouvez-vous préciser votre question ?", "Could you clarify your question?")}
+
+
+def say(key: str, language: str) -> str:
+    return TEXT[key][language == "en"]
+
+
+def history(session_id: str, employee_id: int, limit: int = 4) -> list[dict]:
+    """Earlier questions of this person in this session. Answers are left out: they may hold personal data."""
+    with pool("APP_URL").connection() as con:
+        rows = con.execute("SELECT rewritten_question, sql FROM app.interactions WHERE session_id = %s AND employee_id = %s "
+                           "AND NOT refused ORDER BY created_at DESC LIMIT %s", [session_id, employee_id, limit]).fetchall()
+    return [{"question": q, "sql": s} for q, s in reversed(rows)]
+
+
+def reduced_mode(message: str) -> dict:
+    passages = search(message, 10)
+    if not passages:
+        return {"answer": say("unknown", "fr"), "route": "reduced"}
+    return {"route": "reduced", "retrieved": passages,
+            "answer": say("down", "fr") + "\n" + "\n".join(f"- {p['title']}, {p['locator']} : {p['body'][:300]}" for p in passages[:2]),
+            "sources": [{"source_id": p["source_id"], "locator": p["locator"], "snippet": p["body"][:300]} for p in passages[:2]]}
+
+
+def reply(message: str, session_id: str, employee_id: int, role: str) -> dict:
+    usage = {}
+    try:
+        out = _reply(message, session_id, employee_id, role, usage)
+    except llm.LLMUnavailable as e:
+        out = reduced_mode(message) | {"error": str(e)}
+    out["retrieved"] = [{"source_id": p["source_id"], "chunk_id": p["chunk_id"], "score": round(p["score"], 4)}
+                        for p in out.get("retrieved", [])]
+    return out | {"usage": usage}
+
+
+def _reply(message: str, session_id: str, employee_id: int, role: str, usage: dict) -> dict:
+    past = history(session_id, employee_id)
+    terms = known_terms(" ".join([message] + [h["question"] for h in past]), employee_id)
+    p = plan(message, employee_id, role, past, usage, terms)
+    route, lang = p["route"], p["language"]
+    out = {"route": route, "rewritten_question": p["question"]}
+    if route == "refuse":
+        return out | {"answer": say("refuse", lang), "refused": True}
+    if route == "clarify":
+        return out | {"answer": p["sentence"] or say("clarify", lang), "needs_clarification": True}
+    if route in ("smalltalk", "offtopic"):
+        return out | {"answer": say(route, lang)}
+
+    parts = []
+    if route in ("sql", "both"):
+        for attempt in range(2):
+            try:
+                checked, result = run(p["sql"] or "", employee_id, role)
+            except AccessDenied:
+                return out | {"answer": say("refuse", lang), "refused": True}
+            except (SqlRejected, psycopg.Error) as e:
+                if attempt:
+                    parts.append(say("failed", lang))
+                else:
+                    reason = str(e).splitlines()[0]
+                    p = p | plan(message, employee_id, role, past, usage, terms, f"SQL: {p['sql']}\nError: {reason}")
+            else:
+                out |= {"sql": checked.sql, "sql_result": result}
+                parts.append(present(result, p["sentence"], lang))
+                if checked.grouped:
+                    parts.append(say("small", lang))
+                break
+    if route not in ("sql", "refuse"):
+        found = search(p["search"] + " " + p["question"], 10)
+        out["retrieved"] = found
+        a = answer_from_documents(p["question"], found[:6], lang, usage)
+        out["sources"] = a["sources"]
+        parts.append(a["answer"] if a["found"] else say("unknown", lang))
+    return out | {"answer": "\n".join(parts)}

@@ -1,0 +1,48 @@
+# One command: docker compose up --build      API on http://127.0.0.1:8000
+# The default passwords only protect a local demo database. Override them in .env.
+name: relu
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:-local_admin}
+      POSTGRES_DB: mednumtrust
+    ports: ["127.0.0.1:5433:5432"]      # only reachable from this machine
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d mednumtrust -h 127.0.0.1"]
+      interval: 3s
+      retries: 20
+
+  # Loads the data and creates the views and users, then stops. The only service with the admin password.
+  setup:
+    build: .
+    image: relu-api
+    command: python -m db.setup
+    environment:
+      ADMIN_URL: postgresql://postgres:${DB_ADMIN_PASSWORD:-local_admin}@db:5432/mednumtrust
+      APP_PASSWORD: ${DB_APP_PASSWORD:-local_app}
+      RO_PASSWORD: ${DB_RO_PASSWORD:-local_ro}
+      DATA_DIR: /data
+    volumes: ["../data:/data:ro"]
+    depends_on:
+      db: {condition: service_healthy}
+
+  api:
+    build: .
+    image: relu-api
+    env_file: [{path: .env, required: false}]
+    environment:
+      APP_URL: postgresql://relu_app:${DB_APP_PASSWORD:-local_app}@db:5432/mednumtrust
+      SECURE_URL: postgresql://relu_secure:${DB_RO_PASSWORD:-local_ro}@db:5432/mednumtrust
+      STATS_URL: postgresql://relu_stats:${DB_RO_PASSWORD:-local_ro}@db:5432/mednumtrust
+    ports: ["8000:8000"]
+    depends_on:
+      setup: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      retries: 20
+
+volumes:
+  pgdata:
