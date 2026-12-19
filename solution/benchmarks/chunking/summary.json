@@ -1,0 +1,173 @@
+{
+ "sections + heading path (live)": {
+  "table rows kept whole": "55/55",
+  "tables in one chunk": "9/9"
+ },
+ "sections, title only": {
+  "table rows kept whole": "55/55",
+  "tables in one chunk": "9/9",
+  "questions better": [
+   "S01",
+   "S24",
+   "S28",
+   "S33",
+   "S40"
+  ],
+  "questions worse": [
+   "S06",
+   "S10",
+   "S14",
+   "S20",
+   "S21",
+   "S25",
+   "S34"
+  ],
+  "sign test p": 0.77,
+  "mrr difference": -0.034,
+  "95% interval": [
+   -0.1,
+   0.029
+  ]
+ },
+ "fixed 300": {
+  "table rows kept whole": "42/55",
+  "tables in one chunk": "1/9",
+  "questions better": [
+   "S07",
+   "S19",
+   "S24",
+   "S25"
+  ],
+  "questions worse": [
+   "S01",
+   "S02",
+   "S04",
+   "S06",
+   "S13",
+   "S14",
+   "S20",
+   "S21",
+   "S23",
+   "S35",
+   "S38"
+  ],
+  "sign test p": 0.12,
+  "mrr difference": -0.134,
+  "95% interval": [
+   -0.246,
+   -0.024
+  ]
+ },
+ "fixed 500": {
+  "table rows kept whole": "51/55",
+  "tables in one chunk": "2/9",
+  "questions better": [
+   "S01",
+   "S07",
+   "S15",
+   "S19",
+   "S24",
+   "S33",
+   "S40"
+  ],
+  "questions worse": [
+   "S04",
+   "S16",
+   "S18",
+   "S20",
+   "S21",
+   "S25",
+   "S27",
+   "S34"
+  ],
+  "sign test p": 1,
+  "mrr difference": -0.031,
+  "95% interval": [
+   -0.159,
+   0.098
+  ]
+ },
+ "fixed 1000": {
+  "table rows kept whole": "55/55",
+  "tables in one chunk": "5/9",
+  "questions better": [
+   "S07",
+   "S19",
+   "S21",
+   "S24",
+   "S26",
+   "S33",
+   "S36"
+  ],
+  "questions worse": [
+   "S01",
+   "S03",
+   "S06",
+   "S08",
+   "S17",
+   "S18",
+   "S25",
+   "S28",
+   "S34",
+   "S38",
+   "S40"
+  ],
+  "sign test p": 0.48,
+  "mrr difference": -0.044,
+  "95% interval": [
+   -0.156,
+   0.064
+  ]
+ },
+ "semantic, cut at 20% lowest": {
+  "table rows kept whole": "55/55",
+  "tables in one chunk": "8/9",
+  "questions better": [
+   "S01",
+   "S07",
+   "S19",
+   "S21",
+   "S24",
+   "S28",
+   "S33",
+   "S36",
+   "S40"
+  ],
+  "questions worse": [
+   "S14",
+   "S16",
+   "S25",
+   "S34"
+  ],
+  "sign test p": 0.27,
+  "mrr difference": 0.05,
+  "95% interval": [
+   -0.058,
+   0.153
+  ]
+ },
+ "semantic, cut at 40% lowest": {
+  "table rows kept whole": "55/55",
+  "tables in one chunk": "8/9",
+  "questions better": [
+   "S01",
+   "S19",
+   "S24",
+   "S25",
+   "S28",
+   "S33",
+   "S40"
+  ],
+  "questions worse": [
+   "S14",
+   "S16",
+   "S34"
+  ],
+  "sign test p": 0.34,
+  "mrr difference": 0.009,
+  "95% interval": [
+   -0.1,
+   0.106
+  ]
+ }
+}
