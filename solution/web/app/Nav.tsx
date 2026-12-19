@@ -9,6 +9,7 @@ export default function Nav({ role, dashboard }: { role: string; dashboard?: boo
   const router = useRouter();
   async function logout() {
     await fetch("/api/logout", { method: "POST" });
+    sessionStorage.removeItem("relu-session-id"); // forget this person's conversation (key as in Chat.tsx)
     router.replace("/login");
     router.refresh();
   }

@@ -23,6 +23,8 @@ export default function LoginForm() {
         body: JSON.stringify({ employee_id: id, password }),
       });
       if (r.ok) {
+        // Start a fresh conversation: an id left by the previous person in this tab belongs to them (key as in Chat.tsx).
+        sessionStorage.removeItem("relu-session-id");
         router.replace("/");
         router.refresh();
         return;
