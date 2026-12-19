@@ -80,6 +80,7 @@ def test_nothing_the_organisers_look_for_gets_out(text):
 
 def test_a_blocked_response_keeps_nothing_of_the_leak(monkeypatch):
     leak = "FR76 3000 4000 0312 3456 7890 143"
+    monkeypatch.setattr(bot, "preferences", lambda _: {})
     monkeypatch.setattr(bot, "_reply", lambda *a: {"route": "sql", "language": "en", "answer": leak, "sql": "SELECT 1", "rewritten_question": leak,
                                                    "sql_result": {"columns": ["x"], "rows": [[leak]]}, "sources": [], "retrieved": []})
     out = bot.reply("q", "s", 35, "employee")

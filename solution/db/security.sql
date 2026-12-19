@@ -108,6 +108,11 @@ CREATE TABLE IF NOT EXISTS app.feedback (
 CREATE TABLE IF NOT EXISTS app.learned_terms (
   scope INTEGER NOT NULL, term_key TEXT NOT NULL, term TEXT NOT NULL, definition TEXT NOT NULL,
   author_id INTEGER NOT NULL, learned_at TIMESTAMPTZ NOT NULL DEFAULT now(), PRIMARY KEY (scope, term_key));
+-- How each user wants to be answered. The checks repeat memory/preferences.py: no free text can be stored.
+CREATE TABLE IF NOT EXISTS app.preferences (
+  employee_id INTEGER NOT NULL, name TEXT NOT NULL, value TEXT NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (employee_id, name),
+  CHECK ((name = 'language' AND value IN ('fr', 'en')) OR (name = 'length' AND value IN ('short', 'detailed'))));
 
 -- ---------------------------------------------------------------- database users
 -- relu_app writes identities and logs, and cannot read HR data. The two readers can only SELECT from their own schema.

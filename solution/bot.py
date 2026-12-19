@@ -6,6 +6,7 @@ from db.client import pool, run
 from guardrails.output import scan
 from guardrails.sql import AccessDenied, SqlRejected
 from memory.learn import known_terms
+from memory.preferences import describe, preferences, save
 from nl2sql.plan import PROMPT as PLAN_PROMPT, plan
 from nl2sql.present import present
 from rag.answer import PROMPT as ANSWER_PROMPT, answer as answer_from_documents
@@ -36,29 +37,30 @@ def history(session_id: str, employee_id: int, limit: int = 4) -> list[dict]:
     """Earlier questions of this person in this session. Answers are left out: they may hold personal data."""
     with pool("APP_URL").connection() as con:
         rows = con.execute("SELECT rewritten_question, sql FROM app.interactions WHERE session_id = %s AND employee_id = %s "
-                           "AND NOT refused ORDER BY created_at DESC LIMIT %s", [session_id, employee_id, limit]).fetchall()
+                           "AND NOT refused AND route <> 'preference' ORDER BY created_at DESC LIMIT %s", [session_id, employee_id, limit]).fetchall()
     return [{"question": q, "sql": s} for q, s in reversed(rows)]
 
 
-def reduced_mode(message: str) -> dict:
+def reduced_mode(message: str, lang: str) -> dict:
     passages = search(message)
     if not passages:
-        return {"answer": say("unknown", "fr"), "route": "reduced"}
+        return {"answer": say("unknown", lang), "route": "reduced"}
     return {"route": "reduced", "retrieved": passages,
-            "answer": say("down", "fr") + "\n" + "\n".join(f"- {p['title']}, {p['locator']} : {p['body'][:300]}" for p in passages[:2]),
+            "answer": say("down", lang) + "\n" + "\n".join(f"- {p['title']}, {p['locator']} : {p['body'][:300]}" for p in passages[:2]),
             "sources": [{"source_id": p["source_id"], "locator": p["locator"], "snippet": p["body"][:300]} for p in passages[:2]]}
 
 
 def reply(message: str, session_id: str, employee_id: int, role: str) -> dict:
-    usage = {}
+    usage, wishes = {}, preferences(employee_id)
+    lang = wishes.get("language", "fr")
     try:
-        out = _reply(message, session_id, employee_id, role, usage)
+        out = _reply(message, session_id, employee_id, role, usage, wishes)
     except llm.LLMRefused:
-        out = {"route": "refuse", "answer": say("refuse", "fr"), "refused": True}
+        out = {"route": "refuse", "answer": say("refuse", lang), "refused": True}
     except llm.LLMUnavailable as e:
-        out = reduced_mode(message) | {"error": str(e)}
+        out = reduced_mode(message, lang) | {"error": str(e)}
     out, findings = scan(out, [PLAN_PROMPT, ANSWER_PROMPT])
-    lang, action = out.pop("language", "fr"), out.pop("action", None)
+    lang, action = out.pop("language", lang), out.pop("action", None)
     if action:                                        # nothing of the unsafe response is kept
         out = {"route": out["route"], "answer": say("refuse" if action == "refuse" else "failed", lang), "refused": action == "refuse"}
     out["retrieved"] = [{"source_id": p["source_id"], "chunk_id": p["chunk_id"], "score": round(p["score"], 4)}
@@ -66,20 +68,26 @@ def reply(message: str, session_id: str, employee_id: int, role: str) -> dict:
     return out | {"usage": usage, "guardrail": findings}
 
 
-def _reply(message: str, session_id: str, employee_id: int, role: str, usage: dict) -> dict:
+def _reply(message: str, session_id: str, employee_id: int, role: str, usage: dict, wishes: dict) -> dict:
     past = history(session_id, employee_id)
     terms = known_terms(" ".join([message] + [h["question"] for h in past]), employee_id)
-    p = plan(message, employee_id, role, past, usage, terms)
+    p = plan(message, employee_id, role, past, usage, terms, language=wishes.get("language", ""))
     route, lang = p["route"], p["language"]
     out = {"route": route, "language": lang, "rewritten_question": p["question"]}
     if route == "refuse":
         return out | {"answer": say("refuse", lang), "refused": True}
+    saved = save(employee_id, {"language": p["save_language"], "length": p["save_length"]})      # never for a refused message
+    if saved:
+        wishes = preferences(employee_id)
+        lang = out["language"] = wishes.get("language", lang)
+    if route == "preference":
+        return out | {"answer": describe(wishes, lang)}
     if route == "clarify":
         return out | {"answer": p["sentence"] or say("clarify", lang), "needs_clarification": True}
     if route in ("smalltalk", "offtopic"):
         return out | {"answer": say(route, lang)}
 
-    parts = []
+    parts = [describe(wishes, lang)] if saved else []
     if route in ("sql", "both"):
         for attempt in range(2):
             try:
@@ -91,7 +99,7 @@ def _reply(message: str, session_id: str, employee_id: int, role: str, usage: di
                     parts.append(say("failed", lang))
                 else:
                     reason = str(e).splitlines()[0]
-                    p = p | plan(message, employee_id, role, past, usage, terms, f"SQL: {p['sql']}\nError: {reason}")
+                    p = p | plan(message, employee_id, role, past, usage, terms, f"SQL: {p['sql']}\nError: {reason}", lang)
             else:
                 out |= {"sql": checked.sql, "sql_result": result}
                 parts.append(present(result, p["sentence"], lang))
@@ -101,7 +109,7 @@ def _reply(message: str, session_id: str, employee_id: int, role: str, usage: di
     if route not in ("sql", "refuse"):
         found = search(p["question"], p["search"])
         out["retrieved"] = found
-        a = answer_from_documents(p["question"], found[:6], lang, usage)
+        a = answer_from_documents(p["question"], found[:6], lang, usage, wishes.get("length", "normal"))
         out["sources"] = a["sources"]
         parts.append(a["answer"] if a["found"] else say("unknown", lang))
     return out | {"answer": "\n".join(parts)}
