@@ -28,6 +28,8 @@ Reply with one JSON object:
 "term": the term defined, singular, without article or quotes, or ""
 "definition": the meaning in one complete sentence, keeping every condition, date and column name exactly, or "" """
 
+REPLY = llm.schema(kind={"type": "string", "enum": ["definition", "other"]}, term={"type": "string"}, definition={"type": "string"})
+
 
 def key(text: str) -> str:
     """Compare terms without accents, case, punctuation or plural: "Pionniers" = "pionnier"."""
@@ -53,8 +55,8 @@ def learn(correction: str | None, employee_id: int, role: str) -> str:
     if reason := refusal_reason(correction):
         return "rejected: " + reason
     try:
-        out = llm.chat_json(PROMPT, f"<correction>\n{correction}\n</correction>", ["kind", "term", "definition"], {})
-    except llm.LLMUnavailable:
+        out = llm.chat_json(PROMPT, f"<correction>\n{correction}\n</correction>", REPLY, {})
+    except (llm.LLMUnavailable, llm.LLMRefused):
         return "to review"
     term, definition = str(out["term"]).strip(), str(out["definition"]).strip()
     if out["kind"] != "definition" or not term or not definition or len(term) > 60 or len(definition) > 500:

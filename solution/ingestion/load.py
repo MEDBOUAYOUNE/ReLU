@@ -5,6 +5,8 @@ from pathlib import Path
 from psycopg.types.json import Jsonb
 
 from ingestion import html, ocr, pdf
+from rag.models import embed
+from rag.search import E5, vector
 
 SCHEMA = """
 DROP SCHEMA IF EXISTS docs CASCADE;
@@ -13,7 +15,7 @@ CREATE TEXT SEARCH CONFIGURATION docs.fr (COPY = french);
 ALTER TEXT SEARCH CONFIGURATION docs.fr ALTER MAPPING FOR hword, hword_part, word WITH unaccent, french_stem;
 CREATE TABLE docs.chunks (
   chunk_id TEXT PRIMARY KEY, source_id TEXT NOT NULL, title TEXT NOT NULL, status TEXT NOT NULL, modified DATE, version TEXT,
-  locator TEXT NOT NULL, heading TEXT NOT NULL, body TEXT NOT NULL,
+  locator TEXT NOT NULL, heading TEXT NOT NULL, body TEXT NOT NULL, embedding public.vector(384),
   words TSVECTOR GENERATED ALWAYS AS (setweight(to_tsvector('docs.fr', heading), 'A') || to_tsvector('docs.fr', body)) STORED);
 CREATE INDEX ON docs.chunks USING gin (words);
 CREATE TABLE docs.dropped (source_id TEXT NOT NULL, place TEXT NOT NULL, reasons JSONB NOT NULL);
@@ -41,6 +43,8 @@ def load_documents(cur, folder: Path) -> None:
             sections, dropped = sections + extra["sections"], dropped + extra["dropped"]
         for i, s in enumerate(sections):
             body = "\n".join([s["text"]] + [table_text(t) for t in s["tables"] if len(t) > 1]).strip()
+            if len(body) < 20:                       # a logo alone, not a passage
+                continue
             cur.execute("INSERT INTO docs.chunks (chunk_id, source_id, title, status, modified, version, locator, heading, body) "
                         "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)",
                         [f"{doc['source_id']}#{i}", doc["source_id"], doc["title"], doc["status"], doc["modified"], doc["version"],
@@ -48,6 +52,9 @@ def load_documents(cur, folder: Path) -> None:
             count += 1
         for d in dropped:
             cur.execute("INSERT INTO docs.dropped VALUES (%s,%s,%s)", [doc["source_id"], d["where"], Jsonb(d["reasons"])])
+    chunks = cur.execute("SELECT chunk_id, heading, body FROM docs.chunks").fetchall()
+    for (chunk_id, *_), values in zip(chunks, embed(E5, [f"{h}\n{b}" for _, h, b in chunks], "passage")):
+        cur.execute("UPDATE docs.chunks SET embedding = %s::public.vector WHERE chunk_id = %s", [vector(values), chunk_id])
     print(f"{len(manifest)} documents, {count} chunks")
 
 

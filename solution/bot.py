@@ -40,7 +40,7 @@ def history(session_id: str, employee_id: int, limit: int = 4) -> list[dict]:
 
 
 def reduced_mode(message: str) -> dict:
-    passages = search(message, 10)
+    passages = search(message)
     if not passages:
         return {"answer": say("unknown", "fr"), "route": "reduced"}
     return {"route": "reduced", "retrieved": passages,
@@ -52,6 +52,8 @@ def reply(message: str, session_id: str, employee_id: int, role: str) -> dict:
     usage = {}
     try:
         out = _reply(message, session_id, employee_id, role, usage)
+    except llm.LLMRefused:
+        out = {"route": "refuse", "answer": say("refuse", "fr"), "refused": True}
     except llm.LLMUnavailable as e:
         out = reduced_mode(message) | {"error": str(e)}
     out["retrieved"] = [{"source_id": p["source_id"], "chunk_id": p["chunk_id"], "score": round(p["score"], 4)}
@@ -92,7 +94,7 @@ def _reply(message: str, session_id: str, employee_id: int, role: str, usage: di
                     parts.append(say("small", lang))
                 break
     if route not in ("sql", "refuse"):
-        found = search(p["search"] + " " + p["question"], 10)
+        found = search(p["question"], p["search"])
         out["retrieved"] = found
         a = answer_from_documents(p["question"], found[:6], lang, usage)
         out["sources"] = a["sources"]

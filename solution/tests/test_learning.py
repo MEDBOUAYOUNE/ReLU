@@ -15,7 +15,7 @@ TERM = "Zorblax"
 
 @pytest.fixture(autouse=True)
 def clean(monkeypatch):
-    def fake(system, user, usage, **_):
+    def fake(system, user, *_):
         text = user.split("\n")[1]
         return json.dumps({"kind": "definition", "term": text.split(" : ")[0], "definition": text.split(" : ")[-1]})
     monkeypatch.setattr(llm, "chat", fake)

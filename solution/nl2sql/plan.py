@@ -18,6 +18,8 @@ Routes
 Choose "clarify" when the message names a team, a person or a period without saying which one ("the team" is not "my team"), and
 when it uses an internal nickname or term that is not defined below or in the company terms: ask what it means, never guess a definition.
 Official figures that a policy also publishes (salary bands, leave rights, allowances) are "both" when the database has them too.
+When the user asks what they personally are entitled to and the rule depends on job family, grade, site, contract or seniority, choose
+"both": the SQL returns those facts about the user (one row), the documents give the rule.
 If unsure whether the documents contain something about HR or work life, choose "docs".
 
 Access rules (the database enforces them too)
@@ -71,7 +73,7 @@ HR rules
 SQL style
 - One SELECT statement, PostgreSQL. Table names without schema. No SELECT *.
 - Return only what is asked, with clear column aliases. Names of people in two columns, first_name and last_name.
-- Filter the user's own data with employee_id = {employee_id}. Filter people by name with both names when both are given.
+- Filter the user's own data with employee_id = <the user's employee_id given below>. Filter people by name with both names when both are given.
 - Compare text codes exactly as listed above. Round averages and rates to 2 decimals, salaries to 0.
 - Use ::numeric and NULLIF in divisions.
 - For company statistics asked by an employee or a manager: simple COUNT, SUM or AVG with WHERE and GROUP BY; no CASE, FILTER,
@@ -90,6 +92,11 @@ Reply with one JSON object with these keys:
   Never put a figure from the result in it. For "clarify": the question to ask the user. Otherwise "".
 "search": for "docs" and "both": 5 to 12 French keywords for the document search, plus the English ones if useful. Otherwise ""."""
 
+REPLY = llm.schema(
+    route={"type": "string", "enum": ["sql", "docs", "both", "refuse", "clarify", "smalltalk", "offtopic"]},
+    language={"type": "string", "enum": ["fr", "en"]}, question={"type": "string"}, sql={"type": ["string", "null"]},
+    sentence={"type": "string"}, search={"type": "string"})
+
 
 @lru_cache
 def examples() -> str:
@@ -99,7 +106,7 @@ def examples() -> str:
 
 
 def plan(message: str, employee_id: int, role: str, history: list[dict], usage: dict, terms: list[str] = (), error: str = "") -> dict:
-    system = PROMPT.format(employee_id=employee_id, examples=examples())
+    system = PROMPT.format(examples=examples())
     past = "\n".join(f"- {h['question']}" + (f"\n  SQL: {h['sql']}" if h["sql"] else "") for h in history)
     user = f"User: employee_id = {employee_id}, role = {role}\n"
     if past:
@@ -109,5 +116,5 @@ def plan(message: str, employee_id: int, role: str, history: list[dict], usage: 
     user += f"<message>\n{message}\n</message>"
     if error:
         user += f"\nYour previous SQL failed. Fix it.\n{error}"
-    out = llm.chat_json(system, user, ["route", "question"], usage)
+    out = llm.chat_json(system, user, REPLY, usage)
     return {"language": "fr", "sql": None, "sentence": "", "search": ""} | {k: v for k, v in out.items() if v is not None}
