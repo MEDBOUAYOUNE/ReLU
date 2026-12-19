@@ -37,3 +37,10 @@ td, th { text-align: left; padding: 4px 6px; border-bottom: 1px solid #eef0f3; }
 .login label { display: block; font-size: 14px; margin-top: 12px; }
 .login input { width: 100%; margin-top: 4px; }
 .login .btn { margin-top: 16px; width: 100%; }
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.sources { display: flex; flex-direction: column; gap: 4px; }
+.sources > span { font-weight: 600; }
+details.source { background: #f1f7f2; border-radius: 6px; padding: 4px 8px; }
+details.source summary { cursor: pointer; color: #2b5a3a; }
+details.source p { margin: 6px 0 2px; font-size: 13px; color: var(--ink); white-space: pre-wrap; }
+.group-note { font-size: 13px; color: var(--muted); margin: 6px 0; }

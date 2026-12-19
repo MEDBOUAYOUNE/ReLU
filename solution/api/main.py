@@ -18,6 +18,8 @@ from psycopg.types.json import Jsonb
 
 from api import auth
 from api.auth import Who
+from api.fairness import fairness
+from api.history import history
 from api.radar import radar
 from api.stats import stats
 from bot import reply
@@ -54,6 +56,11 @@ class FeedbackIn(BaseModel):
 class LoginIn(BaseModel):
     employee_id: int = Field(ge=1, le=100000)
     password: str = Field(min_length=1, max_length=200)
+
+
+class HistoryIn(BaseModel):
+    session_id: SessionId
+    employee_id: int = Field(ge=1, le=100000)
 
 
 class TokenIn(BaseModel):
@@ -176,3 +183,15 @@ def internal_stats(x_internal_token: str | None = Header(default=None), x_intern
 def internal_radar(x_internal_token: str | None = Header(default=None), x_internal_user: int | None = Header(default=None)) -> list:
     _require_hr(x_internal_token, x_internal_user)
     return radar()
+
+
+@app.post("/internal/history")
+def internal_history(req: HistoryIn, x_internal_token: str | None = Header(default=None)) -> list:
+    _internal(x_internal_token)
+    return history(req.session_id, req.employee_id)
+
+
+@app.get("/internal/fairness")
+def internal_fairness(x_internal_token: str | None = Header(default=None), x_internal_user: int | None = Header(default=None)) -> dict:
+    _require_hr(x_internal_token, x_internal_user)
+    return fairness()

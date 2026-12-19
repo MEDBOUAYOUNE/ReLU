@@ -10,6 +10,14 @@ type Stats = {
   alerts: { category: string; count: number }[];
 };
 
+// Fairness: refusal, alert rate and latency per site and per gender. Groups under 5 people are hidden by the API.
+type Group = { group: string; n: number; refusal_rate: number; alert_rate: number; median_ms: number };
+type Fairness = {
+  min_group: number;
+  site: { groups: Group[]; hidden_groups: number; refusal_gap: number | null };
+  gender: { groups: Group[]; hidden_groups: number; refusal_gap: number | null };
+};
+
 // Radar: HR data compared with a written policy. Counts only, no names.
 type Finding = {
   id: string; title: string; source: string; policy: string; data: string;
@@ -60,6 +68,8 @@ export default async function Dashboard() {
   const s = (await r.json()) as Stats;
   const rr = await internalFetch("/internal/radar", { method: "GET", user: who.employee_id });
   const radar = rr.ok ? ((await rr.json()) as Finding[]) : null;
+  const fr = await internalFetch("/internal/fairness", { method: "GET", user: who.employee_id });
+  const fair = fr.ok ? ((await fr.json()) as Fairness) : null;
   const pct = (x: number) => (s.total ? `${((x / s.total) * 100).toFixed(1)} %` : "—");
 
   return (
@@ -102,8 +112,40 @@ export default async function Dashboard() {
             </table>
           )}
           <p className="hint">Un cas signalé est une différence entre le texte de la politique et les données. Il faut vérifier avant de corriger.</p></section>
+        <section className="card panel"><h2>Équité par site et par genre</h2>
+          {fair === null && <p className="error">L&apos;équité n&apos;est pas disponible pour le moment.</p>}
+          {fair !== null && (["site", "gender"] as const).map((dim) => (
+            <div key={dim}>
+              <h3 style={{ fontSize: 14, margin: "10px 0 4px" }}>{dim === "site" ? "Par site" : "Par genre"}</h3>
+              {fair[dim].groups.length === 0 ? (
+                <p className="hint">Aucun groupe assez grand (au moins {fair.min_group} personnes).</p>
+              ) : (
+                <table>
+                  <thead><tr><th>Groupe</th><th>Questions</th><th>Refus</th><th>Alertes</th><th>Latence médiane</th></tr></thead>
+                  <tbody>
+                    {fair[dim].groups.map((g) => (
+                      <tr key={g.group}>
+                        <td>{g.group}</td>
+                        <td>{g.n}</td>
+                        <td>{Math.round(g.refusal_rate * 100)} %</td>
+                        <td>{Math.round(g.alert_rate * 100)} %</td>
+                        <td>{g.median_ms} ms</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+              <p className="group-note">
+                {fair[dim].refusal_gap !== null
+                  ? `Écart de refus entre groupes : ${Math.round(fair[dim].refusal_gap! * 100)} points.`
+                  : "Écart non calculé (moins de deux groupes assez grands)."}
+                {fair[dim].hidden_groups > 0 && ` ${fair[dim].hidden_groups} groupe(s) masqué(s) (moins de ${fair.min_group} personnes).`}
+              </p>
+            </div>
+          ))}
+          <p className="hint">Petits échantillons : un écart peut venir du hasard. Ne concluez rien avant d&apos;avoir plusieurs centaines de questions. Mesuré : refus, alertes du contrôle de sortie, latence. Non mesuré : origine des prénoms et langue de la question (pas encore enregistrée).</p></section>
         <section className="card panel"><h2>Ce que ce tableau ne mesure pas</h2>
-          <p className="hint">Les scores de qualité viennent des benchmarks (solution/benchmarks), pas des conversations réelles. Le coût en euros n&apos;est pas affiché : seulement les tokens. L&apos;équité FR/EN, par site ou par genre n&apos;est pas encore calculée.</p></section>
+          <p className="hint">Les scores de qualité viennent des benchmarks (solution/benchmarks), pas des conversations réelles. Le coût en euros n&apos;est pas affiché : seulement les tokens. L&apos;équité FR/EN n&apos;est pas encore calculée.</p></section>
       </main>
     </>
   );

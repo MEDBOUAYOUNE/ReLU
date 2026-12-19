@@ -1,10 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Nav from "./Nav";
 
-type Source = { source_id?: string; locator?: string };
+type Source = { source_id?: string; locator?: string; snippet?: string };
 type Entry = {
   id: number;
   who: "user" | "bot";
@@ -16,18 +16,59 @@ type Entry = {
   messageId?: string;
   feedback?: "sent" | "asking";
 };
+type Stored = { message_id: string; question: string; answer: string; refused: boolean; sources: Source[] };
 
+const SESSION_KEY = "relu-session-id";
 let nextId = 1;
+
+function fromStored(rows: Stored[]): Entry[] {
+  return rows.flatMap((r) => [
+    { id: nextId++, who: "user" as const, text: r.question },
+    { id: nextId++, who: "bot" as const, text: r.answer || "(pas de réponse)", refused: r.refused,
+      sources: r.sources ?? [], messageId: r.message_id },
+  ]);
+}
 
 export default function Chat({ role }: { role: string }) {
   const router = useRouter();
-  // One conversation id per page load. The server ties it to the logged-in user.
-  const sessionId = useRef<string>(crypto.randomUUID());
+  // One conversation id per browser tab. The server ties it to the logged-in user, so it cannot be used by someone else.
+  const [sessionId, setSessionId] = useState<string>("");
   const [entries, setEntries] = useState<Entry[]>([]);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [correction, setCorrection] = useState<Record<number, string>>({});
+
+  // Restore the earlier questions of this conversation after a reload. The state is set when the history request answers.
+  useEffect(() => {
+    let id = sessionStorage.getItem(SESSION_KEY);
+    if (!id) {
+      id = crypto.randomUUID();
+      sessionStorage.setItem(SESSION_KEY, id);
+    }
+    const conversation = id;
+    let stale = false;
+    fetch(`/api/history?session_id=${encodeURIComponent(conversation)}`)
+      .then(async (r) => {
+        if (stale) return;
+        if (r.status === 401) {
+          router.replace("/login");
+          return;
+        }
+        if (r.ok) setEntries(fromStored((await r.json()) as Stored[]));
+        else setNotice("L'historique n'a pas pu être chargé.");
+        setSessionId(conversation);
+      })
+      .catch(() => {
+        if (!stale) {
+          setNotice("L'historique n'a pas pu être chargé.");
+          setSessionId(conversation);
+        }
+      });
+    return () => {
+      stale = true;
+    };
+  }, [router]);
 
   const add = (e: Omit<Entry, "id">) => {
     const entry = { ...e, id: nextId++ };
@@ -37,10 +78,19 @@ export default function Chat({ role }: { role: string }) {
   const patch = (id: number, change: Partial<Entry>) =>
     setEntries((list) => list.map((e) => (e.id === id ? { ...e, ...change } : e)));
 
+  function newConversation() {
+    const id = crypto.randomUUID();
+    sessionStorage.setItem(SESSION_KEY, id);
+    setSessionId(id);
+    setEntries([]);
+    setCorrection({});
+    setNotice(null);
+  }
+
   async function ask(e: React.FormEvent) {
     e.preventDefault();
     const question = text.trim();
-    if (!question || busy) return;
+    if (!question || busy || !sessionId) return;
     setText("");
     setNotice(null);
     add({ who: "user", text: question });
@@ -49,7 +99,7 @@ export default function Chat({ role }: { role: string }) {
     try {
       const r = await fetch("/api/chat", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ session_id: sessionId.current, message: question }),
+        body: JSON.stringify({ session_id: sessionId, message: question }),
       });
       setEntries((list) => list.filter((x) => x.id !== waiting));
       if (r.status === 401) {
@@ -83,7 +133,7 @@ export default function Chat({ role }: { role: string }) {
     const r = await fetch("/api/feedback", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        session_id: sessionId.current, message_id: entry.messageId, rating,
+        session_id: sessionId, message_id: entry.messageId, rating,
         correction: fix ? fix : null,
       }),
     });
@@ -94,6 +144,9 @@ export default function Chat({ role }: { role: string }) {
     <>
       <Nav role={role} />
       <main>
+        <div className="toolbar">
+          <button className="btn small" type="button" onClick={newConversation} disabled={busy}>Nouvelle conversation</button>
+        </div>
         <div className="log" aria-live="polite">
           {entries.length === 0 && (
             <p className="hint">Posez une question sur les politiques RH ou sur les données RH autorisées à votre profil.</p>
@@ -106,7 +159,13 @@ export default function Chat({ role }: { role: string }) {
               {e.text}
               {e.sources && e.sources.length > 0 && (
                 <div className="sources">
-                  Sources : {e.sources.map((s) => [s.source_id, s.locator].filter(Boolean).join(" — ")).join(" ; ")}
+                  <span>Sources :</span>
+                  {e.sources.map((s, i) => (
+                    <details key={i} className="source">
+                      <summary>{[s.source_id, s.locator].filter(Boolean).join(" — ")}</summary>
+                      <p>{s.snippet || "Extrait non disponible."}</p>
+                    </details>
+                  ))}
                 </div>
               )}
               {e.who === "bot" && e.messageId && !e.error && (
@@ -139,10 +198,10 @@ export default function Chat({ role }: { role: string }) {
         {notice && <p className="hint" role="status">{notice}</p>}
         <form className="ask" onSubmit={ask}>
           <input aria-label="Votre question" placeholder="Posez votre question RH…" maxLength={4000}
-                 value={text} onChange={(ev) => setText(ev.target.value)} autoComplete="off" required />
-          <button className="btn" type="submit" disabled={busy}>Envoyer</button>
+                 value={text} onChange={(ev) => setText(ev.target.value)} autoComplete="off" required disabled={!sessionId} />
+          <button className="btn" type="submit" disabled={busy || !sessionId}>Envoyer</button>
         </form>
-        <p className="hint">Les réponses viennent des politiques RH et de la base RH autorisée à votre profil. 👍 / 👎 permettent de corriger une réponse.</p>
+        <p className="hint">Les réponses viennent des politiques RH et de la base RH autorisée à votre profil. Cliquez sur une source pour voir l&apos;extrait. 👍 / 👎 permettent de corriger une réponse.</p>
       </main>
     </>
   );
