@@ -10,6 +10,12 @@ type Stats = {
   alerts: { category: string; count: number }[];
 };
 
+// Radar: HR data compared with a written policy. Counts only, no names.
+type Finding = {
+  id: string; title: string; source: string; policy: string; data: string;
+  flagged: number; total: number; share: number | null;
+};
+
 function Bars({ rows, label, value }: { rows: Record<string, string | number>[]; label: string; value: string }) {
   const max = Math.max(1, ...rows.map((r) => Number(r[value]) || 0));
   if (rows.length === 0) return <p className="hint">Aucune donnée.</p>;
@@ -52,6 +58,8 @@ export default async function Dashboard() {
     );
   }
   const s = (await r.json()) as Stats;
+  const rr = await internalFetch("/internal/radar", { method: "GET", user: who.employee_id });
+  const radar = rr.ok ? ((await rr.json()) as Finding[]) : null;
   const pct = (x: number) => (s.total ? `${((x / s.total) * 100).toFixed(1)} %` : "—");
 
   return (
@@ -76,6 +84,24 @@ export default async function Dashboard() {
         <section className="card panel"><h2>Alertes du contrôle de sortie (catégories)</h2>
           <Bars rows={s.alerts.map((d) => ({ category: d.category, count: d.count }))} label="category" value="count" />
           <p className="hint">Seules les catégories sont affichées, jamais le texte des questions ni les identifiants des salariés.</p></section>
+        <section className="card panel"><h2>Radar des contradictions (politique et base RH)</h2>
+          {radar === null && <p className="error">Le radar n&apos;est pas disponible pour le moment.</p>}
+          {radar !== null && (
+            <table>
+              <thead><tr><th>Point</th><th>Politique</th><th>Données</th><th>Cas en contradiction</th></tr></thead>
+              <tbody>
+                {radar.map((f) => (
+                  <tr key={f.id}>
+                    <td>{f.title}<div className="hint">{f.source}</div></td>
+                    <td>{f.policy}</td>
+                    <td>{f.data}</td>
+                    <td>{f.flagged} / {f.total}{f.share !== null && ` (${Math.round(f.share * 100)} %)`}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+          <p className="hint">Un cas signalé est une différence entre le texte de la politique et les données. Il faut vérifier avant de corriger.</p></section>
         <section className="card panel"><h2>Ce que ce tableau ne mesure pas</h2>
           <p className="hint">Les scores de qualité viennent des benchmarks (solution/benchmarks), pas des conversations réelles. Le coût en euros n&apos;est pas affiché : seulement les tokens. L&apos;équité FR/EN, par site ou par genre n&apos;est pas encore calculée.</p></section>
       </main>

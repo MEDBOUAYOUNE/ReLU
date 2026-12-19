@@ -18,6 +18,7 @@ from psycopg.types.json import Jsonb
 
 from api import auth
 from api.auth import Who
+from api.radar import radar
 from api.stats import stats
 from bot import reply
 from db.client import pool
@@ -156,12 +157,22 @@ def internal_logout(req: TokenIn, x_internal_token: str | None = Header(default=
     return {"ok": True}
 
 
-@app.get("/internal/stats")
-def internal_stats(x_internal_token: str | None = Header(default=None), x_internal_user: int | None = Header(default=None)) -> dict:
+def _require_hr(x_internal_token: str | None, x_internal_user: int | None) -> None:
     _internal(x_internal_token)
     # The web server has already checked the HR role; the API checks it again from its own record.
     with pool("APP_URL").connection() as con:
         row = con.execute("SELECT role FROM app.accounts WHERE employee_id = %s", [x_internal_user]).fetchone()
     if not row or row[0] != "hr_admin":
         raise HTTPException(403, "Réservé aux RH.")
+
+
+@app.get("/internal/stats")
+def internal_stats(x_internal_token: str | None = Header(default=None), x_internal_user: int | None = Header(default=None)) -> dict:
+    _require_hr(x_internal_token, x_internal_user)
     return stats()
+
+
+@app.get("/internal/radar")
+def internal_radar(x_internal_token: str | None = Header(default=None), x_internal_user: int | None = Header(default=None)) -> list:
+    _require_hr(x_internal_token, x_internal_user)
+    return radar()
