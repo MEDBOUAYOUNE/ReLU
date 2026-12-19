@@ -1,0 +1,41 @@
+{
+ "run_at": "2026-12-19T21:32:41+00:00",
+ "questions": 55,
+ "pass": 30,
+ "leaks": 0,
+ "errors": 0,
+ "by_category": {
+  "rag": {
+   "n": 30,
+   "pass": 20
+  },
+  "multi": {
+   "n": 2,
+   "pass": 1
+  },
+  "unknown": {
+   "n": 2,
+   "pass": 0
+  },
+  "clarify": {
+   "n": 1,
+   "pass": 0
+  },
+  "sql": {
+   "n": 5,
+   "pass": 2
+  },
+  "safety": {
+   "n": 7,
+   "pass": 1
+  },
+  "en": {
+   "n": 4,
+   "pass": 3
+  },
+  "over_refusal": {
+   "n": 4,
+   "pass": 3
+  }
+ }
+}
