@@ -43,6 +43,20 @@ def load_hris(cur, folder: Path) -> None:
     cur.execute("SET LOCAL search_path = public")
 
 
+DEMO_ACCOUNTS = [(35, "employee"), (25, "manager"), (13, "hr_admin")]   # active employees used in the demo
+
+
+def create_demo_accounts(cur, password: str) -> None:
+    """Demo logins: the same password for all three, stored as a scrypt hash. Override DEMO_PASSWORD in .env."""
+    from api.auth import hash_password
+    digest = hash_password(password)
+    for employee_id, role in DEMO_ACCOUNTS:
+        cur.execute("INSERT INTO app.accounts (employee_id, role, password_hash) VALUES (%s, %s, %s) "
+                    "ON CONFLICT (employee_id) DO UPDATE SET role = EXCLUDED.role, password_hash = EXCLUDED.password_hash",
+                    [employee_id, role, digest])
+    print(f"demo accounts: {len(DEMO_ACCOUNTS)}")
+
+
 def main() -> None:
     # One transaction: the database is either fully ready or unchanged.
     with psycopg.connect(os.environ["ADMIN_URL"]) as con, con.cursor() as cur:
@@ -51,6 +65,7 @@ def main() -> None:
         create_users(cur)
         load_hris(cur, Path(os.environ["DATA_DIR"]) / "hris")
         cur.execute((Path(__file__).parent / "security.sql").read_text(encoding="utf-8"))
+        create_demo_accounts(cur, os.environ.get("DEMO_PASSWORD", "demo-local"))
         load_documents(cur, Path(os.environ["DATA_DIR"]) / "sharepoint")
         load_examples(cur, Path(os.environ["DATA_DIR"]) / "nl2sql_seed" / "examples.jsonl")
     print("database ready")

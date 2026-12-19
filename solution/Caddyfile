@@ -1,0 +1,12 @@
+# The only public port (8000). The jury's contract routes go to the API; everything else goes to the web app.
+# /internal/* is never routed, so the login and statistics endpoints are reachable only inside Docker.
+:8000 {
+	@contract path /chat /feedback /health
+	handle @contract {
+		reverse_proxy api:8000
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+	header -Server
+}

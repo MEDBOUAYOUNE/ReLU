@@ -113,6 +113,14 @@ CREATE TABLE IF NOT EXISTS app.preferences (
   employee_id INTEGER NOT NULL, name TEXT NOT NULL, value TEXT NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   PRIMARY KEY (employee_id, name),
   CHECK ((name = 'language' AND value IN ('fr', 'en')) OR (name = 'length' AND value IN ('short', 'detailed'))));
+-- Login accounts. The role is set here by HR, never taken from a request. Passwords are stored as scrypt hashes only.
+CREATE TABLE IF NOT EXISTS app.accounts (
+  employee_id INTEGER PRIMARY KEY, role TEXT NOT NULL CHECK (role IN ('employee', 'manager', 'hr_admin')),
+  password_hash TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now());
+-- Login sessions. Only a hash of the token is stored, so a copy of the table cannot be used to log in.
+CREATE TABLE IF NOT EXISTS app.sessions (
+  token_hash TEXT PRIMARY KEY, employee_id INTEGER NOT NULL, role TEXT NOT NULL,
+  expires_at TIMESTAMPTZ NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now());
 
 -- ---------------------------------------------------------------- database users
 -- relu_app writes identities and logs, and cannot read HR data. The two readers can only SELECT from their own schema.

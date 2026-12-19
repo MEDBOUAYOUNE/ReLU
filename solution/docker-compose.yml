@@ -1,4 +1,4 @@
-# One command: docker compose up --build      API on http://127.0.0.1:8000
+# One command: docker compose up --build      App and API on http://127.0.0.1:8000 (proxy)
 # The default passwords only protect a local demo database. Override them in .env.
 name: relu
 services:
@@ -24,6 +24,7 @@ services:
       APP_PASSWORD: ${DB_APP_PASSWORD:-local_app}
       RO_PASSWORD: ${DB_RO_PASSWORD:-local_ro}
       DATA_DIR: /data
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-demo-local}   # demo logins only; set your own in .env
     volumes: ["../data:/data:ro"]
     depends_on:
       db: {condition: service_healthy}
@@ -36,13 +37,32 @@ services:
       APP_URL: postgresql://relu_app:${DB_APP_PASSWORD:-local_app}@db:5432/mednumtrust
       SECURE_URL: postgresql://relu_secure:${DB_RO_PASSWORD:-local_ro}@db:5432/mednumtrust
       STATS_URL: postgresql://relu_stats:${DB_RO_PASSWORD:-local_ro}@db:5432/mednumtrust
-    ports: ["8000:8000"]
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-local-internal-token}
+    expose: ["8000"]                    # not published: the proxy below is the only public door
     depends_on:
       setup: {condition: service_completed_successfully}
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health')"]
       interval: 5s
       retries: 20
+
+  web:
+    build: ./web
+    environment:
+      API_URL: http://api:8000
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-local-internal-token}
+      SECURE_COOKIES: ${SECURE_COOKIES:-0}     # set to 1 when served over HTTPS
+    expose: ["3000"]
+    depends_on:
+      api: {condition: service_healthy}
+
+  proxy:
+    image: caddy:2-alpine
+    ports: ["8000:8000"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro"]
+    depends_on:
+      api: {condition: service_healthy}
+      web: {condition: service_started}
 
 volumes:
   pgdata:
