@@ -50,7 +50,8 @@ employees(employee_id, employee_code, first_name, last_name, work_email, gender,
 salaries(salary_id, employee_id, effective_date, base_salary, bonus_target_pct, change_reason)  -- history, gross annual EUR
   -- change_reason hire, annual_review, promotion, adjustment
 current_salaries(employee_id, effective_date, base_salary, bonus_target_pct)  -- one row per employee: the salary in force today
-leave_types(leave_type_code, label, paid)  -- CP paid leave, RTT, MAL sick, MAT, PAT, SS unpaid, FAM family event
+leave_types(leave_type_code, label, paid)  -- label is French, only for display: filter with leave_type_code, no join needed
+  -- leave_type_code 'CP' (paid leave, vacation), 'RTT', 'MAL' (sick), 'MAT', 'PAT', 'SS' (unpaid), 'FAM' (family event)
 leave_requests(request_id, employee_id, leave_type_code, start_date, end_date, working_days, status, approver_id, created_at)
   -- status approved, pending, rejected, cancelled
 leave_balances(employee_id, year, leave_type_code, accrued_days, taken_days, carried_over_days)

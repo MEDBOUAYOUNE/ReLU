@@ -66,6 +66,15 @@ def test_limit_and_reference_date():
     assert rows("SELECT DISTINCT CURRENT_DATE FROM sites", EMPLOYEE) == [["2026-12-01"]]
 
 
+@pytest.mark.parametrize("test", ["t.label = 'CP paid leave'", "t.label ILIKE '%paid%'", "LOWER(t.label) IN ('rtt')"])
+def test_leave_types_are_filtered_by_code(test):
+    query = ("SELECT t.label, b.taken_days FROM leave_balances b JOIN leave_types t ON t.leave_type_code = b.leave_type_code "
+             "WHERE b.employee_id = 60 AND b.year = 2026 AND {}")
+    with pytest.raises(SqlRejected, match="leave_type_code"):
+        check(query.format(test), *EMPLOYEE)
+    assert rows(query.format("t.leave_type_code = 'CP'"), EMPLOYEE)[0][0] == "Congés payés"       # showing the name is fine
+
+
 # ------------------------------------------------------------------ the database, without the validator
 @pytest.mark.parametrize("user", ROLES)
 @pytest.mark.parametrize("mode", ["secure", "stats"])

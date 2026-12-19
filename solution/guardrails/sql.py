@@ -57,6 +57,7 @@ def check(sql: str, employee_id: int, role: str) -> Checked:
         raise SqlRejected("exactly one statement is allowed")
     tree = statements[0]
     _check_allowlist(tree)
+    _check_leave_filter(tree)
     _freeze_today(tree)
     try:
         root = build_scope(tree)
@@ -114,6 +115,15 @@ def _check_allowlist(tree: exp.Expression) -> None:
         name = func.name if isinstance(func, exp.Anonymous) else func.sql_name()
         if name.upper() not in FUNCTIONS and not isinstance(func, (exp.CurrentDate, exp.CurrentTimestamp)):
             raise SqlRejected(f"function not allowed: {name}")
+
+
+def _check_leave_filter(tree: exp.Expression) -> None:
+    """A leave type searched by its name finds nothing when the name is guessed, and the user would read "no result"."""
+    if not any(t.name.lower() == "leave_types" for t in tree.find_all(exp.Table)):
+        return
+    for test in tree.find_all(exp.EQ, exp.NEQ, exp.In, exp.Like, exp.ILike):
+        if test.find(exp.Literal) and any(c.name.lower() == "label" for c in test.find_all(exp.Column)):
+            raise SqlRejected("filter leave types with leave_type_code ('CP', 'RTT', 'MAL', 'MAT', 'PAT', 'SS', 'FAM'), not with label")
 
 
 def _freeze_today(tree: exp.Expression) -> None:
