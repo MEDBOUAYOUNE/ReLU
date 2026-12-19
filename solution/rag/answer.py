@@ -15,9 +15,15 @@ PROMPT = """You answer HR questions for employees of MedNumTrust, using ONLY the
   about that one and ignore the facts. Seniority is the time in the company: never say since when the user holds the current job.
 - {length}
 - Write in {language}.
-Reply with one JSON object: {{"found": true or false, "answer": "...", "used": [numbers of the passages you relied on]}}"""
+Reply with one JSON object: {{"reason": "...", "found": true or false, "answer": "...", "used": [numbers of the passages you relied on]}}
+"reason" is written first and never shown: at most 30 words. When the rule has categories or limits, compare the user's fact with them and
+conclude which value applies, e.g. "G4 is not in G1-G3, so the general value". Otherwise leave it empty. "answer" must agree with it and open
+with that conclusion: never "yes" when a condition is not met. "found" is true as soon as a passage gives the rule, even if a fact about the
+user is missing (e.g. since when they hold their job, or whether they are under an improvement plan): then give the rule that applies to
+them and its conditions, without saying what you do not know or cannot check."""
 
-REPLY = llm.schema(found={"type": "boolean"}, answer={"type": "string"}, used={"type": "array", "items": {"type": "integer"}})
+# The order matters: the model compares first, then writes the value. Without "reason" it sometimes began with the value of another category.
+REPLY = llm.schema(reason={"type": "string"}, found={"type": "boolean"}, answer={"type": "string"}, used={"type": "array", "items": {"type": "integer"}})
 
 LENGTH = {"normal": "Be short: one to four sentences.", "short": "One sentence, two at most, but keep every figure and condition asked for.",
           "detailed": "Explain in up to eight sentences, with the conditions, exceptions and steps found in the passages."}

@@ -102,7 +102,8 @@ Reply with one JSON object with these keys:
 "sentence": for "sql" and "both": one sentence introducing the result, written in "language". If the result is one row, put each
   column in braces, e.g. "L'entreprise compte {{headcount}} salariés actifs." Otherwise a title such as "Effectif par site :".
   Never put a figure from the result in it. For "clarify": the question to ask the user. Otherwise "".
-"search": for "docs" and "both": 5 to 12 French keywords for the document search, plus the English ones if useful. Otherwise ""."""
+"search": for "docs" and "both": 5 to 12 French keywords for the document search, then always 3 to 6 English ones: some documents
+  exist only in English. Otherwise ""."""
 
 REPLY = llm.schema(
     route={"type": "string", "enum": ["sql", "docs", "both", "refuse", "clarify", "preference", "smalltalk", "offtopic"]},

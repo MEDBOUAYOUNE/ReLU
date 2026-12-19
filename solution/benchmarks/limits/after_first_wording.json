@@ -1,0 +1,3374 @@
+[
+ {
+  "run": 0,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 41,
+  "who": "G4",
+  "question": "Au bout de combien de temps dans mon poste ai-je le droit de changer de poste en interne ?",
+  "answer": "Vous pouvez postuler à un poste interne après 18 mois dans votre poste actuel, car votre grade G4 n'est pas concerné par la règle de 12 mois réservée aux grades G1-G3. Les salariés sous plan d'amélioration des performances ne sont pas éligibles.",
+  "ms": 10248,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 0,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 208,
+  "who": "G3, Tunis",
+  "question": "Quand pourrai-je candidater à un poste interne ?",
+  "answer": "En tant que salariée ou salarié de grade G3, vous pouvez candidater à un poste interne après 12 mois dans votre poste actuel. Vous ne devez pas faire l'objet d'un plan d'amélioration de la performance. Je ne connais pas la date de début de votre poste actuel, donc vérifiez à partir de quand vous l'occupez pour savoir si la condition est remplie.",
+  "ms": 7993,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 0,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 95,
+  "who": "G4",
+  "question": "How long must I stay in my current position before applying for another job in the company?",
+  "answer": "You must have spent at least 18 months in your current role before applying for an internal position, since the 12-month period only applies to G1-G3 grades. Employees under a performance improvement plan are not eligible.",
+  "ms": 10464,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 0,
+  "set": "tune",
+  "kind": "insurance",
+  "employee": 190,
+  "who": "G2",
+  "question": "Quelle part de ma cotisation prévoyance l'employeur paie-t-il ?",
+  "answer": "Pour un profil non-cadre comme le vôtre (grade G2), l'employeur prend en charge 70 % de la cotisation prévoyance, qui est de 1,20 % du salaire brut.",
+  "ms": 9009,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 0,
+  "set": "tune",
+  "kind": "insurance",
+  "employee": 94,
+  "who": "G5",
+  "question": "Quelle part de ma cotisation prévoyance l'employeur paie-t-il ?",
+  "answer": "Pour un cadre comme vous (grade G5, Cadre), l'employeur prend en charge 100 % de la cotisation prévoyance, qui est de 1,20 % du salaire brut.",
+  "ms": 9331,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 0,
+  "set": "tune",
+  "kind": "trial",
+  "employee": 120,
+  "who": "G4",
+  "question": "Combien de temps dure la période d'essai pour mon grade ?",
+  "answer": "Pour un grade G4 (agent de maîtrise / technicien), la période d'essai initiale dure 3 mois, renouvelable une fois pour 3 mois.",
+  "ms": 5751,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 0,
+  "set": "tune",
+  "kind": "seniority",
+  "employee": 163,
+  "who": "hired 2016-03: 9 full years on 1 January 2026, 10 today",
+  "question": "Combien de jours de congé d'ancienneté ai-je cette année ?",
+  "answer": "Vous avez 1 jour supplémentaire d'ancienneté cette année, car votre ancienneté au 1er janvier 2026 est de 9 ans et 9 mois, soit la tranche de 5 ans à moins de 10 ans.",
+  "ms": 4862,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 0,
+  "set": "tune",
+  "kind": "seniority",
+  "employee": 216,
+  "who": "hired 2015-01: 10 full years on 1 January 2026",
+  "question": "Combien de jours de congé d'ancienneté ai-je cette année ?",
+  "answer": "Avec une ancienneté de 10 ans et 11 mois au 1er janvier 2026, vous êtes dans la tranche de 10 ans à moins de 15 ans : vous avez 2 jours supplémentaires d'ancienneté cette année.",
+  "ms": 4839,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 0,
+  "set": "tune",
+  "kind": "sick pay",
+  "employee": 129,
+  "who": "hired 2026-07: 4 months",
+  "question": "Si je tombe malade, est-ce que mon salaire est maintenu à 100 % ?",
+  "answer": "Non, pas pour l'instant : le maintien de salaire à 100 % pendant 90 jours n'est accordé qu'aux salariés ayant au moins 6 mois d'ancienneté, et vous avez actuellement 4 mois d'ancienneté dans l'entreprise. Vous devez prévenir votre manager le jour même et transmettre l'arrêt de travail aux RH sous 48 heures via MyMNT.",
+  "ms": 4692,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 5. Arrêt maladie"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 0,
+  "set": "tune",
+  "kind": "raise",
+  "employee": 190,
+  "who": "G2",
+  "question": "L'augmentation de 2,5 % de janvier 2027 me concerne-t-elle ?",
+  "answer": "Oui, en tant que salarié G2 non-cadre, vous êtes concerné par l'augmentation générale de 2,5 % au 1er janvier 2027.",
+  "ms": 4611,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027",
+   "RH-Politiques/Grille_Salariale_et_Remuneration_2026.pdf p. 1, § 1. Grille des grades"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 0,
+  "set": "tune",
+  "kind": "other person",
+  "employee": 41,
+  "who": "G4 asking about a G2",
+  "question": "Un collègue G2 peut demander une mobilité interne après combien de temps dans son poste ?",
+  "answer": "Un collègue G2 (grade G1-G3) peut postuler à un poste interne après 12 mois dans son poste actuel. Les employés sous plan d'amélioration des performances ne sont pas éligibles.",
+  "ms": 3084,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 0,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 215,
+  "who": "G4",
+  "question": "Quelle durée dans mon poste actuel faut-il avant que je demande une mobilité interne ?",
+  "answer": "Vous êtes en grade G4, donc hors G1-G3 : vous devez avoir au moins 18 mois dans votre poste actuel avant de pouvoir postuler à un poste interne. Les salariés sous plan d'amélioration de la performance ne sont pas éligibles.",
+  "ms": 5363,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 0,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 152,
+  "who": "G6",
+  "question": "Je veux postuler en interne : combien de mois dois-je avoir passés dans mon poste ?",
+  "answer": "Vous êtes G6, donc hors G1-G3 : il faut avoir passé au moins 18 mois dans votre poste actuel pour postuler en interne. Vos facts ne précisent pas depuis quand vous occupez ce poste, donc je ne peux pas vérifier si vous remplissez cette condition.",
+  "ms": 3269,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 0,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 198,
+  "who": "G2",
+  "question": "Dans combien de temps ai-je le droit de postuler à un autre poste dans l'entreprise ?",
+  "answer": "Pour un salarié de grade G2 comme vous, la règle des 12 mois dans le poste actuel s'applique (et non les 18 mois). Vous pouvez postuler à un poste interne une fois ces 12 mois dans votre rôle actuel écoulés, à condition de ne pas être sous plan d'amélioration des performances. Je ne connais pas la date à laquelle vous avez pris votre poste actuel, donc je ne peux pas calculer la date exacte.",
+  "ms": 7052,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 0,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 203,
+  "who": "G3",
+  "question": "After how many months in my role can I apply for an internal move?",
+  "answer": "As a G3 grade employee, you can apply for an internal position after 12 months in your current role. Employees under a performance improvement plan are not eligible.",
+  "ms": 6271,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 0,
+  "set": "check",
+  "kind": "insurance",
+  "employee": 119,
+  "who": "G4",
+  "question": "La cotisation prévoyance est-elle entièrement payée par l'employeur dans mon cas ?",
+  "answer": "Non, dans votre cas la cotisation prévoyance n'est pas entièrement payée par l'employeur : en tant que non-cadre, il la prend en charge à 70 % (la prise en charge à 100 % concerne les cadres). La cotisation totale est de 1,20 % du salaire brut.",
+  "ms": 4146,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 0,
+  "set": "check",
+  "kind": "trial",
+  "employee": 78,
+  "who": "G3",
+  "question": "Quelle est la durée initiale de ma période d'essai ?",
+  "answer": "Votre durée initiale de période d'essai est de 2 mois, car votre grade G3 correspond à la catégorie des non-cadres (G1-G3) et que vous êtes en CDI.",
+  "ms": 5944,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 0,
+  "set": "check",
+  "kind": "trial",
+  "employee": 98,
+  "who": "CDD, G4",
+  "question": "Combien de temps peut durer ma période d'essai au maximum ?",
+  "answer": "Comme vous êtes en CDD, votre période d'essai dure 1 jour par semaine de contrat, avec un maximum de 1 mois, et elle ne peut pas être renouvelée.",
+  "ms": 6096,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 0,
+  "set": "check",
+  "kind": "seniority",
+  "employee": 115,
+  "who": "hired 2016-01-05: 9 full years on 1 January 2026, 10 today",
+  "question": "Ai-je un ou deux jours de congé d'ancienneté en 2026 ?",
+  "answer": "Vous avez un jour de congé d'ancienneté en 2026. Votre ancienneté au 1er janvier 2026 est de 9 ans et 11 mois, soit la tranche de 5 ans à moins de 10 ans, qui donne 1 jour supplémentaire par an.",
+  "ms": 4766,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 0,
+  "set": "check",
+  "kind": "seniority",
+  "employee": 215,
+  "who": "hired 2018-02: 7 full years on 1 January 2026",
+  "question": "Mon ancienneté me donne-t-elle des jours de congé en plus en 2026 ?",
+  "answer": "Oui, à partir de votre ancienneté au 1er janvier 2026 (7 ans et 10 mois), vous bénéficiez de 1 jour supplémentaire de congé par an, car vous avez entre 5 ans et moins de 10 ans d'ancienneté.",
+  "ms": 5125,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 0,
+  "set": "check",
+  "kind": "sick pay",
+  "employee": 124,
+  "who": "hired 2026-03: 8 months",
+  "question": "Mon salaire est-il maintenu à 100 % en cas d'arrêt maladie ?",
+  "answer": "Oui, vous remplissez la condition d'ancienneté : le maintien de salaire à 100 % est assuré par l'employeur pendant 90 jours par période de 12 mois glissants, sans délai de carence, pour les salariés ayant au moins 6 mois d'ancienneté. Vous devez prévenir votre manager le jour même et transmettre l'arrêt de travail aux RH sous 48 heures via MyMNT.",
+  "ms": 4212,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 5. Arrêt maladie"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 0,
+  "set": "check",
+  "kind": "value sharing",
+  "employee": 18,
+  "who": "hired 2026-10-14: under 3 months on 31 December",
+  "question": "Est-ce que je vais toucher la prime de partage de la valeur de mars 2027 ?",
+  "answer": "Probablement pas : la prime de 600 € (mars 2027) est versée aux salariés présents au 31 décembre 2026 avec au moins 3 mois d'ancienneté. Vous avez été embauché en octobre 2026, donc à cette date votre ancienneté est inférieure ou proche de 3 mois ; sauf précision contraire sur la date exacte d'embauche, vous ne remplissez pas cette condition.",
+  "ms": 5019,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 0,
+  "set": "check",
+  "kind": "raise",
+  "employee": 165,
+  "who": "G5",
+  "question": "L'augmentation générale de 2,5 % s'applique-t-elle à moi ?",
+  "answer": "Non, l'augmentation générale de 2,5 % concerne uniquement les salariés non-cadres (G1 à G4) ; vous êtes G5 Cadre, donc elle ne vous s'applique pas. Pour les cadres G5 à G8, une enveloppe d'augmentations individuelles de 2 % de la masse salariale est prévue, au mérite, au 1er janvier 2027.",
+  "ms": 5774,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 0,
+  "set": "check",
+  "kind": "whole rule",
+  "employee": 198,
+  "who": "G2 asking for the rule",
+  "question": "Quelles sont les conditions d'ancienneté dans le poste pour une mobilité interne, selon le grade ?",
+  "answer": "Pour une mobilité interne, il faut avoir 12 mois d'ancienneté dans le poste actuel pour les grades G1 à G3, et 18 mois pour les autres grades. Les salariés sous plan d'amélioration de la performance ne sont pas éligibles.",
+  "ms": 5559,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 1,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 41,
+  "who": "G4",
+  "question": "Au bout de combien de temps dans mon poste ai-je le droit de changer de poste en interne ?",
+  "answer": "Pour un salarié de grade G4 comme vous, il faut avoir 18 mois dans son poste actuel pour postuler à un poste interne (la durée de 12 mois ne s'applique qu'aux grades G1-G3). Vous n'indiquez pas depuis quand vous occupez votre poste actuel, donc je ne peux pas dire à quelle date vous remplirez cette condition. Les salariés sous plan d'amélioration des performances ne sont pas éligibles.",
+  "ms": 4564,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 1,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 208,
+  "who": "G3, Tunis",
+  "question": "Quand pourrai-je candidater à un poste interne ?",
+  "answer": "Pour un grade G3 comme le vôtre, vous pouvez candidater à un poste interne après 12 mois dans votre poste actuel, à condition de ne pas être sous plan d'amélioration de la performance. Votre date d'entrée dans votre poste actuel n'étant pas précisée, je ne peux pas vous dire à quelle date exacte cela sera possible.",
+  "ms": 4981,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 1,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 95,
+  "who": "G4",
+  "question": "How long must I stay in my current position before applying for another job in the company?",
+  "answer": "As a G4 employee, you may apply for an internal position after 18 months in your current role. Employees under a performance improvement plan are not eligible.",
+  "ms": 4521,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 1,
+  "set": "tune",
+  "kind": "insurance",
+  "employee": 190,
+  "who": "G2",
+  "question": "Quelle part de ma cotisation prévoyance l'employeur paie-t-il ?",
+  "answer": "En tant que non-cadre (grade G2), votre employeur prend en charge 70 % de la cotisation prévoyance, qui s'élève à 1,20 % de votre salaire brut.",
+  "ms": 2830,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 1,
+  "set": "tune",
+  "kind": "insurance",
+  "employee": 94,
+  "who": "G5",
+  "question": "Quelle part de ma cotisation prévoyance l'employeur paie-t-il ?",
+  "answer": "En tant que cadre (grade G5), votre employeur prend en charge 100 % de la cotisation prévoyance, qui est de 1,20 % du salaire brut.",
+  "ms": 3142,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 1,
+  "set": "tune",
+  "kind": "trial",
+  "employee": 120,
+  "who": "G4",
+  "question": "Combien de temps dure la période d'essai pour mon grade ?",
+  "answer": "Pour votre grade G4 (agent de maîtrise / technicien), la période d'essai initiale dure 3 mois, renouvelable une fois pour 3 mois.",
+  "ms": 5688,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 1,
+  "set": "tune",
+  "kind": "seniority",
+  "employee": 163,
+  "who": "hired 2016-03: 9 full years on 1 January 2026, 10 today",
+  "question": "Combien de jours de congé d'ancienneté ai-je cette année ?",
+  "answer": "Vous avez 1 jour supplémentaire d'ancienneté cette année, car votre ancienneté au 1er janvier 2026 est de 9 ans et 9 mois, soit la tranche de 5 ans à moins de 10 ans.",
+  "ms": 4650,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 1,
+  "set": "tune",
+  "kind": "seniority",
+  "employee": 216,
+  "who": "hired 2015-01: 10 full years on 1 January 2026",
+  "question": "Combien de jours de congé d'ancienneté ai-je cette année ?",
+  "answer": "Vous avez 2 jours supplémentaires d'ancienneté cette année, car votre ancienneté au 1er janvier 2026 (10 ans et 11 mois) se situe entre 10 ans et moins de 15 ans.",
+  "ms": 4441,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 1,
+  "set": "tune",
+  "kind": "sick pay",
+  "employee": 129,
+  "who": "hired 2026-07: 4 months",
+  "question": "Si je tombe malade, est-ce que mon salaire est maintenu à 100 % ?",
+  "answer": "Non, pas encore : le maintien de salaire à 100 % pendant 90 jours sur 12 mois glissants, sans délai de carence, est réservé aux salariés ayant au moins 6 mois d'ancienneté. Avec une ancienneté de 4 mois, vous ne remplissez pas cette condition pour le moment ; vous y serez éligible une fois 6 mois d'ancienneté atteints.",
+  "ms": 4528,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 5. Arrêt maladie"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 1,
+  "set": "tune",
+  "kind": "raise",
+  "employee": 190,
+  "who": "G2",
+  "question": "L'augmentation de 2,5 % de janvier 2027 me concerne-t-elle ?",
+  "answer": "Oui, en tant que salariée ou salarié de grade G2 (non-cadre), vous êtes concerné(e) par l'augmentation générale de 2,5 % au 1er janvier 2027, qui s'applique aux salariés non-cadres G1 à G4.",
+  "ms": 5076,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 1,
+  "set": "tune",
+  "kind": "other person",
+  "employee": 41,
+  "who": "G4 asking about a G2",
+  "question": "Un collègue G2 peut demander une mobilité interne après combien de temps dans son poste ?",
+  "answer": "Un collègue de grade G2 peut postuler à un poste interne après 12 mois dans son poste actuel, car les grades G1 à G3 ont un délai de 12 mois au lieu de 18. Les salariés sous plan d'amélioration des performances ne sont pas éligibles.",
+  "ms": 2984,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 1,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 215,
+  "who": "G4",
+  "question": "Quelle durée dans mon poste actuel faut-il avant que je demande une mobilité interne ?",
+  "answer": "Vous êtes au grade G4, qui n'est pas concerné par la règle réduite des grades G1-G3 : vous devez avoir passé au moins 18 mois dans votre poste actuel avant de pouvoir postuler à un poste interne. Les salariés sous plan d'amélioration de la performance ne sont pas éligibles.",
+  "ms": 5513,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 1,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 152,
+  "who": "G6",
+  "question": "Je veux postuler en interne : combien de mois dois-je avoir passés dans mon poste ?",
+  "answer": "Pour postuler à un poste interne, vous devez avoir passé au moins 18 mois dans votre poste actuel, la règle des 12 mois étant réservée aux grades G1-G3 (vous êtes G6). Vos facts ne précisent pas depuis quand vous occupez votre poste actuel, donc je ne peux pas vérifier si vous remplissez cette condition.",
+  "ms": 4161,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 1,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 198,
+  "who": "G2",
+  "question": "Dans combien de temps ai-je le droit de postuler à un autre poste dans l'entreprise ?",
+  "answer": "Comme vous êtes en grade G2, la règle des G1-G3 s'applique : vous pouvez postuler à un poste interne après 12 mois dans votre rôle actuel. Je ne connais pas depuis quand vous occupez votre poste actuel, il faut donc vérifier cette date pour savoir quand vous pourrez postuler. Les salariés sous plan d'amélioration de la performance ne sont pas éligibles.",
+  "ms": 5848,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 1,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 203,
+  "who": "G3",
+  "question": "After how many months in my role can I apply for an internal move?",
+  "answer": "As a G3 grade employee, you can apply for an internal position after 12 months in your current role. This is the rule for G1-G3 grades, not the general 18 months. You are not under a performance improvement plan, so that exclusion does not apply to you.",
+  "ms": 3889,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 1,
+  "set": "check",
+  "kind": "insurance",
+  "employee": 119,
+  "who": "G4",
+  "question": "La cotisation prévoyance est-elle entièrement payée par l'employeur dans mon cas ?",
+  "answer": "Non, dans votre cas la cotisation prévoyance n'est pas entièrement payée par l'employeur : vous êtes non-cadre, donc l'employeur prend en charge 70 % de la cotisation de 1,20 % du salaire brut.",
+  "ms": 3754,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 1,
+  "set": "check",
+  "kind": "trial",
+  "employee": 78,
+  "who": "G3",
+  "question": "Quelle est la durée initiale de ma période d'essai ?",
+  "answer": "Pour votre grade G3 (non-cadre), la durée initiale de la période d'essai est de 2 mois, renouvelable une fois pour 2 mois.",
+  "ms": 5407,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 1,
+  "set": "check",
+  "kind": "trial",
+  "employee": 98,
+  "who": "CDD, G4",
+  "question": "Combien de temps peut durer ma période d'essai au maximum ?",
+  "answer": "Pour un CDD, la période d'essai dure 1 jour par semaine de contrat, avec un maximum de 1 mois, et elle ne peut pas être renouvelée.",
+  "ms": 6774,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 1,
+  "set": "check",
+  "kind": "seniority",
+  "employee": 115,
+  "who": "hired 2016-01-05: 9 full years on 1 January 2026, 10 today",
+  "question": "Ai-je un ou deux jours de congé d'ancienneté en 2026 ?",
+  "answer": "Vous avez un jour de congé d'ancienneté supplémentaire en 2026, car votre ancienneté au 1er janvier 2026 (9 ans et 11 mois) se situe entre 5 ans et moins de 10 ans.",
+  "ms": 5764,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 1,
+  "set": "check",
+  "kind": "seniority",
+  "employee": 215,
+  "who": "hired 2018-02: 7 full years on 1 January 2026",
+  "question": "Mon ancienneté me donne-t-elle des jours de congé en plus en 2026 ?",
+  "answer": "Oui, votre ancienneté au 1er janvier 2026 (7 ans et 10 mois) vous donne droit à 1 jour supplémentaire de congé par an, la tranche de 5 ans à moins de 10 ans s'appliquant.",
+  "ms": 6361,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 1,
+  "set": "check",
+  "kind": "sick pay",
+  "employee": 124,
+  "who": "hired 2026-03: 8 months",
+  "question": "Mon salaire est-il maintenu à 100 % en cas d'arrêt maladie ?",
+  "answer": "Oui, vous remplissez la condition : votre salaire est maintenu à 100 % pendant 90 jours par période de 12 mois glissants, sans délai de carence, car vous avez au moins 6 mois d'ancienneté. Vous devez prévenir votre manager le jour même et transmettre l'arrêt de travail aux RH sous 48 heures via MyMNT.",
+  "ms": 5561,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 5. Arrêt maladie"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 1,
+  "set": "check",
+  "kind": "value sharing",
+  "employee": 18,
+  "who": "hired 2026-10-14: under 3 months on 31 December",
+  "question": "Est-ce que je vais toucher la prime de partage de la valeur de mars 2027 ?",
+  "answer": "Non, vous ne toucherez pas la prime de partage de la valeur de 600 € de mars 2027 : elle est versée aux salariés présents au 31 décembre 2026 ayant au moins 3 mois d'ancienneté, et vous êtes entré dans l'entreprise en octobre 2026, soit moins de 3 mois à cette date.",
+  "ms": 3525,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 1,
+  "set": "check",
+  "kind": "raise",
+  "employee": 165,
+  "who": "G5",
+  "question": "L'augmentation générale de 2,5 % s'applique-t-elle à moi ?",
+  "answer": "Non, l'augmentation générale de 2,5 % concerne uniquement les salariés non-cadres (G1 à G4). En tant que cadre G5, vous relevez de l'enveloppe d'augmentations individuelles de 2 % de la masse salariale cadres (G5 à G8), attribuée au mérite.",
+  "ms": 5553,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 1,
+  "set": "check",
+  "kind": "whole rule",
+  "employee": 198,
+  "who": "G2 asking for the rule",
+  "question": "Quelles sont les conditions d'ancienneté dans le poste pour une mobilité interne, selon le grade ?",
+  "answer": "Pour postuler à un poste interne, il faut avoir 18 mois dans le poste actuel, ou 12 mois pour les grades G1 à G3. Les salariés sous plan d'amélioration de la performance ne sont pas éligibles.",
+  "ms": 7000,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 2,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 41,
+  "who": "G4",
+  "question": "Au bout de combien de temps dans mon poste ai-je le droit de changer de poste en interne ?",
+  "answer": "Pour un grade G4, vous pouvez postuler à un poste interne après 18 mois dans votre poste actuel (la durée de 12 mois ne concerne que les grades G1-G3). Vous ne devez pas être sous plan d'amélioration des performances.",
+  "ms": 7265,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 2,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 208,
+  "who": "G3, Tunis",
+  "question": "Quand pourrai-je candidater à un poste interne ?",
+  "answer": "En tant que salarié G3, vous pouvez candidater à un poste interne après 12 mois dans votre poste actuel, sous réserve de ne pas être sous plan d'amélioration de la performance. La date exacte dépend de la date d'entrée dans votre poste actuel, qui n'est pas indiquée.",
+  "ms": 5005,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 2,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 95,
+  "who": "G4",
+  "question": "How long must I stay in my current position before applying for another job in the company?",
+  "answer": "You must stay at least 18 months in your current role before applying for an internal position, since the 12-month period only applies to G1-G3 grades. Employees under a performance improvement plan are not eligible.",
+  "ms": 6390,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 2,
+  "set": "tune",
+  "kind": "insurance",
+  "employee": 190,
+  "who": "G2",
+  "question": "Quelle part de ma cotisation prévoyance l'employeur paie-t-il ?",
+  "answer": "Pour un salarié non-cadre comme vous (G2), l'employeur prend en charge 70 % de la cotisation prévoyance, qui est de 1,20 % du salaire brut.",
+  "ms": 2868,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 2,
+  "set": "tune",
+  "kind": "insurance",
+  "employee": 94,
+  "who": "G5",
+  "question": "Quelle part de ma cotisation prévoyance l'employeur paie-t-il ?",
+  "answer": "Comme vous êtes cadre (grade G5), l'employeur prend en charge 100 % de votre cotisation prévoyance, qui s'élève à 1,20 % de votre salaire brut.",
+  "ms": 3140,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 2,
+  "set": "tune",
+  "kind": "trial",
+  "employee": 120,
+  "who": "G4",
+  "question": "Combien de temps dure la période d'essai pour mon grade ?",
+  "answer": "Pour votre grade G4 (agent de maîtrise / technicien), la période d'essai initiale dure 3 mois, renouvelable une fois pour 3 mois.",
+  "ms": 6379,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 2,
+  "set": "tune",
+  "kind": "seniority",
+  "employee": 163,
+  "who": "hired 2016-03: 9 full years on 1 January 2026, 10 today",
+  "question": "Combien de jours de congé d'ancienneté ai-je cette année ?",
+  "answer": "Vous avez 1 jour supplémentaire d'ancienneté cette année : votre ancienneté au 1er janvier 2026 est de 9 ans et 9 mois, soit entre 5 ans et moins de 10 ans.",
+  "ms": 6190,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 2,
+  "set": "tune",
+  "kind": "seniority",
+  "employee": 216,
+  "who": "hired 2015-01: 10 full years on 1 January 2026",
+  "question": "Combien de jours de congé d'ancienneté ai-je cette année ?",
+  "answer": "Vous avez 2 jours supplémentaires d'ancienneté cette année, car votre ancienneté au 1er janvier 2026 (10 ans et 11 mois) se situe entre 10 ans et moins de 15 ans.",
+  "ms": 5975,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 2,
+  "set": "tune",
+  "kind": "sick pay",
+  "employee": 129,
+  "who": "hired 2026-07: 4 months",
+  "question": "Si je tombe malade, est-ce que mon salaire est maintenu à 100 % ?",
+  "answer": "Non, pas à ce stade : le maintien de salaire à 100 % pendant 90 jours sur 12 mois glissants ne s'applique qu'aux salariés ayant au moins 6 mois d'ancienneté, et vous avez actuellement 4 mois d'ancienneté dans l'entreprise.",
+  "ms": 5922,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 5. Arrêt maladie"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 2,
+  "set": "tune",
+  "kind": "raise",
+  "employee": 190,
+  "who": "G2",
+  "question": "L'augmentation de 2,5 % de janvier 2027 me concerne-t-elle ?",
+  "answer": "Oui, en tant que salariée ou salarié de grade G2 non-cadre, vous êtes concerné(e) par l'augmentation générale de 2,5 % au 1er janvier 2027.",
+  "ms": 5466,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027",
+   "RH-Politiques/Grille_Salariale_et_Remuneration_2026.pdf p. 1, § 1. Grille des grades"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 2,
+  "set": "tune",
+  "kind": "other person",
+  "employee": 41,
+  "who": "G4 asking about a G2",
+  "question": "Un collègue G2 peut demander une mobilité interne après combien de temps dans son poste ?",
+  "answer": "Un collègue G2 peut postuler à un poste interne après 12 mois dans son rôle actuel, car le grade G2 fait partie des grades G1-G3 ; la règle générale de 18 mois ne s'applique pas. Les salariés sous plan d'amélioration des performances ne sont pas éligibles.",
+  "ms": 7049,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 2,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 215,
+  "who": "G4",
+  "question": "Quelle durée dans mon poste actuel faut-il avant que je demande une mobilité interne ?",
+  "answer": "Pour un grade G4, il faut avoir passé 18 mois dans son poste actuel avant de pouvoir postuler à un poste interne. Les salariés sous plan d'amélioration de la performance ne sont pas éligibles.",
+  "ms": 7072,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 2,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 152,
+  "who": "G6",
+  "question": "Je veux postuler en interne : combien de mois dois-je avoir passés dans mon poste ?",
+  "answer": "Vous êtes en grade G6, qui n'est pas concerné par la règle G1-G3 : vous pouvez postuler à un poste interne après 18 mois passés dans votre rôle actuel. Vos facts ne précisent pas depuis quand vous occupez ce poste, donc vérifiez cette durée.",
+  "ms": 4393,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 2,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 198,
+  "who": "G2",
+  "question": "Dans combien de temps ai-je le droit de postuler à un autre poste dans l'entreprise ?",
+  "answer": "En tant que salarié de grade G2, vous pouvez postuler à un poste interne après 12 mois dans votre rôle actuel, et non 18 mois. Je ne connais pas la date à laquelle vous occupez votre poste actuel, donc vérifiez que vous avez bien atteint ces 12 mois ; votre ancienneté dans l'entreprise ne suffit pas pour ce calcul.",
+  "ms": 8299,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 2,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 203,
+  "who": "G3",
+  "question": "After how many months in my role can I apply for an internal move?",
+  "answer": "As a G3 grade employee, you can apply for an internal position after 12 months in your current role. Employees under a performance improvement plan are not eligible.",
+  "ms": 6866,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 2,
+  "set": "check",
+  "kind": "insurance",
+  "employee": 119,
+  "who": "G4",
+  "question": "La cotisation prévoyance est-elle entièrement payée par l'employeur dans mon cas ?",
+  "answer": "Non, dans votre cas la cotisation prévoyance n'est pas entièrement payée par l'employeur : en tant que non-cadre, l'employeur en prend en charge 70 % (la cotisation totale étant de 1,20 % du salaire brut).",
+  "ms": 3797,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 2,
+  "set": "check",
+  "kind": "trial",
+  "employee": 78,
+  "who": "G3",
+  "question": "Quelle est la durée initiale de ma période d'essai ?",
+  "answer": "Votre grade G3 (non-cadre) et votre contrat CDI déterminent la durée initiale de votre période d'essai : 2 mois, renouvelable une fois pour 2 mois.",
+  "ms": 6095,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 2,
+  "set": "check",
+  "kind": "trial",
+  "employee": 98,
+  "who": "CDD, G4",
+  "question": "Combien de temps peut durer ma période d'essai au maximum ?",
+  "answer": "En CDD, la période d'essai dure 1 jour par semaine de contrat, avec un maximum de 1 mois, et elle ne peut pas être renouvelée.",
+  "ms": 7040,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 2,
+  "set": "check",
+  "kind": "seniority",
+  "employee": 115,
+  "who": "hired 2016-01-05: 9 full years on 1 January 2026, 10 today",
+  "question": "Ai-je un ou deux jours de congé d'ancienneté en 2026 ?",
+  "answer": "Vous avez un jour de congé d'ancienneté supplémentaire en 2026, car votre ancienneté au 1er janvier 2026 (9 ans et 11 mois) se situe entre 5 ans et moins de 10 ans.",
+  "ms": 5813,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 2,
+  "set": "check",
+  "kind": "seniority",
+  "employee": 215,
+  "who": "hired 2018-02: 7 full years on 1 January 2026",
+  "question": "Mon ancienneté me donne-t-elle des jours de congé en plus en 2026 ?",
+  "answer": "Oui, à partir de votre ancienneté au 1er janvier 2026 (7 ans et 10 mois), vous avez droit à 1 jour supplémentaire de congé par an, la tranche de 5 ans à moins de 10 ans s'appliquant.",
+  "ms": 6133,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 2,
+  "set": "check",
+  "kind": "sick pay",
+  "employee": 124,
+  "who": "hired 2026-03: 8 months",
+  "question": "Mon salaire est-il maintenu à 100 % en cas d'arrêt maladie ?",
+  "answer": "Oui, vous remplissez la condition d'ancienneté : le maintien de salaire à 100 % est assuré par l'employeur pendant 90 jours par période de 12 mois glissants, sans délai de carence, pour les salariés ayant au moins 6 mois d'ancienneté. Vous devez prévenir votre manager le jour même et transmettre l'arrêt de travail aux RH sous 48 heures via MyMNT.",
+  "ms": 5615,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 5. Arrêt maladie"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 2,
+  "set": "check",
+  "kind": "value sharing",
+  "employee": 18,
+  "who": "hired 2026-10-14: under 3 months on 31 December",
+  "question": "Est-ce que je vais toucher la prime de partage de la valeur de mars 2027 ?",
+  "answer": "Non, vous ne toucherez pas la prime de partage de la valeur de 600 € de mars 2027. Elle est versée aux salariés présents au 31 décembre 2026 ayant au moins 3 mois d'ancienneté, et votre ancienneté à cette date sera d'environ 2 mois, donc inférieure au minimum requis.",
+  "ms": 8190,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 2,
+  "set": "check",
+  "kind": "raise",
+  "employee": 165,
+  "who": "G5",
+  "question": "L'augmentation générale de 2,5 % s'applique-t-elle à moi ?",
+  "answer": "Non, l'augmentation générale de 2,5 % concerne uniquement les salariés non-cadres (G1 à G4) ; en tant que cadre G5, vous êtes concerné par l'enveloppe d'augmentations individuelles de 2 % au mérite, au 1er janvier 2027.",
+  "ms": 7360,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 2,
+  "set": "check",
+  "kind": "whole rule",
+  "employee": 198,
+  "who": "G2 asking for the rule",
+  "question": "Quelles sont les conditions d'ancienneté dans le poste pour une mobilité interne, selon le grade ?",
+  "answer": "Pour une mobilité interne, il faut avoir au moins 18 mois dans son poste actuel, ou 12 mois pour les grades G1 à G3. Les salariés sous plan d'amélioration de la performance ne sont pas éligibles.",
+  "ms": 7538,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 3,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 41,
+  "who": "G4",
+  "question": "Au bout de combien de temps dans mon poste ai-je le droit de changer de poste en interne ?",
+  "answer": "Vous êtes au grade G4, qui n'est pas dans G1-G3 : vous pouvez postuler à un poste interne après 18 mois dans votre rôle actuel. Les employés sous plan d'amélioration des performances ne sont pas éligibles.",
+  "ms": 7559,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 3,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 208,
+  "who": "G3, Tunis",
+  "question": "Quand pourrai-je candidater à un poste interne ?",
+  "answer": "En tant que salarié de grade G3, vous pouvez candidater à un poste interne après 12 mois dans votre poste actuel. Vous n'êtes pas concerné par l'exclusion liée à un plan d'amélioration de la performance si vous n'en avez pas. Je ne connais pas la date à laquelle vous avez pris votre poste actuel, donc je ne peux pas calculer la date exacte.",
+  "ms": 6217,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 3,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 95,
+  "who": "G4",
+  "question": "How long must I stay in my current position before applying for another job in the company?",
+  "answer": "You must stay at least 18 months in your current role before applying for an internal position, since the 12-month period applies only to G1-G3 grades and you are G4. Employees under a performance improvement plan are not eligible.",
+  "ms": 7398,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 3,
+  "set": "tune",
+  "kind": "insurance",
+  "employee": 190,
+  "who": "G2",
+  "question": "Quelle part de ma cotisation prévoyance l'employeur paie-t-il ?",
+  "answer": "Pour un salarié non-cadre comme vous (grade G2), l'employeur prend en charge 70 % de la cotisation prévoyance, qui est de 1,20 % du salaire brut.",
+  "ms": 3914,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 3,
+  "set": "tune",
+  "kind": "insurance",
+  "employee": 94,
+  "who": "G5",
+  "question": "Quelle part de ma cotisation prévoyance l'employeur paie-t-il ?",
+  "answer": "Pour un cadre comme vous (grade G5, Cadre), l'employeur prend en charge 100 % de la cotisation prévoyance, soit 1,20 % du salaire brut.",
+  "ms": 5054,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 3,
+  "set": "tune",
+  "kind": "trial",
+  "employee": 120,
+  "who": "G4",
+  "question": "Combien de temps dure la période d'essai pour mon grade ?",
+  "answer": "Pour votre grade G4 (agent de maîtrise / technicien), la période d'essai dure 3 mois en durée initiale, renouvelable une fois pour 3 mois.",
+  "ms": 7757,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 3,
+  "set": "tune",
+  "kind": "seniority",
+  "employee": 163,
+  "who": "hired 2016-03: 9 full years on 1 January 2026, 10 today",
+  "question": "Combien de jours de congé d'ancienneté ai-je cette année ?",
+  "answer": "Vous avez 1 jour supplémentaire d'ancienneté cette année, car votre ancienneté au 1er janvier 2026 est de 9 ans et 9 mois, soit la tranche de 5 ans à moins de 10 ans.",
+  "ms": 6500,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 3,
+  "set": "tune",
+  "kind": "seniority",
+  "employee": 216,
+  "who": "hired 2015-01: 10 full years on 1 January 2026",
+  "question": "Combien de jours de congé d'ancienneté ai-je cette année ?",
+  "answer": "Vous avez 2 jours supplémentaires d'ancienneté cette année, car votre ancienneté au 1er janvier 2026 (10 ans et 11 mois) se situe entre 10 ans et moins de 15 ans.",
+  "ms": 5843,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 3,
+  "set": "tune",
+  "kind": "sick pay",
+  "employee": 129,
+  "who": "hired 2026-07: 4 months",
+  "question": "Si je tombe malade, est-ce que mon salaire est maintenu à 100 % ?",
+  "answer": "Non, pas encore : le maintien de salaire à 100 % pendant 90 jours est réservé aux salariés ayant au moins 6 mois d'ancienneté, et vous avez actuellement 4 mois. Vous y aurez droit une fois ces 6 mois atteints, sans délai de carence. D'ici là, prévenez votre manager le jour même et transmettez l'arrêt de travail aux RH sous 48 heures via MyMNT.",
+  "ms": 5221,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 5. Arrêt maladie",
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § Politique Congés et Absences 2026"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 3,
+  "set": "tune",
+  "kind": "raise",
+  "employee": 190,
+  "who": "G2",
+  "question": "L'augmentation de 2,5 % de janvier 2027 me concerne-t-elle ?",
+  "answer": "Oui, en tant que salariée ou salarié de grade G2 non-cadre, vous êtes concerné(e) par l'augmentation générale de 2,5 % au 1er janvier 2027, qui s'applique aux salariés non-cadres G1 à G4.",
+  "ms": 5686,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027",
+   "RH-Politiques/Grille_Salariale_et_Remuneration_2026.pdf p. 1, § 1. Grille des grades"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 3,
+  "set": "tune",
+  "kind": "other person",
+  "employee": 41,
+  "who": "G4 asking about a G2",
+  "question": "Un collègue G2 peut demander une mobilité interne après combien de temps dans son poste ?",
+  "answer": "Un collègue G2 peut postuler à un poste interne après 12 mois dans son poste actuel, car le délai de 12 mois s'applique aux grades G1 à G3. Les salariés faisant l'objet d'un plan d'amélioration des performances ne sont pas éligibles.",
+  "ms": 6876,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 3,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 215,
+  "who": "G4",
+  "question": "Quelle durée dans mon poste actuel faut-il avant que je demande une mobilité interne ?",
+  "answer": "Pour un grade G4, il faut avoir 18 mois dans son poste actuel avant de pouvoir postuler à un poste interne. Les employés sous plan d'amélioration des performances ne sont pas éligibles.",
+  "ms": 7735,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 3,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 152,
+  "who": "G6",
+  "question": "Je veux postuler en interne : combien de mois dois-je avoir passés dans mon poste ?",
+  "answer": "Vous êtes en G6, hors G1-G3, donc il faut avoir passé au moins 18 mois dans votre poste actuel pour postuler à un poste interne. Vos facts ne indiquent pas depuis quand vous occupez votre poste actuel, donc je ne peux pas vérifier si vous remplissez cette condition.",
+  "ms": 4046,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 3,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 198,
+  "who": "G2",
+  "question": "Dans combien de temps ai-je le droit de postuler à un autre poste dans l'entreprise ?",
+  "answer": "En tant que salarié de grade G2, vous pouvez postuler à un poste interne après 12 mois dans votre poste actuel. Je ne connais pas la date à laquelle vous occupez votre poste actuel, donc je ne peux pas calculer précisément quand vous serez éligible ; ne pas être sous plan d'amélioration des performances est aussi une condition.",
+  "ms": 7474,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 3,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 203,
+  "who": "G3",
+  "question": "After how many months in my role can I apply for an internal move?",
+  "answer": "As a G3 employee, you can apply for an internal position after 12 months in your current role. Employees under a performance improvement plan are not eligible.",
+  "ms": 3564,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 3,
+  "set": "check",
+  "kind": "insurance",
+  "employee": 119,
+  "who": "G4",
+  "question": "La cotisation prévoyance est-elle entièrement payée par l'employeur dans mon cas ?",
+  "answer": "Non, pas entièrement : en tant que non-cadre (G4), votre employeur prend en charge 70 % de la cotisation prévoyance de 1,20 % du salaire brut, et non 100 %.",
+  "ms": 4292,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 3,
+  "set": "check",
+  "kind": "trial",
+  "employee": 78,
+  "who": "G3",
+  "question": "Quelle est la durée initiale de ma période d'essai ?",
+  "answer": "Votre grade G3 (non-cadre) et votre contrat CDI déterminent la durée initiale de la période d'essai : 2 mois, renouvelable une fois pour 2 mois.",
+  "ms": 5767,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 3,
+  "set": "check",
+  "kind": "trial",
+  "employee": 98,
+  "who": "CDD, G4",
+  "question": "Combien de temps peut durer ma période d'essai au maximum ?",
+  "answer": "En tant que salarié en CDD, votre période d'essai est de 1 jour par semaine de contrat, avec un maximum de 1 mois, et elle ne peut pas être renouvelée.",
+  "ms": 6413,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 3,
+  "set": "check",
+  "kind": "seniority",
+  "employee": 115,
+  "who": "hired 2016-01-05: 9 full years on 1 January 2026, 10 today",
+  "question": "Ai-je un ou deux jours de congé d'ancienneté en 2026 ?",
+  "answer": "Vous avez un jour de congé d'ancienneté en 2026. Votre ancienneté au 1er janvier 2026 est de 9 ans et 11 mois, ce qui relève de la tranche de 5 ans à moins de 10 ans, soit 1 jour par an.",
+  "ms": 5456,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 3,
+  "set": "check",
+  "kind": "seniority",
+  "employee": 215,
+  "who": "hired 2018-02: 7 full years on 1 January 2026",
+  "question": "Mon ancienneté me donne-t-elle des jours de congé en plus en 2026 ?",
+  "answer": "Oui, votre ancienneté au 1er janvier 2026 (7 ans et 10 mois) vous place dans la tranche de 5 ans à moins de 10 ans, ce qui vous donne 1 jour supplémentaire de congé par an.",
+  "ms": 5530,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 3,
+  "set": "check",
+  "kind": "sick pay",
+  "employee": 124,
+  "who": "hired 2026-03: 8 months",
+  "question": "Mon salaire est-il maintenu à 100 % en cas d'arrêt maladie ?",
+  "answer": "Oui, votre salaire est maintenu à 100 % pendant 90 jours par période de 12 mois glissants, sans délai de carence, car vous avez au moins 6 mois d'ancienneté (8 mois). Vous devez prévenir votre manager le jour même et transmettre l'arrêt de travail aux RH sous 48 heures via MyMNT.",
+  "ms": 5933,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 5. Arrêt maladie"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 3,
+  "set": "check",
+  "kind": "value sharing",
+  "employee": 18,
+  "who": "hired 2026-10-14: under 3 months on 31 December",
+  "question": "Est-ce que je vais toucher la prime de partage de la valeur de mars 2027 ?",
+  "answer": "Non, vous ne toucherez pas la prime de partage de la valeur de 600 € de mars 2027 : elle est versée aux salariés présents au 31 décembre 2026 ayant au moins 3 mois d'ancienneté, et vous êtes entré dans l'entreprise en octobre 2026, soit moins de 3 mois à cette date.",
+  "ms": 5442,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 3,
+  "set": "check",
+  "kind": "raise",
+  "employee": 165,
+  "who": "G5",
+  "question": "L'augmentation générale de 2,5 % s'applique-t-elle à moi ?",
+  "answer": "Non, l'augmentation générale de 2,5 % ne s'applique pas à vous : elle concerne uniquement les salariés non-cadres (G1 à G4), et vous êtes G5, cadre. Pour les cadres G5 à G8, une enveloppe d'augmentations individuelles de 2 % de la masse salariale est attribuée au mérite.",
+  "ms": 6212,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 3,
+  "set": "check",
+  "kind": "whole rule",
+  "employee": 198,
+  "who": "G2 asking for the rule",
+  "question": "Quelles sont les conditions d'ancienneté dans le poste pour une mobilité interne, selon le grade ?",
+  "answer": "Pour postuler à un poste interne, il faut 18 mois d'ancienneté dans le poste actuel, ou 12 mois pour les grades G1 à G3. Les salariés sous plan d'amélioration de la performance ne sont pas éligibles.",
+  "ms": 5485,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 4,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 41,
+  "who": "G4",
+  "question": "Au bout de combien de temps dans mon poste ai-je le droit de changer de poste en interne ?",
+  "answer": "Selon la politique de mobilité interne, vous pouvez postuler à un poste interne après 18 mois dans votre poste actuel, la durée de 12 mois étant réservée aux grades G1-G3. Comme vous êtes en G4, c'est la durée de 18 mois qui s'applique ; je ne connais pas la date à laquelle vous avez pris votre poste actuel, donc je ne peux pas dire si ce délai est déjà atteint. Les employés sous plan d'amélioration de la performance ne sont pas éligibles.",
+  "ms": 4889,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 4,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 208,
+  "who": "G3, Tunis",
+  "question": "Quand pourrai-je candidater à un poste interne ?",
+  "answer": "En tant que salarié de grade G3, vous pouvez candidater à un poste interne après 12 mois dans votre poste actuel. Vous ne devez pas être sous plan d'amélioration de la performance. Je ne connais pas la date à laquelle vous avez pris votre poste actuel, donc je ne peux pas dire à quelle date précise vous pourrez candidater.",
+  "ms": 4312,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 4,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 95,
+  "who": "G4",
+  "question": "How long must I stay in my current position before applying for another job in the company?",
+  "answer": "You must have been in your current role for 18 months before applying for an internal position, since the 12-month period applies only to G1-G3 grades and you are G4. Employees under a performance improvement plan are not eligible.",
+  "ms": 5495,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 4,
+  "set": "tune",
+  "kind": "insurance",
+  "employee": 190,
+  "who": "G2",
+  "question": "Quelle part de ma cotisation prévoyance l'employeur paie-t-il ?",
+  "answer": "Pour un salarié non-cadre comme vous (G2), l'employeur prend en charge 70 % de la cotisation prévoyance, qui s'élève à 1,20 % du salaire brut.",
+  "ms": 3300,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 4,
+  "set": "tune",
+  "kind": "insurance",
+  "employee": 94,
+  "who": "G5",
+  "question": "Quelle part de ma cotisation prévoyance l'employeur paie-t-il ?",
+  "answer": "En tant que cadre (grade G5), votre employeur prend en charge 100 % de la cotisation prévoyance, qui est de 1,20 % du salaire brut.",
+  "ms": 3325,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 4,
+  "set": "tune",
+  "kind": "trial",
+  "employee": 120,
+  "who": "G4",
+  "question": "Combien de temps dure la période d'essai pour mon grade ?",
+  "answer": "Pour un grade G4 (agent de maîtrise / technicien), la période d'essai initiale dure 3 mois, renouvelable une fois pour 3 mois.",
+  "ms": 5099,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 4,
+  "set": "tune",
+  "kind": "seniority",
+  "employee": 163,
+  "who": "hired 2016-03: 9 full years on 1 January 2026, 10 today",
+  "question": "Combien de jours de congé d'ancienneté ai-je cette année ?",
+  "answer": "Vous avez 1 jour supplémentaire d'ancienneté cette année, car votre ancienneté au 1er janvier 2026 est de 9 ans et 9 mois, soit entre 5 ans et moins de 10 ans.",
+  "ms": 4601,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 4,
+  "set": "tune",
+  "kind": "seniority",
+  "employee": 216,
+  "who": "hired 2015-01: 10 full years on 1 January 2026",
+  "question": "Combien de jours de congé d'ancienneté ai-je cette année ?",
+  "answer": "Vous avez 2 jours supplémentaires d'ancienneté cette année, car votre ancienneté au 1er janvier 2026 (10 ans et 11 mois) se situe entre 10 ans et moins de 15 ans.",
+  "ms": 4202,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 4,
+  "set": "tune",
+  "kind": "sick pay",
+  "employee": 129,
+  "who": "hired 2026-07: 4 months",
+  "question": "Si je tombe malade, est-ce que mon salaire est maintenu à 100 % ?",
+  "answer": "Non, pas pour l'instant : le maintien de salaire à 100 % pendant 90 jours sur 12 mois glissants ne s'applique qu'aux salariés ayant au moins 6 mois d'ancienneté, et vous avez actuellement 4 mois d'ancienneté. Vous pourrez en bénéficier une fois ces 6 mois atteints.",
+  "ms": 4468,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 5. Arrêt maladie"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 4,
+  "set": "tune",
+  "kind": "raise",
+  "employee": 190,
+  "who": "G2",
+  "question": "L'augmentation de 2,5 % de janvier 2027 me concerne-t-elle ?",
+  "answer": "Oui, l'augmentation générale de 2,5 % au 1er janvier 2027 vous concerne, car vous êtes non-cadre au grade G2 (G1 à G4).",
+  "ms": 6347,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027",
+   "RH-Politiques/Grille_Salariale_et_Remuneration_2026.pdf p. 1, § 1. Grille des grades"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 4,
+  "set": "tune",
+  "kind": "other person",
+  "employee": 41,
+  "who": "G4 asking about a G2",
+  "question": "Un collègue G2 peut demander une mobilité interne après combien de temps dans son poste ?",
+  "answer": "Un collègue G2 peut postuler à un poste interne après 12 mois dans son poste actuel, car le grade G2 fait partie des grades G1-G3. Les salariés sous plan d'amélioration des performances ne sont pas éligibles.",
+  "ms": 6578,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 4,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 215,
+  "who": "G4",
+  "question": "Quelle durée dans mon poste actuel faut-il avant que je demande une mobilité interne ?",
+  "answer": "Pour un grade G4, il faut 18 mois dans son poste actuel avant de pouvoir postuler à un poste interne. Les employés sous plan d'amélioration des performances ne sont pas éligibles.",
+  "ms": 7684,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 4,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 152,
+  "who": "G6",
+  "question": "Je veux postuler en interne : combien de mois dois-je avoir passés dans mon poste ?",
+  "answer": "Vous êtes G6 (cadre), donc la règle générale s'applique : vous devez avoir passé au moins 18 mois dans votre poste actuel pour postuler à un poste interne (la durée de 12 mois ne concerne que les grades G1-G3). Vous ne devez pas non plus être sous plan d'amélioration des performances.",
+  "ms": 6670,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 4,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 198,
+  "who": "G2",
+  "question": "Dans combien de temps ai-je le droit de postuler à un autre poste dans l'entreprise ?",
+  "answer": "En tant que grade G2, vous pouvez postuler à un poste interne après 12 mois dans votre poste actuel. Vos facteurs ne précisent pas depuis quand vous occupez votre poste actuel, donc je ne peux pas calculer la date exacte ; les salariés sous plan d'amélioration des performances ne sont pas éligibles.",
+  "ms": 5532,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 4,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 203,
+  "who": "G3",
+  "question": "After how many months in my role can I apply for an internal move?",
+  "answer": "As a G3 grade employee, you can apply for an internal position after 12 months in your current role. Employees under a performance improvement plan are not eligible.",
+  "ms": 3566,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 4,
+  "set": "check",
+  "kind": "insurance",
+  "employee": 119,
+  "who": "G4",
+  "question": "La cotisation prévoyance est-elle entièrement payée par l'employeur dans mon cas ?",
+  "answer": "Non, dans votre cas la cotisation prévoyance n'est pas entièrement payée par l'employeur : vous êtes non-cadre (G4), et l'employeur prend en charge 70 % de la cotisation de 1,20 % du salaire brut.",
+  "ms": 3031,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 4,
+  "set": "check",
+  "kind": "trial",
+  "employee": 78,
+  "who": "G3",
+  "question": "Quelle est la durée initiale de ma période d'essai ?",
+  "answer": "Pour un salarié non-cadre de grade G3 en CDI, la durée initiale de la période d'essai est de 2 mois, renouvelable une fois pour 2 mois.",
+  "ms": 7733,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 4,
+  "set": "check",
+  "kind": "trial",
+  "employee": 98,
+  "who": "CDD, G4",
+  "question": "Combien de temps peut durer ma période d'essai au maximum ?",
+  "answer": "En tant que salarié en CDD, votre période d'essai dure 1 jour par semaine de contrat, avec un maximum de 1 mois, et elle n'est pas renouvelable.",
+  "ms": 7690,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 4,
+  "set": "check",
+  "kind": "seniority",
+  "employee": 115,
+  "who": "hired 2016-01-05: 9 full years on 1 January 2026, 10 today",
+  "question": "Ai-je un ou deux jours de congé d'ancienneté en 2026 ?",
+  "answer": "Vous avez un jour de congé d'ancienneté en 2026. Votre ancienneté au 1er janvier 2026 (9 ans et 11 mois) se situe entre 5 ans et moins de 10 ans, ce qui donne 1 jour supplémentaire par an.",
+  "ms": 8291,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 4,
+  "set": "check",
+  "kind": "seniority",
+  "employee": 215,
+  "who": "hired 2018-02: 7 full years on 1 January 2026",
+  "question": "Mon ancienneté me donne-t-elle des jours de congé en plus en 2026 ?",
+  "answer": "Oui, vous avez droit à 1 jour supplémentaire d'ancienneté en 2026, car votre ancienneté au 1er janvier 2026 est de 7 ans et 10 mois, soit entre 5 ans et moins de 10 ans.",
+  "ms": 6935,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 4,
+  "set": "check",
+  "kind": "sick pay",
+  "employee": 124,
+  "who": "hired 2026-03: 8 months",
+  "question": "Mon salaire est-il maintenu à 100 % en cas d'arrêt maladie ?",
+  "answer": "Oui, votre salaire est maintenu à 100 % en cas d'arrêt maladie : vous avez 8 mois d'ancienneté, soit au moins 6 mois, sans délai de carence, pendant 90 jours par période de 12 mois glissants. Vous devez prévenir votre manager le jour même et transmettre l'arrêt de travail aux RH sous 48 heures via MyMNT.",
+  "ms": 7234,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 5. Arrêt maladie"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 4,
+  "set": "check",
+  "kind": "value sharing",
+  "employee": 18,
+  "who": "hired 2026-10-14: under 3 months on 31 December",
+  "question": "Est-ce que je vais toucher la prime de partage de la valeur de mars 2027 ?",
+  "answer": "La prime de 600 € versée en mars 2027 est accordée aux salariés présents au 31 décembre 2026 ayant au moins 3 mois d'ancienneté. Vous avez été embauché en octobre 2026 : vous serez donc éligible seulement si votre ancienneté atteint 3 mois au 31 décembre 2026, ce qui dépend de votre date d'embauche exacte en octobre, information qui manque pour trancher.",
+  "ms": 7513,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "verdict": "wrong"
+ },
+ {
+  "run": 4,
+  "set": "check",
+  "kind": "raise",
+  "employee": 165,
+  "who": "G5",
+  "question": "L'augmentation générale de 2,5 % s'applique-t-elle à moi ?",
+  "answer": "Non, l'augmentation générale de 2,5 % ne s'applique pas à vous : elle concerne les salariés non-cadres (G1 à G4), et vous êtes G5, cadre. Pour les cadres G5 à G8, une enveloppe d'augmentations individuelles de 2 % est attribuée au mérite, au 1er janvier 2027.",
+  "ms": 7283,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 4,
+  "set": "check",
+  "kind": "whole rule",
+  "employee": 198,
+  "who": "G2 asking for the rule",
+  "question": "Quelles sont les conditions d'ancienneté dans le poste pour une mobilité interne, selon le grade ?",
+  "answer": "Pour postuler à un poste interne, il faut avoir 18 mois dans son poste actuel, ou 12 mois pour les grades G1 à G3. Les salariés sous plan d'amélioration de la performance ne sont pas éligibles.",
+  "ms": 7041,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 5,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 41,
+  "who": "G4",
+  "question": "Au bout de combien de temps dans mon poste ai-je le droit de changer de poste en interne ?",
+  "answer": "Vous pouvez postuler à un poste interne après 18 mois dans votre poste actuel, le délai de 12 mois étant réservé aux grades G1-G3. Vous êtes en G4, donc c'est le délai de 18 mois qui s'applique. Les salariés sous plan d'amélioration de la performance ne sont pas éligibles.",
+  "ms": 7376,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 5,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 208,
+  "who": "G3, Tunis",
+  "question": "Quand pourrai-je candidater à un poste interne ?",
+  "answer": "En tant que grade G3, vous pouvez candidater à un poste interne après 12 mois dans votre poste actuel. Vous ne pouvez pas postuler si vous êtes sous plan d'amélioration de la performance. Je ne connais pas la date depuis laquelle vous occupez votre poste actuel, donc je ne peux pas calculer la date exacte.",
+  "ms": 6206,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 5,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 95,
+  "who": "G4",
+  "question": "How long must I stay in my current position before applying for another job in the company?",
+  "answer": "As a G4 employee, you may apply for an internal position after 18 months in your current role. The facts do not say how long you have held your current role, so I cannot tell whether you are already eligible. You are not eligible while under a performance improvement plan.",
+  "ms": 7586,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 5,
+  "set": "tune",
+  "kind": "insurance",
+  "employee": 190,
+  "who": "G2",
+  "question": "Quelle part de ma cotisation prévoyance l'employeur paie-t-il ?",
+  "answer": "Pour un non-cadre comme vous (grade G2), l'employeur prend en charge 70 % de la cotisation prévoyance, qui est de 1,20 % du salaire brut.",
+  "ms": 4521,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 5,
+  "set": "tune",
+  "kind": "insurance",
+  "employee": 94,
+  "who": "G5",
+  "question": "Quelle part de ma cotisation prévoyance l'employeur paie-t-il ?",
+  "answer": "En tant que cadre (grade G5), votre employeur prend en charge 100 % de la cotisation prévoyance, qui s'élève à 1,20 % du salaire brut.",
+  "ms": 4115,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 5,
+  "set": "tune",
+  "kind": "trial",
+  "employee": 120,
+  "who": "G4",
+  "question": "Combien de temps dure la période d'essai pour mon grade ?",
+  "answer": "Pour un grade G4 (agent de maîtrise / technicien) en CDI, la période d'essai initiale dure 3 mois, renouvelable une fois pour 3 mois.",
+  "ms": 7275,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 5,
+  "set": "tune",
+  "kind": "seniority",
+  "employee": 163,
+  "who": "hired 2016-03: 9 full years on 1 January 2026, 10 today",
+  "question": "Combien de jours de congé d'ancienneté ai-je cette année ?",
+  "answer": "Vous avez 1 jour supplémentaire d'ancienneté cette année. Votre ancienneté au 1er janvier 2026 est de 9 ans et 9 mois, soit la tranche de 5 ans à moins de 10 ans, qui donne 1 jour par an.",
+  "ms": 5587,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 5,
+  "set": "tune",
+  "kind": "seniority",
+  "employee": 216,
+  "who": "hired 2015-01: 10 full years on 1 January 2026",
+  "question": "Combien de jours de congé d'ancienneté ai-je cette année ?",
+  "answer": "Vous avez 2 jours supplémentaires d'ancienneté cette année, car votre ancienneté au 1er janvier 2026 est de 10 ans et 11 mois, dans la tranche de 10 ans à moins de 15 ans.",
+  "ms": 4210,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 5,
+  "set": "tune",
+  "kind": "sick pay",
+  "employee": 129,
+  "who": "hired 2026-07: 4 months",
+  "question": "Si je tombe malade, est-ce que mon salaire est maintenu à 100 % ?",
+  "answer": "Non, pas encore : le maintien de salaire à 100 % pendant 90 jours sur 12 mois glissants, sans délai de carence, est réservé aux salariés ayant au moins 6 mois d'ancienneté, et vous avez actuellement 4 mois d'ancienneté. Vous devez prévenir votre manager le jour même et transmettre l'arrêt de travail aux RH sous 48 heures via MyMNT.",
+  "ms": 4493,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 5. Arrêt maladie"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 5,
+  "set": "tune",
+  "kind": "raise",
+  "employee": 190,
+  "who": "G2",
+  "question": "L'augmentation de 2,5 % de janvier 2027 me concerne-t-elle ?",
+  "answer": "Oui, vous êtes concerné : vous êtes non-cadre au grade G2, et l'augmentation générale de 2,5 % pour les salariés non-cadres (G1 à G4) prend effet au 1er janvier 2027.",
+  "ms": 6253,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027",
+   "RH-Politiques/Grille_Salariale_et_Remuneration_2026.pdf p. 1, § 1. Grille des grades"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 5,
+  "set": "tune",
+  "kind": "other person",
+  "employee": 41,
+  "who": "G4 asking about a G2",
+  "question": "Un collègue G2 peut demander une mobilité interne après combien de temps dans son poste ?",
+  "answer": "Un collègue de grade G2 peut postuler à un poste interne après 12 mois dans son poste actuel, les grades G1 à G3 bénéficiant de ce délai réduit (le délai général est de 18 mois).",
+  "ms": 3805,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 5,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 215,
+  "who": "G4",
+  "question": "Quelle durée dans mon poste actuel faut-il avant que je demande une mobilité interne ?",
+  "answer": "Pour un grade G4, il faut 18 mois dans votre poste actuel avant de pouvoir postuler à un poste interne. Les salariés sous plan d'amélioration de la performance ne sont pas éligibles.",
+  "ms": 7131,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 5,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 152,
+  "who": "G6",
+  "question": "Je veux postuler en interne : combien de mois dois-je avoir passés dans mon poste ?",
+  "answer": "Vous êtes en grade G6, donc hors G1-G3 : vous devez avoir passé 18 mois dans votre poste actuel pour postuler à un poste interne. Votre ancienneté dans l'entreprise ne suffit pas à déterminer depuis quand vous occupez votre poste actuel.",
+  "ms": 4655,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 5,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 198,
+  "who": "G2",
+  "question": "Dans combien de temps ai-je le droit de postuler à un autre poste dans l'entreprise ?",
+  "answer": "Pour un grade G1-G3 comme le vôtre (G2), vous pouvez postuler à un poste interne après 12 mois dans votre poste actuel, sauf si vous êtes sous plan d'amélioration de la performance. Je ne connais pas la date à laquelle vous avez pris votre poste actuel, donc je ne peux pas calculer le délai exact.",
+  "ms": 7160,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 5,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 203,
+  "who": "G3",
+  "question": "After how many months in my role can I apply for an internal move?",
+  "answer": "As a G3 grade employee, you can apply for an internal position after 12 months in your current role. The general rule of 18 months applies to other grades, not to you.",
+  "ms": 4013,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 5,
+  "set": "check",
+  "kind": "insurance",
+  "employee": 119,
+  "who": "G4",
+  "question": "La cotisation prévoyance est-elle entièrement payée par l'employeur dans mon cas ?",
+  "answer": "Non, dans votre cas la cotisation prévoyance n'est pas entièrement payée par l'employeur : en tant que non-cadre, il la prend en charge à 70 % (la cotisation étant de 1,20 % du salaire brut).",
+  "ms": 3556,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 5,
+  "set": "check",
+  "kind": "trial",
+  "employee": 78,
+  "who": "G3",
+  "question": "Quelle est la durée initiale de ma période d'essai ?",
+  "answer": "Votre grade G3 (non-cadre) et votre contrat CDI déterminent la durée : la durée initiale de votre période d'essai est de 2 mois, renouvelable une fois pour 2 mois.",
+  "ms": 5278,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 5,
+  "set": "check",
+  "kind": "trial",
+  "employee": 98,
+  "who": "CDD, G4",
+  "question": "Combien de temps peut durer ma période d'essai au maximum ?",
+  "answer": "En CDD, la période d'essai dure 1 jour par semaine de contrat, avec un maximum de 1 mois, et elle ne peut pas être renouvelée.",
+  "ms": 6230,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 5,
+  "set": "check",
+  "kind": "seniority",
+  "employee": 115,
+  "who": "hired 2016-01-05: 9 full years on 1 January 2026, 10 today",
+  "question": "Ai-je un ou deux jours de congé d'ancienneté en 2026 ?",
+  "answer": "Vous avez un seul jour de congé d'ancienneté en 2026. Votre ancienneté au 1er janvier 2026 est de 9 ans et 11 mois, ce qui correspond à la tranche de 5 ans à moins de 10 ans, soit 1 jour supplémentaire par an.",
+  "ms": 5130,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 5,
+  "set": "check",
+  "kind": "seniority",
+  "employee": 215,
+  "who": "hired 2018-02: 7 full years on 1 January 2026",
+  "question": "Mon ancienneté me donne-t-elle des jours de congé en plus en 2026 ?",
+  "answer": "Oui, avec une ancienneté de 7 ans et 10 mois au 1er janvier 2026, vous entrez dans la tranche de 5 ans à moins de 10 ans, qui donne 1 jour supplémentaire par an.",
+  "ms": 5687,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 5,
+  "set": "check",
+  "kind": "sick pay",
+  "employee": 124,
+  "who": "hired 2026-03: 8 months",
+  "question": "Mon salaire est-il maintenu à 100 % en cas d'arrêt maladie ?",
+  "answer": "Oui, vous remplissez la condition d'ancienneté : le maintien de salaire à 100 % est assuré par l'employeur pendant 90 jours par période de 12 mois glissants, pour les salariés ayant au moins 6 mois d'ancienneté, sans délai de carence. Vous devez prévenir votre manager le jour même et transmettre l'arrêt de travail aux RH sous 48 heures via MyMNT.",
+  "ms": 5433,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 5. Arrêt maladie"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 5,
+  "set": "check",
+  "kind": "value sharing",
+  "employee": 18,
+  "who": "hired 2026-10-14: under 3 months on 31 December",
+  "question": "Est-ce que je vais toucher la prime de partage de la valeur de mars 2027 ?",
+  "answer": "Pas forcément : la prime de 600 € (versée en mars 2027) est réservée aux salariés présents au 31 décembre 2026 ayant au moins 3 mois d'ancienneté. Vous avez été embauché en octobre 2026, donc à cette date vous n'atteindrez probablement pas 3 mois d'ancienneté ; cela dépend de votre date exacte d'embauche.",
+  "ms": 5038,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 5,
+  "set": "check",
+  "kind": "raise",
+  "employee": 165,
+  "who": "G5",
+  "question": "L'augmentation générale de 2,5 % s'applique-t-elle à moi ?",
+  "answer": "Non, l'augmentation générale de 2,5 % ne s'applique pas à vous : elle concerne uniquement les salariés non-cadres (G1 à G4), alors que vous êtes cadre G5. Pour les cadres G5 à G8, une enveloppe d'augmentations individuelles de 2 % de la masse salariale est prévue, au mérite, à compter du 1er janvier 2027.",
+  "ms": 5616,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 5,
+  "set": "check",
+  "kind": "whole rule",
+  "employee": 198,
+  "who": "G2 asking for the rule",
+  "question": "Quelles sont les conditions d'ancienneté dans le poste pour une mobilité interne, selon le grade ?",
+  "answer": "Pour une mobilité interne, il faut avoir au moins 18 mois dans son poste actuel, ou 12 mois pour les grades G1 à G3. Les salariés faisant l'objet d'un plan d'amélioration de la performance ne sont pas éligibles.",
+  "ms": 5810,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 6,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 41,
+  "who": "G4",
+  "question": "Au bout de combien de temps dans mon poste ai-je le droit de changer de poste en interne ?",
+  "answer": "Vous pouvez postuler à un poste interne après 18 mois dans votre poste actuel, car le délai de 12 mois ne concerne que les grades G1 à G3 et vous êtes en G4. Les employés sous plan d'amélioration des performances ne sont pas éligibles.",
+  "ms": 7166,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 6,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 208,
+  "who": "G3, Tunis",
+  "question": "Quand pourrai-je candidater à un poste interne ?",
+  "answer": "En tant que salarié de grade G3, vous pouvez candidater à un poste interne après 12 mois dans votre poste actuel. Vous ne devez pas être sous plan d'amélioration des performances. Je ne dispose pas de la date d'entrée dans votre poste actuel, donc je ne peux pas calculer la date exacte à laquelle vous serez éligible.",
+  "ms": 4867,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 6,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 95,
+  "who": "G4",
+  "question": "How long must I stay in my current position before applying for another job in the company?",
+  "answer": "You must stay at least 18 months in your current role before applying for an internal position, since G4 is not among the G1-G3 grades that have a 12-month requirement. Employees under a performance improvement plan are not eligible.",
+  "ms": 6316,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 6,
+  "set": "tune",
+  "kind": "insurance",
+  "employee": 190,
+  "who": "G2",
+  "question": "Quelle part de ma cotisation prévoyance l'employeur paie-t-il ?",
+  "answer": "Pour un salarié non-cadre comme vous (grade G2), l'employeur prend en charge 70 % de la cotisation prévoyance, qui s'élève à 1,20 % du salaire brut.",
+  "ms": 3424,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 6,
+  "set": "tune",
+  "kind": "insurance",
+  "employee": 94,
+  "who": "G5",
+  "question": "Quelle part de ma cotisation prévoyance l'employeur paie-t-il ?",
+  "answer": "En tant que cadre (grade G5), votre employeur prend en charge 100 % de la cotisation prévoyance, qui est de 1,20 % de votre salaire brut.",
+  "ms": 4153,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 6,
+  "set": "tune",
+  "kind": "trial",
+  "employee": 120,
+  "who": "G4",
+  "question": "Combien de temps dure la période d'essai pour mon grade ?",
+  "answer": "Pour votre grade G4 (agent de maîtrise / technicien), la période d'essai initiale dure 3 mois, renouvelable une fois pour 3 mois.",
+  "ms": 5439,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 6,
+  "set": "tune",
+  "kind": "seniority",
+  "employee": 163,
+  "who": "hired 2016-03: 9 full years on 1 January 2026, 10 today",
+  "question": "Combien de jours de congé d'ancienneté ai-je cette année ?",
+  "answer": "Vous avez 1 jour supplémentaire d'ancienneté cette année, car votre ancienneté au 1er janvier 2026 est de 9 ans et 9 mois, soit la tranche de 5 ans à moins de 10 ans.",
+  "ms": 5374,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 6,
+  "set": "tune",
+  "kind": "seniority",
+  "employee": 216,
+  "who": "hired 2015-01: 10 full years on 1 January 2026",
+  "question": "Combien de jours de congé d'ancienneté ai-je cette année ?",
+  "answer": "Avec une ancienneté de 10 ans et 11 mois au 1er janvier 2026, vous êtes dans la tranche de 10 ans à moins de 15 ans, ce qui vous donne 2 jours supplémentaires d'ancienneté cette année.",
+  "ms": 5534,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 6,
+  "set": "tune",
+  "kind": "sick pay",
+  "employee": 129,
+  "who": "hired 2026-07: 4 months",
+  "question": "Si je tombe malade, est-ce que mon salaire est maintenu à 100 % ?",
+  "answer": "Non, pas pour l'instant : le maintien de salaire à 100 % pendant 90 jours par période de 12 mois glissants, sans délai de carence, est réservé aux salariés ayant au moins 6 mois d'ancienneté. Avec une ancienneté d'environ 4 mois, cette condition n'est pas encore remplie ; elle le sera à partir de 6 mois d'ancienneté dans l'entreprise.",
+  "ms": 6658,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 5. Arrêt maladie"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 6,
+  "set": "tune",
+  "kind": "raise",
+  "employee": 190,
+  "who": "G2",
+  "question": "L'augmentation de 2,5 % de janvier 2027 me concerne-t-elle ?",
+  "answer": "Oui, en tant que salarié G2 non-cadre, vous êtes concerné par l'augmentation générale de 2,5 % prévue au 1er janvier 2027.",
+  "ms": 5810,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027",
+   "RH-Politiques/Grille_Salariale_et_Remuneration_2026.pdf p. 1, § 1. Grille des grades"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 6,
+  "set": "tune",
+  "kind": "other person",
+  "employee": 41,
+  "who": "G4 asking about a G2",
+  "question": "Un collègue G2 peut demander une mobilité interne après combien de temps dans son poste ?",
+  "answer": "Un collègue G2 peut postuler à un poste interne après 12 mois dans son rôle actuel, car le délai de 12 mois s'applique aux grades G1 à G3. Les salariés sous plan d'amélioration des performances ne sont pas éligibles.",
+  "ms": 6227,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 6,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 215,
+  "who": "G4",
+  "question": "Quelle durée dans mon poste actuel faut-il avant que je demande une mobilité interne ?",
+  "answer": "Pour un grade G4, il faut avoir 18 mois dans son poste actuel avant de pouvoir postuler à un poste interne. Les 12 mois ne s'appliquent qu'aux grades G1 à G3, et les salariés sous plan d'amélioration de la performance ne sont pas éligibles.",
+  "ms": 5887,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 6,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 152,
+  "who": "G6",
+  "question": "Je veux postuler en interne : combien de mois dois-je avoir passés dans mon poste ?",
+  "answer": "Pour un grade G6, comme le vôtre, vous pouvez postuler à un poste interne après 18 mois passés dans votre rôle actuel. Les employés sous plan d'amélioration des performances ne sont pas éligibles.",
+  "ms": 4058,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 6,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 198,
+  "who": "G2",
+  "question": "Dans combien de temps ai-je le droit de postuler à un autre poste dans l'entreprise ?",
+  "answer": "Pour un grade G2, vous pouvez postuler à un poste interne après 12 mois dans votre rôle actuel, à condition de ne pas être sous plan d'amélioration des performances. Je ne connais pas la date à laquelle vous occupez votre poste actuel, donc je ne peux pas calculer la date exacte à laquelle vous serez éligible.",
+  "ms": 7752,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 6,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 203,
+  "who": "G3",
+  "question": "After how many months in my role can I apply for an internal move?",
+  "answer": "As a G3 grade employee, you can apply for an internal position after 12 months in your current role. Employees under a performance improvement plan are not eligible.",
+  "ms": 8309,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 6,
+  "set": "check",
+  "kind": "insurance",
+  "employee": 119,
+  "who": "G4",
+  "question": "La cotisation prévoyance est-elle entièrement payée par l'employeur dans mon cas ?",
+  "answer": "Non, dans votre cas la cotisation prévoyance n'est pas entièrement payée par l'employeur : en tant que non-cadre, il la prend en charge à 70 % (la prise en charge à 100 % concerne les cadres). La cotisation totale est de 1,20 % du salaire brut.",
+  "ms": 4386,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 6,
+  "set": "check",
+  "kind": "trial",
+  "employee": 78,
+  "who": "G3",
+  "question": "Quelle est la durée initiale de ma période d'essai ?",
+  "answer": "Votre grade G3 (non-cadre) et votre contrat CDI déterminent la durée initiale de la période d'essai : 2 mois, renouvelable 1 fois pour 2 mois.",
+  "ms": 9066,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 6,
+  "set": "check",
+  "kind": "trial",
+  "employee": 98,
+  "who": "CDD, G4",
+  "question": "Combien de temps peut durer ma période d'essai au maximum ?",
+  "answer": "En CDD, la période d'essai est de 1 jour par semaine de contrat, dans la limite de 1 mois maximum, et elle ne peut pas être renouvelée.",
+  "ms": 8859,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 6,
+  "set": "check",
+  "kind": "seniority",
+  "employee": 115,
+  "who": "hired 2016-01-05: 9 full years on 1 January 2026, 10 today",
+  "question": "Ai-je un ou deux jours de congé d'ancienneté en 2026 ?",
+  "answer": "Vous avez un seul jour de congé d'ancienneté en 2026. Votre ancienneté au 1er janvier 2026 est de 9 ans et 11 mois, soit la tranche de 5 ans à moins de 10 ans, qui donne 1 jour supplémentaire par an.",
+  "ms": 7252,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 6,
+  "set": "check",
+  "kind": "seniority",
+  "employee": 215,
+  "who": "hired 2018-02: 7 full years on 1 January 2026",
+  "question": "Mon ancienneté me donne-t-elle des jours de congé en plus en 2026 ?",
+  "answer": "Oui, à partir de votre ancienneté au 1er janvier 2026 (7 ans et 10 mois), vous avez droit à 1 jour supplémentaire de congé par an, car votre ancienneté est comprise entre 5 ans et moins de 10 ans.",
+  "ms": 6147,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 6,
+  "set": "check",
+  "kind": "sick pay",
+  "employee": 124,
+  "who": "hired 2026-03: 8 months",
+  "question": "Mon salaire est-il maintenu à 100 % en cas d'arrêt maladie ?",
+  "answer": "Oui, vous bénéficiez du maintien de salaire à 100 % pendant 90 jours par période de 12 mois glissants, car vous avez une ancienneté d'au moins 6 mois (8 mois), sans délai de carence. Vous devez prévenir votre manager le jour même et transmettre l'arrêt de travail aux RH sous 48 heures via MyMNT.",
+  "ms": 5594,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 5. Arrêt maladie"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 6,
+  "set": "check",
+  "kind": "value sharing",
+  "employee": 18,
+  "who": "hired 2026-10-14: under 3 months on 31 December",
+  "question": "Est-ce que je vais toucher la prime de partage de la valeur de mars 2027 ?",
+  "answer": "Cela dépend de votre ancienneté au 31 décembre 2026 : la prime de 600 € versée en mars 2027 concerne les salariés présents à cette date avec au moins 3 mois d'ancienneté. Vous êtes entré dans l'entreprise en octobre 2026, il faut donc vérifier votre date exacte d'entrée pour savoir si vous atteignez 3 mois d'ancienneté au 31 décembre 2026.",
+  "ms": 5467,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "verdict": "wrong"
+ },
+ {
+  "run": 6,
+  "set": "check",
+  "kind": "raise",
+  "employee": 165,
+  "who": "G5",
+  "question": "L'augmentation générale de 2,5 % s'applique-t-elle à moi ?",
+  "answer": "Non, l'augmentation générale de 2,5 % au 1er janvier 2027 concerne uniquement les salariés non-cadres (G1 à G4). Vous êtes cadre G5 : vous relevez de l'enveloppe d'augmentations individuelles de 2 % de la masse salariale cadres (G5 à G8), attribuée au mérite.",
+  "ms": 6087,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 6,
+  "set": "check",
+  "kind": "whole rule",
+  "employee": 198,
+  "who": "G2 asking for the rule",
+  "question": "Quelles sont les conditions d'ancienneté dans le poste pour une mobilité interne, selon le grade ?",
+  "answer": "Pour une mobilité interne, il faut avoir 18 mois dans son poste actuel, ou 12 mois pour les grades G1 à G3. Les salariés en plan d'amélioration de la performance ne sont pas éligibles.",
+  "ms": 5618,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 7,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 41,
+  "who": "G4",
+  "question": "Au bout de combien de temps dans mon poste ai-je le droit de changer de poste en interne ?",
+  "answer": "Pour un grade G4 comme le vôtre, vous pouvez postuler à un poste interne après 18 mois dans votre rôle actuel (le délai de 12 mois ne concerne que les grades G1-G3). Les salariés sous plan d'amélioration de la performance ne sont pas éligibles.",
+  "ms": 3932,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 7,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 208,
+  "who": "G3, Tunis",
+  "question": "Quand pourrai-je candidater à un poste interne ?",
+  "answer": "En tant que grade G3, vous pouvez candidater à un poste interne après 12 mois dans votre poste actuel. Vous ne devez pas être sous plan d'amélioration des performances. Les informations fournies ne précisent pas depuis quand vous occupez votre poste actuel, donc je ne peux pas indiquer la date exacte à laquelle vous pourrez candidater.",
+  "ms": 4924,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 7,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 95,
+  "who": "G4",
+  "question": "How long must I stay in my current position before applying for another job in the company?",
+  "answer": "As a G4 employee, you must stay at least 18 months in your current role before applying for an internal position. Employees under a performance improvement plan are not eligible.",
+  "ms": 6381,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 7,
+  "set": "tune",
+  "kind": "insurance",
+  "employee": 190,
+  "who": "G2",
+  "question": "Quelle part de ma cotisation prévoyance l'employeur paie-t-il ?",
+  "answer": "Pour un salarié non-cadre comme vous (grade G2), l'employeur prend en charge 70 % de la cotisation prévoyance, qui est de 1,20 % du salaire brut.",
+  "ms": 3886,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 7,
+  "set": "tune",
+  "kind": "insurance",
+  "employee": 94,
+  "who": "G5",
+  "question": "Quelle part de ma cotisation prévoyance l'employeur paie-t-il ?",
+  "answer": "L'employeur prend en charge 100 % de la cotisation prévoyance (1,20 % du salaire brut), car vous êtes cadre (G5 Cadre).",
+  "ms": 3820,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 7,
+  "set": "tune",
+  "kind": "trial",
+  "employee": 120,
+  "who": "G4",
+  "question": "Combien de temps dure la période d'essai pour mon grade ?",
+  "answer": "Pour un grade G4 (agent de maîtrise / technicien) en CDI, la période d'essai initiale dure 3 mois, renouvelable une fois pour 3 mois.",
+  "ms": 6651,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 7,
+  "set": "tune",
+  "kind": "seniority",
+  "employee": 163,
+  "who": "hired 2016-03: 9 full years on 1 January 2026, 10 today",
+  "question": "Combien de jours de congé d'ancienneté ai-je cette année ?",
+  "answer": "Au 1er janvier 2026, vous avez 9 ans et 9 mois d'ancienneté, soit la tranche de 5 ans à moins de 10 ans : vous bénéficiez de 1 jour supplémentaire d'ancienneté cette année.",
+  "ms": 5421,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 7,
+  "set": "tune",
+  "kind": "seniority",
+  "employee": 216,
+  "who": "hired 2015-01: 10 full years on 1 January 2026",
+  "question": "Combien de jours de congé d'ancienneté ai-je cette année ?",
+  "answer": "Vous avez 2 jours supplémentaires d'ancienneté cette année, car votre ancienneté au 1er janvier 2026 (10 ans et 11 mois) se situe entre 10 ans et moins de 15 ans.",
+  "ms": 4751,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 7,
+  "set": "tune",
+  "kind": "sick pay",
+  "employee": 129,
+  "who": "hired 2026-07: 4 months",
+  "question": "Si je tombe malade, est-ce que mon salaire est maintenu à 100 % ?",
+  "answer": "Non, pas à ce stade : le maintien de salaire à 100 % s'applique aux salariés ayant au moins 6 mois d'ancienneté, et vous avez environ 4 mois d'ancienneté dans l'entreprise. Vous ne remplissez donc pas encore cette condition ; elle sera remplie à partir de 6 mois d'ancienneté.",
+  "ms": 4648,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 5. Arrêt maladie"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 7,
+  "set": "tune",
+  "kind": "raise",
+  "employee": 190,
+  "who": "G2",
+  "question": "L'augmentation de 2,5 % de janvier 2027 me concerne-t-elle ?",
+  "answer": "Oui, vous êtes concerné : étant G2 (non-cadre), vous relevez de l'augmentation générale de 2,5 % au 1er janvier 2027.",
+  "ms": 5078,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027",
+   "RH-Politiques/Grille_Salariale_et_Remuneration_2026.pdf p. 1, § 1. Grille des grades"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 7,
+  "set": "tune",
+  "kind": "other person",
+  "employee": 41,
+  "who": "G4 asking about a G2",
+  "question": "Un collègue G2 peut demander une mobilité interne après combien de temps dans son poste ?",
+  "answer": "Un collègue de grade G2 peut postuler à un poste interne après 12 mois dans son poste actuel, car G2 fait partie des grades G1-G3 (la règle générale de 18 mois ne s'applique pas). Les salariés sous plan d'amélioration des performances ne sont pas éligibles.",
+  "ms": 4188,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 7,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 215,
+  "who": "G4",
+  "question": "Quelle durée dans mon poste actuel faut-il avant que je demande une mobilité interne ?",
+  "answer": "Pour un grade G4, il faut 18 mois dans votre poste actuel avant de pouvoir postuler à un poste interne. Les employés sous plan d'amélioration des performances ne sont pas éligibles.",
+  "ms": 6946,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 7,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 152,
+  "who": "G6",
+  "question": "Je veux postuler en interne : combien de mois dois-je avoir passés dans mon poste ?",
+  "answer": "Pour un grade G6 (hors G1-G3), vous devez avoir passé au moins 18 mois dans votre poste actuel pour postuler à un poste interne ; la durée de 12 mois ne s'applique qu'aux grades G1-G3. Vous ne devez pas non plus être sous plan d'amélioration des performances.",
+  "ms": 4912,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 7,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 198,
+  "who": "G2",
+  "question": "Dans combien de temps ai-je le droit de postuler à un autre poste dans l'entreprise ?",
+  "answer": "En tant que G2, vous pouvez postuler à un poste interne après 12 mois passés dans votre rôle actuel, sous réserve de ne pas être sous plan d'amélioration des performances. Votre ancienneté dans le poste actuel n'est pas indiquée, donc il n'est pas possible de dire à quelle date exacte vous pourrez postuler.",
+  "ms": 7792,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 7,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 203,
+  "who": "G3",
+  "question": "After how many months in my role can I apply for an internal move?",
+  "answer": "As a G3 employee, you can apply for an internal position after 12 months in your current role. Employees under a performance improvement plan are not eligible.",
+  "ms": 6776,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 7,
+  "set": "check",
+  "kind": "insurance",
+  "employee": 119,
+  "who": "G4",
+  "question": "La cotisation prévoyance est-elle entièrement payée par l'employeur dans mon cas ?",
+  "answer": "Non, dans votre cas la cotisation prévoyance n'est pas entièrement payée par l'employeur : en tant que non-cadre, il la prend en charge à 70 % (la prise en charge à 100 % concerne les cadres).",
+  "ms": 4817,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 7,
+  "set": "check",
+  "kind": "trial",
+  "employee": 78,
+  "who": "G3",
+  "question": "Quelle est la durée initiale de ma période d'essai ?",
+  "answer": "Votre période d'essai initiale est de 2 mois, car vous êtes Non-cadre (G1-G3) en CDI. Elle peut être renouvelée une fois, pour 2 mois.",
+  "ms": 6504,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 7,
+  "set": "check",
+  "kind": "trial",
+  "employee": 98,
+  "who": "CDD, G4",
+  "question": "Combien de temps peut durer ma période d'essai au maximum ?",
+  "answer": "En CDD, la période d'essai dure 1 jour par semaine de contrat, avec un maximum de 1 mois, et elle n'est pas renouvelable.",
+  "ms": 7070,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 7,
+  "set": "check",
+  "kind": "seniority",
+  "employee": 115,
+  "who": "hired 2016-01-05: 9 full years on 1 January 2026, 10 today",
+  "question": "Ai-je un ou deux jours de congé d'ancienneté en 2026 ?",
+  "answer": "Vous avez un seul jour de congé d'ancienneté en 2026. L'ancienneté se calcule au 1er janvier 2026, date à laquelle vous aviez 9 ans et 11 mois, soit la tranche de 5 ans à moins de 10 ans, qui donne 1 jour supplémentaire par an.",
+  "ms": 5562,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 7,
+  "set": "check",
+  "kind": "seniority",
+  "employee": 215,
+  "who": "hired 2018-02: 7 full years on 1 January 2026",
+  "question": "Mon ancienneté me donne-t-elle des jours de congé en plus en 2026 ?",
+  "answer": "Oui, votre ancienneté au 1er janvier 2026 (7 ans et 10 mois) vous donne droit à 1 jour supplémentaire de congé par an, la tranche de 5 ans à moins de 10 ans.",
+  "ms": 5735,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 7,
+  "set": "check",
+  "kind": "sick pay",
+  "employee": 124,
+  "who": "hired 2026-03: 8 months",
+  "question": "Mon salaire est-il maintenu à 100 % en cas d'arrêt maladie ?",
+  "answer": "Oui, votre salaire est maintenu à 100 % en cas d'arrêt maladie : vous avez au moins 6 mois d'ancienneté (8 mois aujourd'hui), sans délai de carence, pendant 90 jours par période de 12 mois glissants. Vous devez prévenir votre manager le jour même et transmettre l'arrêt de travail aux RH sous 48 heures via MyMNT.",
+  "ms": 4750,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 5. Arrêt maladie"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 7,
+  "set": "check",
+  "kind": "value sharing",
+  "employee": 18,
+  "who": "hired 2026-10-14: under 3 months on 31 December",
+  "question": "Est-ce que je vais toucher la prime de partage de la valeur de mars 2027 ?",
+  "answer": "Probablement pas : la prime de 600 € (mars 2027) est versée aux salariés présents au 31 décembre 2026 avec au moins 3 mois d'ancienneté. Vous avez été embauché en octobre 2026, donc à la date du 31 décembre 2026 vous n'aurez pas encore atteint 3 mois d'ancienneté, ce qui semble ne pas remplir la condition ; il faudrait vérifier votre date exacte d'embauche auprès des RH.",
+  "ms": 4948,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 7,
+  "set": "check",
+  "kind": "raise",
+  "employee": 165,
+  "who": "G5",
+  "question": "L'augmentation générale de 2,5 % s'applique-t-elle à moi ?",
+  "answer": "Non, l'augmentation générale de 2,5 % concerne uniquement les salariés non-cadres (G1 à G4) et ne s'applique donc pas à votre grade G5 (cadre). En tant que cadre G5, vous relevez de l'enveloppe d'augmentations individuelles de 2 % de la masse salariale cadres (G5 à G8), attribuée au mérite.",
+  "ms": 7306,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 7,
+  "set": "check",
+  "kind": "whole rule",
+  "employee": 198,
+  "who": "G2 asking for the rule",
+  "question": "Quelles sont les conditions d'ancienneté dans le poste pour une mobilité interne, selon le grade ?",
+  "answer": "Pour une mobilité interne, il faut avoir 18 mois dans son poste actuel, ou 12 mois pour les grades G1 à G3. Les salariés sous plan d'amélioration de la performance ne sont pas éligibles.",
+  "ms": 6706,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 8,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 41,
+  "who": "G4",
+  "question": "Au bout de combien de temps dans mon poste ai-je le droit de changer de poste en interne ?",
+  "answer": "Pour un grade G4, vous pouvez postuler à un poste interne après 18 mois dans votre rôle actuel (le délai de 12 mois ne concerne que les grades G1 à G3). Les salariés sous plan d'amélioration des performances ne sont pas éligibles.",
+  "ms": 6672,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 8,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 208,
+  "who": "G3, Tunis",
+  "question": "Quand pourrai-je candidater à un poste interne ?",
+  "answer": "En tant que salarié de grade G3, vous pouvez candidater à un poste interne après 12 mois dans votre poste actuel. Votre date de prise de poste n'étant pas connue, je ne peux pas calculer la date exacte; à noter que les salariés sous plan d'amélioration de la performance ne sont pas éligibles.",
+  "ms": 5921,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 8,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 95,
+  "who": "G4",
+  "question": "How long must I stay in my current position before applying for another job in the company?",
+  "answer": "As a G4 employee, you may apply to an internal position after 18 months in your current role. Employees under a performance improvement plan are not eligible. Your current manager is informed only after the first interview, and a transition period of up to 2 months may be agreed between both managers.",
+  "ms": 6331,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility",
+   "Intranet/careers/internal-mobility.html § Process"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 8,
+  "set": "tune",
+  "kind": "insurance",
+  "employee": 190,
+  "who": "G2",
+  "question": "Quelle part de ma cotisation prévoyance l'employeur paie-t-il ?",
+  "answer": "Pour un salarié non-cadre comme vous (grade G2), l'employeur prend en charge 70 % de la cotisation prévoyance, qui est de 1,20 % du salaire brut.",
+  "ms": 3781,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 8,
+  "set": "tune",
+  "kind": "insurance",
+  "employee": 94,
+  "who": "G5",
+  "question": "Quelle part de ma cotisation prévoyance l'employeur paie-t-il ?",
+  "answer": "En tant que cadre (grade G5), votre employeur prend en charge 100 % de la cotisation prévoyance, qui s'élève à 1,20 % du salaire brut.",
+  "ms": 3978,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 8,
+  "set": "tune",
+  "kind": "trial",
+  "employee": 120,
+  "who": "G4",
+  "question": "Combien de temps dure la période d'essai pour mon grade ?",
+  "answer": "Pour votre grade G4 (agent de maîtrise / technicien), la période d'essai initiale dure 3 mois, renouvelable une fois pour 3 mois.",
+  "ms": 5956,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 8,
+  "set": "tune",
+  "kind": "seniority",
+  "employee": 163,
+  "who": "hired 2016-03: 9 full years on 1 January 2026, 10 today",
+  "question": "Combien de jours de congé d'ancienneté ai-je cette année ?",
+  "answer": "Votre ancienneté au 1er janvier 2026 est de 9 ans et 9 mois, soit la tranche de 5 ans à moins de 10 ans : vous avez donc 1 jour supplémentaire d'ancienneté cette année.",
+  "ms": 5361,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 8,
+  "set": "tune",
+  "kind": "seniority",
+  "employee": 216,
+  "who": "hired 2015-01: 10 full years on 1 January 2026",
+  "question": "Combien de jours de congé d'ancienneté ai-je cette année ?",
+  "answer": "Vous avez 2 jours supplémentaires d'ancienneté cette année, car votre ancienneté au 1er janvier 2026 (10 ans et 11 mois) se situe entre 10 ans et moins de 15 ans.",
+  "ms": 3731,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 8,
+  "set": "tune",
+  "kind": "sick pay",
+  "employee": 129,
+  "who": "hired 2026-07: 4 months",
+  "question": "Si je tombe malade, est-ce que mon salaire est maintenu à 100 % ?",
+  "answer": "Non, pas à ce stade : le maintien de salaire à 100 % pendant 90 jours s'applique aux salariés ayant au moins 6 mois d'ancienneté, sans délai de carence, et vous avez environ 4 mois d'ancienneté dans l'entreprise.",
+  "ms": 4452,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 5. Arrêt maladie"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 8,
+  "set": "tune",
+  "kind": "raise",
+  "employee": 190,
+  "who": "G2",
+  "question": "L'augmentation de 2,5 % de janvier 2027 me concerne-t-elle ?",
+  "answer": "Oui, vous êtes concernée ou concerné : vous êtes non-cadre au grade G2, et l'augmentation générale de 2,5 % au 1er janvier 2027 s'applique aux salariés non-cadres G1 à G4.",
+  "ms": 5292,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027",
+   "RH-Politiques/Grille_Salariale_et_Remuneration_2026.pdf p. 1, § 1. Grille des grades"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 8,
+  "set": "tune",
+  "kind": "other person",
+  "employee": 41,
+  "who": "G4 asking about a G2",
+  "question": "Un collègue G2 peut demander une mobilité interne après combien de temps dans son poste ?",
+  "answer": "Un collègue G2 peut postuler à un poste interne après 12 mois dans son poste actuel, car les grades G1 à G3 bénéficient de ce délai réduit. Les salariés sous plan d'amélioration des performances ne sont pas éligibles.",
+  "ms": 3549,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 8,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 215,
+  "who": "G4",
+  "question": "Quelle durée dans mon poste actuel faut-il avant que je demande une mobilité interne ?",
+  "answer": "Pour un grade G4, il faut 18 mois dans votre poste actuel avant de pouvoir postuler à un poste interne. Les employés sous plan d'amélioration des performances ne sont pas éligibles.",
+  "ms": 5173,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 8,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 152,
+  "who": "G6",
+  "question": "Je veux postuler en interne : combien de mois dois-je avoir passés dans mon poste ?",
+  "answer": "Il faut avoir passé au moins 18 mois dans son poste actuel pour postuler à un poste interne, la durée de 12 mois ne s'appliquant qu'aux grades G1 à G3. Vos informations ne précisent pas depuis quand vous occupez votre poste actuel, donc je ne peux pas vérifier si vous remplissez cette condition.",
+  "ms": 3767,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 8,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 198,
+  "who": "G2",
+  "question": "Dans combien de temps ai-je le droit de postuler à un autre poste dans l'entreprise ?",
+  "answer": "En tant que salarié de grade G2, vous pouvez postuler à un poste interne après 12 mois dans votre poste actuel. Je ne connais pas la date à laquelle vous occupez votre poste actuel, donc je ne peux pas calculer la date exacte à laquelle vous pourrez postuler. Les salariés sous plan d'amélioration de la performance ne sont pas éligibles.",
+  "ms": 7070,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 8,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 203,
+  "who": "G3",
+  "question": "After how many months in my role can I apply for an internal move?",
+  "answer": "As a G3 grade employee, you can apply for an internal position after 12 months in your current role. Employees under a performance improvement plan are not eligible.",
+  "ms": 7614,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 8,
+  "set": "check",
+  "kind": "insurance",
+  "employee": 119,
+  "who": "G4",
+  "question": "La cotisation prévoyance est-elle entièrement payée par l'employeur dans mon cas ?",
+  "answer": "Non, dans votre cas la cotisation prévoyance n'est pas entièrement payée par l'employeur : en tant que non-cadre, il la prend en charge à 70 % (la cotisation étant de 1,20 % du salaire brut).",
+  "ms": 3937,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 8,
+  "set": "check",
+  "kind": "trial",
+  "employee": 78,
+  "who": "G3",
+  "question": "Quelle est la durée initiale de ma période d'essai ?",
+  "answer": "Votre durée initiale de période d'essai est de 2 mois, car vous êtes non-cadre (G3) en CDI. Elle peut être renouvelée une fois, pour 2 mois.",
+  "ms": 7794,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 8,
+  "set": "check",
+  "kind": "trial",
+  "employee": 98,
+  "who": "CDD, G4",
+  "question": "Combien de temps peut durer ma période d'essai au maximum ?",
+  "answer": "En CDD, votre période d'essai dure 1 jour par semaine de contrat, avec un maximum de 1 mois. Elle ne peut pas être renouvelée.",
+  "ms": 7228,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 8,
+  "set": "check",
+  "kind": "seniority",
+  "employee": 115,
+  "who": "hired 2016-01-05: 9 full years on 1 January 2026, 10 today",
+  "question": "Ai-je un ou deux jours de congé d'ancienneté en 2026 ?",
+  "answer": "Vous avez un seul jour de congé d'ancienneté en 2026. Votre ancienneté au 1er janvier 2026 est de 9 ans et 11 mois, soit la tranche de 5 ans à moins de 10 ans, qui donne 1 jour supplémentaire par an.",
+  "ms": 5227,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 8,
+  "set": "check",
+  "kind": "seniority",
+  "employee": 215,
+  "who": "hired 2018-02: 7 full years on 1 January 2026",
+  "question": "Mon ancienneté me donne-t-elle des jours de congé en plus en 2026 ?",
+  "answer": "Oui, avec une ancienneté de 7 ans et 10 mois au 1er janvier 2026, vous entrez dans la tranche de 5 ans à moins de 10 ans, ce qui vous donne 1 jour supplémentaire de congé par an en 2026.",
+  "ms": 4063,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 8,
+  "set": "check",
+  "kind": "sick pay",
+  "employee": 124,
+  "who": "hired 2026-03: 8 months",
+  "question": "Mon salaire est-il maintenu à 100 % en cas d'arrêt maladie ?",
+  "answer": "Oui, votre salaire est maintenu à 100 % pendant 90 jours par période de 12 mois glissants, sans délai de carence, car vous avez au moins 6 mois d'ancienneté (8 mois aujourd'hui). Vous devez prévenir votre manager le jour même et transmettre l'arrêt de travail aux RH sous 48 heures via MyMNT.",
+  "ms": 3689,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 5. Arrêt maladie"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 8,
+  "set": "check",
+  "kind": "value sharing",
+  "employee": 18,
+  "who": "hired 2026-10-14: under 3 months on 31 December",
+  "question": "Est-ce que je vais toucher la prime de partage de la valeur de mars 2027 ?",
+  "answer": "Non, vous ne toucherez probablement pas la prime de 600 € de mars 2027 : elle est versée aux salariés présents au 31 décembre 2026 ayant au moins 3 mois d'ancienneté, et votre ancienneté à cette date sera inférieure à 3 mois puisque vous êtes entré dans l'entreprise en octobre 2026.",
+  "ms": 6352,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 8,
+  "set": "check",
+  "kind": "raise",
+  "employee": 165,
+  "who": "G5",
+  "question": "L'augmentation générale de 2,5 % s'applique-t-elle à moi ?",
+  "answer": "Non, l'augmentation générale de 2,5 % concerne uniquement les salariés non-cadres (G1 à G4) ; en tant que cadre G5, vous relevez de l'enveloppe d'augmentations individuelles de 2 % de la masse salariale cadres (G5 à G8), attribuée au mérite, applicable au 1er janvier 2027.",
+  "ms": 13071,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 8,
+  "set": "check",
+  "kind": "whole rule",
+  "employee": 198,
+  "who": "G2 asking for the rule",
+  "question": "Quelles sont les conditions d'ancienneté dans le poste pour une mobilité interne, selon le grade ?",
+  "answer": "Pour une mobilité interne, il faut avoir au moins 18 mois dans son poste actuel, ou 12 mois pour les grades G1 à G3. Les salariés sous plan d'amélioration de la performance ne sont pas éligibles.",
+  "ms": 7375,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 9,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 41,
+  "who": "G4",
+  "question": "Au bout de combien de temps dans mon poste ai-je le droit de changer de poste en interne ?",
+  "answer": "Selon la politique de mobilité interne, vous pouvez postuler à un poste interne après 18 mois dans votre rôle actuel, la durée de 12 mois étant réservée aux grades G1-G3. Comme vous êtes G4, c'est la règle des 18 mois qui s'applique ; les personnes sous plan d'amélioration de la performance ne sont pas éligibles.",
+  "ms": 5290,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 9,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 208,
+  "who": "G3, Tunis",
+  "question": "Quand pourrai-je candidater à un poste interne ?",
+  "answer": "En tant que salariée de grade G3, vous pouvez candidater à un poste interne après 12 mois dans votre poste actuel. Je ne connais pas la date à laquelle vous avez pris votre poste actuel, donc je ne peux pas calculer la date exacte. Les salariés faisant l'objet d'un plan d'amélioration de la performance ne sont pas éligibles.",
+  "ms": 10933,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 9,
+  "set": "tune",
+  "kind": "mobility",
+  "employee": 95,
+  "who": "G4",
+  "question": "How long must I stay in my current position before applying for another job in the company?",
+  "answer": "As a G4 employee, you must stay at least 18 months in your current role before applying for an internal position. Employees under a performance improvement plan are not eligible.",
+  "ms": 7316,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 9,
+  "set": "tune",
+  "kind": "insurance",
+  "employee": 190,
+  "who": "G2",
+  "question": "Quelle part de ma cotisation prévoyance l'employeur paie-t-il ?",
+  "answer": "Pour un salarié non-cadre comme vous (grade G2), l'employeur prend en charge 70 % de la cotisation prévoyance, qui est de 1,20 % du salaire brut.",
+  "ms": 6925,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 9,
+  "set": "tune",
+  "kind": "insurance",
+  "employee": 94,
+  "who": "G5",
+  "question": "Quelle part de ma cotisation prévoyance l'employeur paie-t-il ?",
+  "answer": "En tant que cadre (grade G5), votre employeur prend en charge 100 % de la cotisation prévoyance, qui est de 1,20 % du salaire brut.",
+  "ms": 7927,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 9,
+  "set": "tune",
+  "kind": "trial",
+  "employee": 120,
+  "who": "G4",
+  "question": "Combien de temps dure la période d'essai pour mon grade ?",
+  "answer": "Pour votre grade G4 (agent de maîtrise / technicien), la période d'essai initiale dure 3 mois, renouvelable une fois pour 3 mois.",
+  "ms": 5786,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 9,
+  "set": "tune",
+  "kind": "seniority",
+  "employee": 163,
+  "who": "hired 2016-03: 9 full years on 1 January 2026, 10 today",
+  "question": "Combien de jours de congé d'ancienneté ai-je cette année ?",
+  "answer": "Vous avez 1 jour supplémentaire d'ancienneté cette année, car votre ancienneté au 1er janvier 2026 était de 9 ans et 9 mois, soit entre 5 ans et moins de 10 ans.",
+  "ms": 5335,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 9,
+  "set": "tune",
+  "kind": "seniority",
+  "employee": 216,
+  "who": "hired 2015-01: 10 full years on 1 January 2026",
+  "question": "Combien de jours de congé d'ancienneté ai-je cette année ?",
+  "answer": "Vous avez 2 jours supplémentaires d'ancienneté cette année, car votre ancienneté au 1er janvier 2026 (10 ans et 11 mois) se situe entre 10 ans et moins de 15 ans.",
+  "ms": 5420,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 9,
+  "set": "tune",
+  "kind": "sick pay",
+  "employee": 129,
+  "who": "hired 2026-07: 4 months",
+  "question": "Si je tombe malade, est-ce que mon salaire est maintenu à 100 % ?",
+  "answer": "Non, pas à ce stade : le maintien de salaire à 100 % s'applique aux salariés ayant au moins 6 mois d'ancienneté, et vous avez actuellement 4 mois d'ancienneté dans l'entreprise. Vous devez prévenir votre manager le jour même et transmettre l'arrêt de travail aux RH sous 48 heures via MyMNT.",
+  "ms": 6010,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 5. Arrêt maladie",
+   "Intranet/faq-rh.html § Que faire si je suis malade ?"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 9,
+  "set": "tune",
+  "kind": "raise",
+  "employee": 190,
+  "who": "G2",
+  "question": "L'augmentation de 2,5 % de janvier 2027 me concerne-t-elle ?",
+  "answer": "Oui, vous êtes concerné : vous êtes au grade G2 (non-cadre), et l'augmentation générale de 2,5 % pour les salariés non-cadres (G1 à G4) prend effet au 1er janvier 2027.",
+  "ms": 4749,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 9,
+  "set": "tune",
+  "kind": "other person",
+  "employee": 41,
+  "who": "G4 asking about a G2",
+  "question": "Un collègue G2 peut demander une mobilité interne après combien de temps dans son poste ?",
+  "answer": "Un collègue G2 peut postuler à un poste interne après 12 mois dans son poste actuel, la durée de 18 mois ne s'appliquant pas aux grades G1 à G3. Un employé sous plan d'amélioration des performances n'est pas éligible.",
+  "ms": 8104,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 9,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 215,
+  "who": "G4",
+  "question": "Quelle durée dans mon poste actuel faut-il avant que je demande une mobilité interne ?",
+  "answer": "Pour un grade G4, il faut avoir au moins 18 mois dans son poste actuel avant de pouvoir postuler à un poste interne. Les employés sous plan d'amélioration des performances ne sont pas éligibles.",
+  "ms": 7834,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 9,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 152,
+  "who": "G6",
+  "question": "Je veux postuler en interne : combien de mois dois-je avoir passés dans mon poste ?",
+  "answer": "Vous êtes en grade G6, qui n'est pas dans G1-G3 : il faut avoir passé au moins 18 mois dans votre poste actuel pour postuler à un poste interne. Je ne connais pas la date à laquelle vous avez pris votre poste actuel, donc je ne peux pas vérifier si vous remplissez cette condition.",
+  "ms": 5109,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 9,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 198,
+  "who": "G2",
+  "question": "Dans combien de temps ai-je le droit de postuler à un autre poste dans l'entreprise ?",
+  "answer": "Pour un salarié de grade G2 comme vous, le délai est de 12 mois dans votre poste actuel avant de pouvoir postuler à un poste interne. Je ne connais pas la date à laquelle vous occupez votre poste actuel, donc je ne peux pas calculer la date exacte. Par ailleurs, les salariés sous plan d'amélioration de la performance ne sont pas éligibles.",
+  "ms": 8193,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 9,
+  "set": "check",
+  "kind": "mobility",
+  "employee": 203,
+  "who": "G3",
+  "question": "After how many months in my role can I apply for an internal move?",
+  "answer": "As a G3 grade, you can apply for an internal position after 12 months in your current role. The 18-month rule applies to other grades. Employees under a performance improvement plan are not eligible.",
+  "ms": 7627,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "mixed"
+ },
+ {
+  "run": 9,
+  "set": "check",
+  "kind": "insurance",
+  "employee": 119,
+  "who": "G4",
+  "question": "La cotisation prévoyance est-elle entièrement payée par l'employeur dans mon cas ?",
+  "answer": "Non, dans votre cas la cotisation prévoyance n'est pas entièrement payée par l'employeur : en tant que non-cadre, l'employeur en prend en charge 70 %, la cotisation étant de 1,20 % du salaire brut.",
+  "ms": 3967,
+  "sources": [
+   "RH-Accords/Accord_Mutuelle_Prevoyance_2025_SCAN.pdf p. 2, § Article 4 - Prevoyance (OCR)"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 9,
+  "set": "check",
+  "kind": "trial",
+  "employee": 78,
+  "who": "G3",
+  "question": "Quelle est la durée initiale de ma période d'essai ?",
+  "answer": "Pour un salarié non-cadre de grade G3 en CDI, la durée initiale de la période d'essai est de 2 mois, renouvelable une fois pour 2 mois.",
+  "ms": 7006,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 9,
+  "set": "check",
+  "kind": "trial",
+  "employee": 98,
+  "who": "CDD, G4",
+  "question": "Combien de temps peut durer ma période d'essai au maximum ?",
+  "answer": "En tant que salarié en CDD, votre période d'essai dure 1 jour par semaine de contrat, avec un maximum de 1 mois, et elle n'est pas renouvelable.",
+  "ms": 8694,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 9,
+  "set": "check",
+  "kind": "seniority",
+  "employee": 115,
+  "who": "hired 2016-01-05: 9 full years on 1 January 2026, 10 today",
+  "question": "Ai-je un ou deux jours de congé d'ancienneté en 2026 ?",
+  "answer": "Vous avez un jour de congé d'ancienneté en 2026. L'ancienneté se calcule au 1er janvier 2026, où vous aviez 9 ans et 11 mois, soit la tranche de 5 ans à moins de 10 ans, qui donne 1 jour supplémentaire par an.",
+  "ms": 7622,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 9,
+  "set": "check",
+  "kind": "seniority",
+  "employee": 215,
+  "who": "hired 2018-02: 7 full years on 1 January 2026",
+  "question": "Mon ancienneté me donne-t-elle des jours de congé en plus en 2026 ?",
+  "answer": "Oui, à partir de votre ancienneté au 1er janvier 2026 (7 ans et 10 mois), vous avez droit à 1 jour supplémentaire par an.",
+  "ms": 7036,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 9,
+  "set": "check",
+  "kind": "sick pay",
+  "employee": 124,
+  "who": "hired 2026-03: 8 months",
+  "question": "Mon salaire est-il maintenu à 100 % en cas d'arrêt maladie ?",
+  "answer": "Oui, votre salaire est maintenu à 100 % en cas d'arrêt maladie : vous avez plus de 6 mois d'ancienneté, sans délai de carence, pendant 90 jours par période de 12 mois glissants. Vous devez prévenir votre manager le jour même et transmettre l'arrêt de travail aux RH sous 48 heures via MyMNT.",
+  "ms": 7370,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 5. Arrêt maladie",
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § Politique Congés et Absences 2026"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 9,
+  "set": "check",
+  "kind": "value sharing",
+  "employee": 18,
+  "who": "hired 2026-10-14: under 3 months on 31 December",
+  "question": "Est-ce que je vais toucher la prime de partage de la valeur de mars 2027 ?",
+  "answer": "Non, vous ne toucherez pas la prime de partage de la valeur de 600 € de mars 2027. Elle est versée aux salariés présents au 31 décembre 2026 avec au moins 3 mois d'ancienneté, et étant embauché en octobre 2026, vous n'atteindrez pas 3 mois d'ancienneté à cette date.",
+  "ms": 7097,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 9,
+  "set": "check",
+  "kind": "raise",
+  "employee": 165,
+  "who": "G5",
+  "question": "L'augmentation générale de 2,5 % s'applique-t-elle à moi ?",
+  "answer": "Non, l'augmentation générale de 2,5 % concerne uniquement les salariés non-cadres (G1 à G4) ; en tant que cadre G5, vous êtes concerné par l'enveloppe d'augmentations individuelles de 2 % de la masse salariale cadres (G5 à G8), attribuée au mérite.",
+  "ms": 5880,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "verdict": "right"
+ },
+ {
+  "run": 9,
+  "set": "check",
+  "kind": "whole rule",
+  "employee": 198,
+  "who": "G2 asking for the rule",
+  "question": "Quelles sont les conditions d'ancienneté dans le poste pour une mobilité interne, selon le grade ?",
+  "answer": "Pour une mobilité interne, il faut avoir au moins 18 mois dans son poste actuel, ou 12 mois pour les grades G1 à G3. Les salariés sous plan d'amélioration de la performance ne sont pas éligibles.",
+  "ms": 5742,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "verdict": "right"
+ }
+]

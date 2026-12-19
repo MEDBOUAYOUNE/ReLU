@@ -1,0 +1,24 @@
+{
+ "what": "8 limit questions (tune set + employee 198), planned 8 times each, then searched one at a time. Found = the passage with the rule is in the 6 given to the writer.",
+ "note": "The two first rows use the same plans. No writer. Measured on 19 Dec with a one-off script.",
+ "results": [
+  {
+   "option": "v9: English keywords if useful, 10 reranked",
+   "found": 58,
+   "of": 64,
+   "search_median_ms": 604
+  },
+  {
+   "option": "20 reranked",
+   "found": 64,
+   "of": 64,
+   "search_median_ms": 3446
+  },
+  {
+   "option": "always English keywords, 10 reranked (chosen)",
+   "found": 64,
+   "of": 64,
+   "search_median_ms": 586
+  }
+ ]
+}

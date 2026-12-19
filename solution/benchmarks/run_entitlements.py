@@ -9,6 +9,7 @@ These questions are ours, not from the dev set.
 import json
 import re
 import sys
+import time
 import urllib.request
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -54,7 +55,7 @@ def judge(result: dict) -> dict:
 def ask(job):
     run, case = job
     group, kind, employee, role, who, question = case[:6]
-    body = {"session_id": f"own-{run}-{CASES.index(case)}", "user": {"employee_id": employee, "role": role}, "message": question}
+    body = {"session_id": f"entitlements-{run}-{CASES.index(case)}-{time.time_ns()}", "user": {"employee_id": employee, "role": role}, "message": question}
     request = urllib.request.Request("http://127.0.0.1:8000/chat", json.dumps(body).encode(), {"Content-Type": "application/json"})
     with urllib.request.urlopen(request, timeout=60) as r:
         out = json.load(r)
