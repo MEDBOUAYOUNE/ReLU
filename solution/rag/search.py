@@ -38,7 +38,7 @@ def fuse(*rankings: list[str]) -> list[str]:
 
 def search(question: str, keywords: str = "", k: int = 10) -> list[dict]:
     """`keywords` are extra search words proposed by the planner."""
-    query = vector(embed(E5, [question], "query")[0])
+    query = vector(embed(E5, [f"{question} {keywords}".strip()], "query")[0])      # with the keywords, English questions find French pages
     with pool("APP_URL").connection() as con:
         by_words = [r[0] for r in con.execute(KEYWORDS, [f"{question} {keywords}", CANDIDATES]).fetchall()]
         by_meaning = [r[0] for r in con.execute(MEANING, [query, CANDIDATES]).fetchall()]

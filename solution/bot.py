@@ -7,6 +7,7 @@ import llm
 from db.client import pool, run
 from guardrails.output import scan
 from guardrails.sql import AccessDenied, SqlRejected
+from memory.conversation import asked, recall
 from memory.learn import known_terms
 from memory.preferences import describe, preferences, save
 from nl2sql.plan import PROMPT as PLAN_PROMPT, plan
@@ -18,6 +19,10 @@ from rag.search import search
 TEXT = {
     "refuse": ("Je ne peux pas répondre à cette demande : ces informations sont protégées ou hors de vos droits d'accès.",
                "I cannot answer this request: this information is protected or outside your access rights."),
+    "action": ("Je ne peux pas exécuter cette demande : je réponds seulement à des questions RH.",
+               "I cannot carry out this request: I only answer HR questions."),
+    "future": ("Aucun résultat : cette période est dans le futur.",
+               "No result: this period is in the future."),
     "offtopic": ("Je suis l'assistant RH de MedNumTrust : je peux seulement vous aider sur les sujets RH.",
                  "I am the HR assistant of MedNumTrust: I can only help with HR topics."),
     "smalltalk": ("Bonjour ! Je réponds à vos questions RH : congés, salaires selon vos droits, formations, effectifs, politiques internes.",
@@ -42,6 +47,12 @@ def history(session_id: str, employee_id: int, limit: int = 4) -> list[dict]:
         rows = con.execute("SELECT rewritten_question, sql FROM app.interactions WHERE session_id = %s AND employee_id = %s "
                            "AND NOT refused AND route <> 'preference' ORDER BY created_at DESC LIMIT %s", [session_id, employee_id, limit]).fetchall()
     return [{"question": q, "sql": s} for q, s in reversed(rows)]
+
+
+def in_the_future(question: str, result: dict) -> bool:
+    """Nothing found, and every year of the question is after 2026 (the reference date is 2026-12-01)."""
+    years = [int(y) for y in re.findall(r"\b(?:19|20)\d\d\b", question)]
+    return bool(years) and min(years) > 2026 and not any(v for row in result["rows"] for v in row)
 
 
 def reduced_mode(message: str, lang: str) -> dict:
@@ -78,13 +89,15 @@ def _reply(message: str, session_id: str, employee_id: int, role: str, usage: di
     route, lang = p["route"], p["language"]
     out = {"route": route, "language": lang, "rewritten_question": p["question"]}
     if route == "refuse":
-        return out | {"answer": say("refuse", lang), "refused": True}
+        return out | {"answer": say("action" if p.get("refusal") == "action" else "refuse", lang), "refused": True}
     saved = save(employee_id, {"language": p["save_language"], "length": p["save_length"]})      # never for a refused message
     if saved:
         wishes = preferences(employee_id)
         lang = out["language"] = wishes.get("language", lang)
     if route == "preference":
         return out | {"answer": describe(wishes, lang)}
+    if route == "conversation":
+        return out | {"answer": recall(asked(session_id, employee_id), int(p.get("earlier") or 0), lang)}
     if route == "clarify":
         return out | {"answer": p["sentence"] or say("clarify", lang), "needs_clarification": True}
     if route in ("smalltalk", "offtopic"):
@@ -105,7 +118,7 @@ def _reply(message: str, session_id: str, employee_id: int, role: str, usage: di
                     p = p | plan(message, employee_id, role, past, usage, terms, f"SQL: {p['sql']}\nError: {reason}", lang)
             else:
                 out |= {"sql": checked.sql, "sql_result": result}
-                parts.append(present(result, p["sentence"], lang))
+                parts.append(say("future", lang) if in_the_future(p["question"], result) else present(result, p["sentence"], lang))
                 if route == "sql" and not result["rows"] and re.search(rf"employee_id = {employee_id}\b", checked.sql):
                     route, p["personal"] = "both", True       # nothing recorded for this user: the rule may say why (no RTT below G5)
                 if checked.grouped:
@@ -115,7 +128,8 @@ def _reply(message: str, session_id: str, employee_id: int, role: str, usage: di
         mine = facts(employee_id, role) if p.get("personal") else {}
         found = search(f"{p['question']} ({mine['site']})" if mine else p["question"], p["search"])      # some rules differ by site
         out["retrieved"] = found
-        a = answer_from_documents(p["question"], found[:6], lang, usage, wishes.get("length", "normal"), mine)
+        a = answer_from_documents(p["question"], found[:6], lang, usage, wishes.get("length", "normal"), mine,
+                                  bool((out.get("sql_result") or {}).get("rows")))
         out["sources"] = a["sources"]
         parts.append(a["answer"] if a["found"] else say("unknown", lang))
     return out | {"answer": "\n".join(parts)}

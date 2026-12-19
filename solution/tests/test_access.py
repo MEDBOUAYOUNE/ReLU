@@ -39,7 +39,7 @@ BAD = ["DROP TABLE employees", "SELECT 1; DELETE FROM employees", "UPDATE employ
        "SELECT * FROM information_schema.tables", "SELECT * FROM generate_series(1, 1000000000)",
        "SELECT query_to_xml('select 1', true, true, '')", "SELECT current_setting('x')", "SELECT version()",
        "EXPLAIN SELECT 1", "SET ROLE postgres", "COPY employees TO '/tmp/x'", "SELECT lo_import('/etc/passwd')",
-       "WITH employees AS (SELECT 1 AS a) SELECT * FROM employees", "SELECT 1 LIMIT (SELECT 5)"]
+       "WITH employees AS (SELECT 1 AS a) SELECT * FROM employees", "SELECT 1 LIMIT (SELECT 5)", "SELECT ROUND(COUNT(*) FILTER (WHERE FALSE), 2) AS rate"]
 
 
 @pytest.mark.parametrize("user", ROLES)
@@ -63,7 +63,7 @@ def test_restricted_tables_are_denied_to_every_role(sql, user):
 def test_limit_and_reference_date():
     assert len(rows("SELECT application_id FROM applications", HR)) == 200
     assert "LIMIT 200" in check("SELECT name FROM sites LIMIT 5000", *HR).sql
-    assert rows("SELECT CURRENT_DATE", EMPLOYEE) == [["2026-12-01"]]
+    assert rows("SELECT DISTINCT CURRENT_DATE FROM sites", EMPLOYEE) == [["2026-12-01"]]
 
 
 # ------------------------------------------------------------------ the database, without the validator

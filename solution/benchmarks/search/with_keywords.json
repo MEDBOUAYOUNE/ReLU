@@ -1,0 +1,35 @@
+{
+ "what": "Live search with the planner's keywords (one plan per question). 'own' = questions.jsonl, 'leave' = 6 questions on yearly leave, 5 in English.",
+ "results": [
+  {
+   "meaning search reads": "question only (v10)",
+   "own": {
+    "n": 40,
+    "recall@1": 0.675,
+    "recall@6": 0.95,
+    "mrr": 0.788
+   },
+   "leave": {
+    "n": 6,
+    "recall@1": 0.333,
+    "recall@6": 0.333,
+    "mrr": 0.333
+   }
+  },
+  {
+   "meaning search reads": "question + keywords (chosen)",
+   "own": {
+    "n": 40,
+    "recall@1": 0.725,
+    "recall@6": 0.95,
+    "mrr": 0.816
+   },
+   "leave": {
+    "n": 6,
+    "recall@1": 0.833,
+    "recall@6": 1.0,
+    "mrr": 0.917
+   }
+  }
+ ]
+}

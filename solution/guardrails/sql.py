@@ -98,6 +98,8 @@ def _check_allowlist(tree: exp.Expression) -> None:
     names = {i.name.lower() for i in tree.find_all(exp.Identifier)}
     if names & RESTRICTED:
         raise AccessDenied("restricted table")
+    if not tree.find(exp.Table):
+        raise SqlRejected("the query reads no table: write the complete query")      # the model sometimes writes a placeholder
     ctes = {c.alias.lower() for c in tree.find_all(exp.CTE)}
     if ctes & TABLES:
         raise SqlRejected("a CTE may not reuse a table name")

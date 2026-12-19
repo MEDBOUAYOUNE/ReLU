@@ -6,7 +6,7 @@ from datetime import date
 
 from db.client import execute
 
-TODAY, NEW_YEAR = date(2026, 12, 1), date(2026, 1, 1)
+TODAY, NEW_YEAR, YEAR_END = date(2026, 12, 1), date(2026, 1, 1), date(2026, 12, 31)
 QUERY = """SELECT p.job_family, p.grade, g.status_label, s.city, e.contract_type, e.fte, e.hire_date
     FROM employees e JOIN job_positions p ON p.position_id = e.position_id JOIN salary_grid g ON g.grade = p.grade
     JOIN sites s ON s.site_id = e.site_id WHERE e.employee_id = {}"""
@@ -26,4 +26,5 @@ def facts(employee_id: int, role: str) -> dict:
     hired = date.fromisoformat(hired)
     return {"job family": family, "grade": f"{grade} ({status})", "site": city, "contract": contract, "working time": f"{fte:.0%}",
             "hired by the company in": f"{hired:%Y-%m}", "seniority in the company today": seniority(hired, TODAY),
-            "seniority in the company on 1 January 2026": seniority(hired, NEW_YEAR)}
+            "seniority in the company on 1 January 2026": seniority(hired, NEW_YEAR),
+            "seniority in the company on 31 December 2026, if still there": seniority(hired, YEAR_END)}
