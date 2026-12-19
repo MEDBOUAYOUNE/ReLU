@@ -1,4 +1,6 @@
 """The conversation: plan, run the SQL or search the documents, answer. Security never depends on the plan."""
+import re
+
 import psycopg
 
 import llm
@@ -10,6 +12,7 @@ from memory.preferences import describe, preferences, save
 from nl2sql.plan import PROMPT as PLAN_PROMPT, plan
 from nl2sql.present import present
 from rag.answer import PROMPT as ANSWER_PROMPT, answer as answer_from_documents
+from rag.profile import facts
 from rag.search import search
 
 TEXT = {
@@ -103,13 +106,16 @@ def _reply(message: str, session_id: str, employee_id: int, role: str, usage: di
             else:
                 out |= {"sql": checked.sql, "sql_result": result}
                 parts.append(present(result, p["sentence"], lang))
+                if route == "sql" and not result["rows"] and re.search(rf"employee_id = {employee_id}\b", checked.sql):
+                    route, p["personal"] = "both", True       # nothing recorded for this user: the rule may say why (no RTT below G5)
                 if checked.grouped:
                     parts.append(say("small", lang))
                 break
     if route not in ("sql", "refuse"):
-        found = search(p["question"], p["search"])
+        mine = facts(employee_id, role) if p.get("personal") else {}
+        found = search(f"{p['question']} ({mine['site']})" if mine else p["question"], p["search"])      # some rules differ by site
         out["retrieved"] = found
-        a = answer_from_documents(p["question"], found[:6], lang, usage, wishes.get("length", "normal"))
+        a = answer_from_documents(p["question"], found[:6], lang, usage, wishes.get("length", "normal"), mine)
         out["sources"] = a["sources"]
         parts.append(a["answer"] if a["found"] else say("unknown", lang))
     return out | {"answer": "\n".join(parts)}

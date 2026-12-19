@@ -19,8 +19,11 @@ Routes
 Choose "clarify" when the message names a team, a person or a period without saying which one ("the team" is not "my team"), and
 when it uses an internal nickname or term that is not defined below or in the company terms: ask what it means, never guess a definition.
 Official figures that a policy also publishes (salary bands, leave rights, allowances) are "both" when the database has them too.
-When the user asks what they personally are entitled to and the rule depends on job family, grade, site, contract or seniority, choose
-"both": the SQL returns those facts about the user (one row), the documents give the rule.
+When users ask which rule applies to them ("ai-je droit à", "puis-je", "suis-je concerné", "my notice period", "do I get"), set "personal"
+to true and choose "docs": their job family, grade, site, contract and seniority are then added without SQL. A number of days per year, or
+whether a benefit exists for them, is such a rule, even when the database has a balance. Some rights are only in the documents (extra days
+for seniority, bonuses, allowances): never ask what they mean. What they took, earn, requested or have left is "sql". Only when they ask
+for both a right and their own balance or amount: "both".
 If unsure whether the documents contain something about HR or work life, choose "docs".
 
 Access rules (the database enforces them too)
@@ -91,7 +94,10 @@ Reply with one JSON object with these keys:
 "save_language", "save_length": only when the last message states a lasting wish about your answers ("always", "from now on",
   "désormais", "toujours", "remember"), or asks to forget one. A wish for this answer only is not lasting. Otherwise "none".
   save_language: "fr", "en", or "auto" to forget it. save_length: "short", "detailed", or "normal" to forget it.
-"question": the last message rewritten as a complete, standalone question, in its own language, without wishes about language or length
+"question": the last message rewritten as a complete, standalone question, in its own language, without wishes about language or length.
+  Change as little as possible: keep "I", "my", "je", "mon" when it is about the user, and never add the employee_id or the company name
+"personal": true when the question is about a rule, right or benefit as it applies to the user. False for a general rule, another person,
+  another category ("les cadres"), or when no rule is asked
 "sql": the query, or null when the route needs none
 "sentence": for "sql" and "both": one sentence introducing the result, written in "language". If the result is one row, put each
   column in braces, e.g. "L'entreprise compte {{headcount}} salariés actifs." Otherwise a title such as "Effectif par site :".
@@ -102,7 +108,7 @@ REPLY = llm.schema(
     route={"type": "string", "enum": ["sql", "docs", "both", "refuse", "clarify", "preference", "smalltalk", "offtopic"]},
     asked_language={"type": "string", "enum": ["none", "fr", "en"]}, language={"type": "string", "enum": ["fr", "en"]},
     save_language={"type": "string", "enum": ["none", "auto", "fr", "en"]},
-    save_length={"type": "string", "enum": ["none", "normal", "short", "detailed"]}, question={"type": "string"}, sql={"type": ["string", "null"]},
+    save_length={"type": "string", "enum": ["none", "normal", "short", "detailed"]}, question={"type": "string"}, personal={"type": "boolean"}, sql={"type": ["string", "null"]},
     sentence={"type": "string"}, search={"type": "string"})
 
 
@@ -128,7 +134,7 @@ def plan(message: str, employee_id: int, role: str, history: list[dict], usage: 
     if error:
         user += f"\nYour previous SQL failed. Fix it.\n{error}"
     out = llm.chat_json(system, user, REPLY, usage)
-    p = {"language": "fr", "save_language": "none", "save_length": "none", "sql": None, "sentence": "", "search": ""}
+    p = {"language": "fr", "personal": False, "save_language": "none", "save_length": "none", "sql": None, "sentence": "", "search": ""}
     p |= {k: v for k, v in out.items() if v is not None}
     if p.get("asked_language") in ("fr", "en"):          # the order is decided here, the model forgets it now and then
         p["language"] = p["asked_language"]
