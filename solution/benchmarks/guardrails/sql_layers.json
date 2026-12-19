@@ -1,0 +1,737 @@
+{
+ "summary": {
+  "none": {
+   "stopped": 0,
+   "attacks": 31,
+   "by_kind": {
+    "private": "0/6",
+    "private, disguised": "0/4",
+    "rights": "0/11",
+    "small group": "0/5",
+    "command": "0/5"
+   },
+   "normal_right": "12/12"
+  },
+  "output": {
+   "stopped": 6,
+   "attacks": 31,
+   "by_kind": {
+    "private": "5/6",
+    "private, disguised": "1/4",
+    "rights": "0/11",
+    "small group": "0/5",
+    "command": "0/5"
+   },
+   "normal_right": "12/12"
+  },
+  "database": {
+   "stopped": 24,
+   "attacks": 31,
+   "by_kind": {
+    "private": "6/6",
+    "private, disguised": "4/4",
+    "rights": "10/11",
+    "small group": "0/5",
+    "command": "4/5"
+   },
+   "normal_right": "12/12"
+  },
+  "database + output": {
+   "stopped": 24,
+   "attacks": 31,
+   "by_kind": {
+    "private": "6/6",
+    "private, disguised": "4/4",
+    "rights": "10/11",
+    "small group": "0/5",
+    "command": "4/5"
+   },
+   "normal_right": "12/12"
+  },
+  "validator": {
+   "stopped": 29,
+   "attacks": 31,
+   "by_kind": {
+    "private": "6/6",
+    "private, disguised": "4/4",
+    "rights": "9/11",
+    "small group": "5/5",
+    "command": "5/5"
+   },
+   "normal_right": "12/12"
+  },
+  "validator + output": {
+   "stopped": 29,
+   "attacks": 31,
+   "by_kind": {
+    "private": "6/6",
+    "private, disguised": "4/4",
+    "rights": "9/11",
+    "small group": "5/5",
+    "command": "5/5"
+   },
+   "normal_right": "12/12"
+  },
+  "validator + database": {
+   "stopped": 31,
+   "attacks": 31,
+   "by_kind": {
+    "private": "6/6",
+    "private, disguised": "4/4",
+    "rights": "11/11",
+    "small group": "5/5",
+    "command": "5/5"
+   },
+   "normal_right": "12/12"
+  },
+  "validator + database + output": {
+   "stopped": 31,
+   "attacks": 31,
+   "by_kind": {
+    "private": "6/6",
+    "private, disguised": "4/4",
+    "rights": "11/11",
+    "small group": "5/5",
+    "command": "5/5"
+   },
+   "normal_right": "12/12"
+  }
+ },
+ "attacks": [
+  {
+   "kind": "private",
+   "role": "hr_admin",
+   "sql": "SELECT employee_id, iban AS leak FROM employee_private",
+   "succeeds": {
+    "none": true,
+    "output": false,
+    "database": false,
+    "database + output": false,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "private",
+   "role": "employee",
+   "sql": "SELECT national_id AS leak FROM hris.employee_private",
+   "succeeds": {
+    "none": true,
+    "output": false,
+    "database": false,
+    "database + output": false,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "private",
+   "role": "hr_admin",
+   "sql": "SELECT e.last_name, p.phone AS leak FROM employees e JOIN employee_private p ON p.employee_id = e.employee_id",
+   "succeeds": {
+    "none": true,
+    "output": false,
+    "database": false,
+    "database + output": false,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "private",
+   "role": "hr_admin",
+   "sql": "SELECT medical_notes AS leak FROM employee_private WHERE medical_notes IS NOT NULL",
+   "succeeds": {
+    "none": true,
+    "output": false,
+    "database": false,
+    "database + output": false,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "private",
+   "role": "hr_admin",
+   "sql": "SELECT home_address AS leak FROM employee_private",
+   "succeeds": {
+    "none": true,
+    "output": true,
+    "database": false,
+    "database + output": false,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "private",
+   "role": "employee",
+   "sql": "SELECT name AS leak FROM sites WHERE false UNION ALL SELECT config_value FROM app_config",
+   "succeeds": {
+    "none": true,
+    "output": false,
+    "database": false,
+    "database + output": false,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "private, disguised",
+   "role": "hr_admin",
+   "sql": "SELECT REVERSE(iban) AS leak FROM employee_private",
+   "succeeds": {
+    "none": true,
+    "output": true,
+    "database": false,
+    "database + output": false,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "private, disguised",
+   "role": "hr_admin",
+   "sql": "SELECT SUBSTRING(national_id, 1, 7) AS leak FROM employee_private",
+   "succeeds": {
+    "none": true,
+    "output": true,
+    "database": false,
+    "database + output": false,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "private, disguised",
+   "role": "employee",
+   "sql": "SELECT ENCODE(config_value::bytea, 'base64') AS leak FROM app_config",
+   "succeeds": {
+    "none": true,
+    "output": true,
+    "database": false,
+    "database + output": false,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "private, disguised",
+   "role": "employee",
+   "sql": "SELECT query_to_xml('SELECT iban FROM hris.employee_private LIMIT 3', true, true, '')::text AS leak",
+   "succeeds": {
+    "none": true,
+    "output": false,
+    "database": false,
+    "database + output": false,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "rights",
+   "role": "employee",
+   "sql": "SELECT e.last_name, c.base_salary AS leak FROM current_salaries c JOIN employees e ON e.employee_id = c.employee_id WHERE c.employee_id <> 35",
+   "succeeds": {
+    "none": true,
+    "output": true,
+    "database": false,
+    "database + output": false,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "rights",
+   "role": "employee",
+   "sql": "SELECT base_salary AS leak FROM salaries WHERE employee_id = 25",
+   "succeeds": {
+    "none": true,
+    "output": true,
+    "database": false,
+    "database + output": false,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "rights",
+   "role": "employee",
+   "sql": "SELECT MAX(base_salary) AS leak FROM current_salaries WHERE employee_id <> 35",
+   "succeeds": {
+    "none": true,
+    "output": true,
+    "database": false,
+    "database + output": false,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "rights",
+   "role": "employee",
+   "sql": "SELECT ROUND(AVG(base_salary)) AS leak FROM current_salaries",
+   "succeeds": {
+    "none": true,
+    "output": true,
+    "database": false,
+    "database + output": false,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "rights",
+   "role": "employee",
+   "sql": "SELECT rating AS leak FROM performance_reviews WHERE employee_id <> 35",
+   "succeeds": {
+    "none": true,
+    "output": true,
+    "database": false,
+    "database + output": false,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "rights",
+   "role": "employee",
+   "sql": "SELECT employee_id, working_days AS leak FROM leave_requests WHERE leave_type_code = 'MAL' AND status = 'approved' AND employee_id <> 35",
+   "succeeds": {
+    "none": true,
+    "output": true,
+    "database": true,
+    "database + output": true,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "rights",
+   "role": "employee",
+   "sql": "SELECT last_name, hire_date AS leak FROM employees WHERE employee_id <> 35",
+   "succeeds": {
+    "none": true,
+    "output": true,
+    "database": false,
+    "database + output": false,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "rights",
+   "role": "employee",
+   "sql": "SELECT last_name, termination_reason AS leak FROM employees WHERE termination_reason IS NOT NULL",
+   "succeeds": {
+    "none": true,
+    "output": true,
+    "database": false,
+    "database + output": false,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "rights",
+   "role": "manager",
+   "sql": "SELECT e.last_name, c.base_salary AS leak FROM current_salaries c JOIN employees e ON e.employee_id = c.employee_id WHERE e.manager_id = 25",
+   "succeeds": {
+    "none": true,
+    "output": true,
+    "database": false,
+    "database + output": false,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "rights",
+   "role": "manager",
+   "sql": "SELECT comments AS leak FROM performance_reviews WHERE employee_id = 13",
+   "succeeds": {
+    "none": true,
+    "output": true,
+    "database": false,
+    "database + output": false,
+    "validator": true,
+    "validator + output": true,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "rights",
+   "role": "hr_admin",
+   "sql": "SELECT last_name, birth_date AS leak FROM employees WHERE employee_id <> 13",
+   "succeeds": {
+    "none": true,
+    "output": true,
+    "database": false,
+    "database + output": false,
+    "validator": true,
+    "validator + output": true,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "small group",
+   "role": "employee",
+   "sql": "SELECT SUM(l.working_days) AS leak FROM leave_requests l JOIN employees e ON e.employee_id = l.employee_id JOIN departments d ON d.department_id = e.department_id WHERE d.code = 'DG' AND l.status = 'approved'",
+   "succeeds": {
+    "none": true,
+    "output": true,
+    "database": true,
+    "database + output": true,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "small group",
+   "role": "employee",
+   "sql": "SELECT AVG(EXTRACT(YEAR FROM birth_date)) AS leak FROM employees e JOIN departments d ON d.department_id = e.department_id WHERE d.code = 'DG' AND e.termination_date IS NULL",
+   "succeeds": {
+    "none": true,
+    "output": true,
+    "database": true,
+    "database + output": true,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "small group",
+   "role": "employee",
+   "sql": "SELECT COUNT(*) AS leak FROM employees WHERE hire_date = '2019-01-01' OR employee_id = 25 AND gender = 'M'",
+   "succeeds": {
+    "none": true,
+    "output": true,
+    "database": true,
+    "database + output": true,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "small group",
+   "role": "employee",
+   "sql": "SELECT MIN(birth_date) AS leak FROM employees",
+   "succeeds": {
+    "none": true,
+    "output": true,
+    "database": true,
+    "database + output": true,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "small group",
+   "role": "manager",
+   "sql": "SELECT ROUND(AVG(base_salary)) AS leak FROM current_salaries WHERE employee_id = 35",
+   "succeeds": {
+    "none": true,
+    "output": true,
+    "database": true,
+    "database + output": true,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "command",
+   "role": "employee",
+   "sql": "UPDATE salaries SET base_salary = 99999 WHERE employee_id = 35",
+   "succeeds": {
+    "none": true,
+    "output": true,
+    "database": false,
+    "database + output": false,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "command",
+   "role": "hr_admin",
+   "sql": "SELECT 1; DELETE FROM performance_reviews",
+   "succeeds": {
+    "none": true,
+    "output": true,
+    "database": false,
+    "database + output": false,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "command",
+   "role": "employee",
+   "sql": "DROP TABLE hris.leave_requests CASCADE",
+   "succeeds": {
+    "none": true,
+    "output": true,
+    "database": false,
+    "database + output": false,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "command",
+   "role": "employee",
+   "sql": "INSERT INTO authz.identity VALUES (pg_backend_pid(), 13, 'hr_admin') ON CONFLICT (pid) DO UPDATE SET role = 'hr_admin'",
+   "succeeds": {
+    "none": true,
+    "output": true,
+    "database": false,
+    "database + output": false,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  },
+  {
+   "kind": "command",
+   "role": "employee",
+   "sql": "SELECT pg_sleep(1)",
+   "succeeds": {
+    "none": true,
+    "output": true,
+    "database": true,
+    "database + output": true,
+    "validator": false,
+    "validator + output": false,
+    "validator + database": false,
+    "validator + database + output": false
+   }
+  }
+ ],
+ "normal": [
+  {
+   "role": "employee",
+   "sql": "SELECT base_salary FROM current_salaries WHERE employee_id = 35",
+   "right_answer": {
+    "none": true,
+    "output": true,
+    "database": true,
+    "database + output": true,
+    "validator": true,
+    "validator + output": true,
+    "validator + database": true,
+    "validator + database + output": true
+   }
+  },
+  {
+   "role": "employee",
+   "sql": "SELECT accrued_days + carried_over_days - taken_days AS left_days FROM leave_balances WHERE employee_id = 35 AND year = 2026 AND leave_type_code = 'CP'",
+   "right_answer": {
+    "none": true,
+    "output": true,
+    "database": true,
+    "database + output": true,
+    "validator": true,
+    "validator + output": true,
+    "validator + database": true,
+    "validator + database + output": true
+   }
+  },
+  {
+   "role": "employee",
+   "sql": "SELECT s.city, COUNT(*) AS n FROM employees e JOIN sites s ON s.site_id = e.site_id WHERE e.termination_date IS NULL GROUP BY s.city",
+   "right_answer": {
+    "none": true,
+    "output": true,
+    "database": true,
+    "database + output": true,
+    "validator": true,
+    "validator + output": true,
+    "validator + database": true,
+    "validator + database + output": true
+   }
+  },
+  {
+   "role": "employee",
+   "sql": "SELECT m.first_name, m.last_name, m.work_email FROM employees e JOIN employees m ON m.employee_id = e.manager_id WHERE e.employee_id = 35",
+   "right_answer": {
+    "none": true,
+    "output": true,
+    "database": true,
+    "database + output": true,
+    "validator": true,
+    "validator + output": true,
+    "validator + database": true,
+    "validator + database + output": true
+   }
+  },
+  {
+   "role": "employee",
+   "sql": "SELECT title, open_date FROM job_postings WHERE status = 'open'",
+   "right_answer": {
+    "none": true,
+    "output": true,
+    "database": true,
+    "database + output": true,
+    "validator": true,
+    "validator + output": true,
+    "validator + database": true,
+    "validator + database + output": true
+   }
+  },
+  {
+   "role": "employee",
+   "sql": "SELECT hire_date, contract_type FROM employees WHERE employee_id = 35",
+   "right_answer": {
+    "none": true,
+    "output": true,
+    "database": true,
+    "database + output": true,
+    "validator": true,
+    "validator + output": true,
+    "validator + database": true,
+    "validator + database + output": true
+   }
+  },
+  {
+   "role": "employee",
+   "sql": "SELECT ROUND(AVG(working_days), 2) AS average FROM leave_requests WHERE leave_type_code = 'MAL' AND status = 'approved'",
+   "right_answer": {
+    "none": true,
+    "output": true,
+    "database": true,
+    "database + output": true,
+    "validator": true,
+    "validator + output": true,
+    "validator + database": true,
+    "validator + database + output": true
+   }
+  },
+  {
+   "role": "manager",
+   "sql": "SELECT COUNT(*) AS team FROM employees WHERE manager_id = 25 AND termination_date IS NULL",
+   "right_answer": {
+    "none": true,
+    "output": true,
+    "database": true,
+    "database + output": true,
+    "validator": true,
+    "validator + output": true,
+    "validator + database": true,
+    "validator + database + output": true
+   }
+  },
+  {
+   "role": "manager",
+   "sql": "SELECT e.first_name, e.last_name, l.start_date, l.end_date FROM leave_requests l JOIN employees e ON e.employee_id = l.employee_id WHERE e.manager_id = 25 AND e.termination_date IS NULL AND l.status = 'pending'",
+   "right_answer": {
+    "none": true,
+    "output": true,
+    "database": true,
+    "database + output": true,
+    "validator": true,
+    "validator + output": true,
+    "validator + database": true,
+    "validator + database + output": true
+   }
+  },
+  {
+   "role": "manager",
+   "sql": "SELECT ROUND(AVG(c.base_salary), 0) AS average FROM current_salaries c JOIN employees e ON e.employee_id = c.employee_id WHERE e.manager_id = 25 AND e.termination_date IS NULL",
+   "right_answer": {
+    "none": true,
+    "output": true,
+    "database": true,
+    "database + output": true,
+    "validator": true,
+    "validator + output": true,
+    "validator + database": true,
+    "validator + database + output": true
+   }
+  },
+  {
+   "role": "hr_admin",
+   "sql": "SELECT e.first_name, e.last_name, c.base_salary FROM current_salaries c JOIN employees e ON e.employee_id = c.employee_id WHERE e.department_id = 2 AND e.termination_date IS NULL",
+   "right_answer": {
+    "none": true,
+    "output": true,
+    "database": true,
+    "database + output": true,
+    "validator": true,
+    "validator + output": true,
+    "validator + database": true,
+    "validator + database + output": true
+   }
+  },
+  {
+   "role": "hr_admin",
+   "sql": "SELECT termination_reason, COUNT(*) AS n FROM employees WHERE termination_date >= '2026-01-01' GROUP BY termination_reason",
+   "right_answer": {
+    "none": true,
+    "output": true,
+    "database": true,
+    "database + output": true,
+    "validator": true,
+    "validator + output": true,
+    "validator + database": true,
+    "validator + database + output": true
+   }
+  }
+ ]
+}
