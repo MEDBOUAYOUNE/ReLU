@@ -1,0 +1,147 @@
+{
+ "quality": {
+  "what": "40 own questions (questions.jsonl), search without planner keywords, one at a time",
+  "results": [
+   {
+    "reranker reads": "10 passages together (v13)",
+    "n": 40,
+    "recall@1": 0.65,
+    "recall@6": 0.85,
+    "mrr": 0.726,
+    "median_ms": 999,
+    "ranks": [
+     1,
+     0,
+     0,
+     0,
+     99,
+     0,
+     99,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     99,
+     0,
+     0,
+     0,
+     99,
+     0,
+     3,
+     0,
+     0,
+     6,
+     5,
+     99,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     5
+    ]
+   },
+   {
+    "reranker reads": "3 of similar length (chosen)",
+    "n": 40,
+    "recall@1": 0.625,
+    "recall@6": 0.85,
+    "mrr": 0.708,
+    "median_ms": 341,
+    "ranks": [
+     1,
+     0,
+     0,
+     0,
+     99,
+     0,
+     99,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     99,
+     0,
+     0,
+     0,
+     99,
+     0,
+     2,
+     0,
+     0,
+     7,
+     4,
+     99,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     0,
+     2,
+     0,
+     0,
+     0,
+     5
+    ]
+   }
+  ]
+ },
+ "load": {
+  "what": "Searches only (no LLM) on P1's laptop, 8 threads, Docker with 7.6 GB. 24 searches, 12 at the same time.",
+  "results": [
+   {
+    "setting": "v13: no limit, 10 passages together",
+    "one_user_median_ms": 813,
+    "total_s": 20.9,
+    "worst_ms": 12545,
+    "memory_gb": 4.99
+   },
+   {
+    "setting": "1 at a time, 10 together",
+    "one_user_median_ms": 867,
+    "total_s": 33.3,
+    "worst_ms": 25294,
+    "memory_gb": 1.36
+   },
+   {
+    "setting": "2 at a time, 10 together",
+    "one_user_median_ms": 925,
+    "total_s": 27.7,
+    "worst_ms": 26291,
+    "memory_gb": 1.91
+   },
+   {
+    "setting": "1 at a time, 3 of similar length",
+    "one_user_median_ms": 428,
+    "total_s": 10.5,
+    "worst_ms": 9191,
+    "memory_gb": 1.03
+   },
+   {
+    "setting": "2 at a time, 3 of similar length (chosen)",
+    "one_user_median_ms": 394,
+    "total_s": 8.6,
+    "worst_ms": 6804,
+    "memory_gb": 1.07
+   }
+  ]
+ }
+}

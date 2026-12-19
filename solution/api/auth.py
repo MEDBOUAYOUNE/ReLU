@@ -18,7 +18,7 @@ from db.client import pool
 SESSION_HOURS = 8
 LOGIN_FAILS = 5                 # failed logins allowed per employee id ...
 LOGIN_WINDOW = 15 * 60          # ... in this many seconds
-CHAT_PER_MINUTE = 30            # questions per employee per minute
+CHAT_PER_MINUTE = 120           # questions per employee per minute (a benchmark asks about 40 with one account)
 
 _lock = threading.Lock()
 _fails: dict[int, deque] = defaultdict(deque)

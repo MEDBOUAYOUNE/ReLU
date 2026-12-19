@@ -1,10 +1,15 @@
 """Small int8 ONNX models on the processor: no GPU, no PyTorch."""
 from functools import lru_cache
 from pathlib import Path
+from threading import Semaphore
 
 import numpy as np
 import onnxruntime as ort
 from tokenizers import Padding, Tokenizer, Truncation
+
+
+AT_ONCE = Semaphore(2)     # more at the same time is slower and can fill the memory (5 GB for 12 questions at once)
+SMALL = 3                  # passages read together by the reranker
 
 
 class Model:
@@ -21,7 +26,8 @@ class Model:
         mask = np.array([e.attention_mask for e in encoded], dtype=np.int64)
         feed = {"input_ids": np.array([e.ids for e in encoded], dtype=np.int64), "attention_mask": mask,
                 "token_type_ids": np.array([e.type_ids for e in encoded], dtype=np.int64)}
-        return self.session.run(None, {k: v for k, v in feed.items() if k in self.inputs})[0], mask
+        with AT_ONCE:
+            return self.session.run(None, {k: v for k, v in feed.items() if k in self.inputs})[0], mask
 
 
 @lru_cache
@@ -40,4 +46,10 @@ def embed(folder: str, texts: list[str], kind: str) -> np.ndarray:
 
 
 def rerank(folder: str, question: str, passages: list[str]) -> np.ndarray:
-    return load(folder).run([(question, p) for p in passages])[0].reshape(-1)
+    """One score per passage. Passages of similar length are read together: short ones are not padded to the longest one."""
+    scores = np.zeros(len(passages), dtype=np.float32)
+    order = sorted(range(len(passages)), key=lambda i: len(passages[i]))
+    for start in range(0, len(order), SMALL):
+        part = order[start:start + SMALL]
+        scores[part] = load(folder).run([(question, passages[i]) for i in part])[0].reshape(-1)
+    return scores

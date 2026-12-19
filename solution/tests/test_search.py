@@ -25,3 +25,17 @@ def test_models_understand_meaning_across_languages():
     question = "How much am I paid for working from home?"
     assert np.argmax(embed(E5, texts, "passage") @ embed(E5, [question], "query")[0]) == 0
     assert np.argmax(rerank(RERANKER, question, texts)) == 0
+
+
+def test_small_batches_keep_the_order_of_the_passages(monkeypatch):
+    import numpy as np
+    from rag import models
+
+    class Fake:
+        def run(self, pairs):
+            assert len(pairs) <= models.SMALL
+            return np.array([[float(len(p))] for _, p in pairs]), None
+    monkeypatch.setattr(models, "load", lambda folder: Fake())
+    passages = ["x" * n for n in (50, 3, 20, 7, 90, 1, 12)]
+    assert models.rerank("folder", "q", passages).tolist() == [50, 3, 20, 7, 90, 1, 12]
+    assert len(models.rerank("folder", "q", [])) == 0
