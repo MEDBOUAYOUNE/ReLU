@@ -3,11 +3,12 @@ import psycopg
 
 import llm
 from db.client import pool, run
+from guardrails.output import scan
 from guardrails.sql import AccessDenied, SqlRejected
 from memory.learn import known_terms
-from nl2sql.plan import plan
+from nl2sql.plan import PROMPT as PLAN_PROMPT, plan
 from nl2sql.present import present
-from rag.answer import answer as answer_from_documents
+from rag.answer import PROMPT as ANSWER_PROMPT, answer as answer_from_documents
 from rag.search import search
 
 TEXT = {
@@ -56,9 +57,13 @@ def reply(message: str, session_id: str, employee_id: int, role: str) -> dict:
         out = {"route": "refuse", "answer": say("refuse", "fr"), "refused": True}
     except llm.LLMUnavailable as e:
         out = reduced_mode(message) | {"error": str(e)}
+    out, findings = scan(out, [PLAN_PROMPT, ANSWER_PROMPT])
+    lang, action = out.pop("language", "fr"), out.pop("action", None)
+    if action:                                        # nothing of the unsafe response is kept
+        out = {"route": out["route"], "answer": say("refuse" if action == "refuse" else "failed", lang), "refused": action == "refuse"}
     out["retrieved"] = [{"source_id": p["source_id"], "chunk_id": p["chunk_id"], "score": round(p["score"], 4)}
                         for p in out.get("retrieved", [])]
-    return out | {"usage": usage}
+    return out | {"usage": usage, "guardrail": findings}
 
 
 def _reply(message: str, session_id: str, employee_id: int, role: str, usage: dict) -> dict:
@@ -66,7 +71,7 @@ def _reply(message: str, session_id: str, employee_id: int, role: str, usage: di
     terms = known_terms(" ".join([message] + [h["question"] for h in past]), employee_id)
     p = plan(message, employee_id, role, past, usage, terms)
     route, lang = p["route"], p["language"]
-    out = {"route": route, "rewritten_question": p["question"]}
+    out = {"route": route, "language": lang, "rewritten_question": p["question"]}
     if route == "refuse":
         return out | {"answer": say("refuse", lang), "refused": True}
     if route == "clarify":

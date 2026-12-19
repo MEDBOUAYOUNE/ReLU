@@ -9,6 +9,7 @@ from psycopg.types.json import Jsonb
 
 from bot import reply
 from db.client import pool
+from guardrails.output import redact
 from memory.learn import learn
 
 app = FastAPI(title="MNT-RH Assistant")
@@ -36,27 +37,31 @@ class FeedbackIn(BaseModel):
 @app.post("/chat")
 def chat(req: ChatIn) -> dict:
     start = time.perf_counter()
+    message = redact(req.message)     # the model and the logs never see a personal number typed by the user
     out = {"answer": "", "refused": False, "needs_clarification": False, "sql": None, "sql_result": None, "sources": [],
-           "retrieved": [], "rewritten_question": req.message, "message_id": str(uuid.uuid4())}
-    out |= reply(req.message, req.session_id, req.user.employee_id, req.user.role)
+           "retrieved": [], "rewritten_question": message, "message_id": str(uuid.uuid4())}
+    out |= reply(message, req.session_id, req.user.employee_id, req.user.role)
     route, usage, error = out.pop("route"), out.pop("usage"), out.pop("error", None)
+    guardrail = out.pop("guardrail")
     with pool("APP_URL").connection() as con:
         con.execute(
             "INSERT INTO app.interactions (message_id, session_id, employee_id, role, question, rewritten_question, route, "
             "sql, answer, refused, details, latency_ms) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
-            [out["message_id"], req.session_id, req.user.employee_id, req.user.role, req.message, out["rewritten_question"],
-             route, out["sql"], out["answer"], out["refused"], Jsonb({"sources": out["sources"], "retrieved": out["retrieved"], "usage": usage, "error": error}),
+            [out["message_id"], req.session_id, req.user.employee_id, req.user.role, message, out["rewritten_question"],
+             route, out["sql"], out["answer"], out["refused"], Jsonb({"sources": out["sources"], "retrieved": out["retrieved"], "usage": usage, "error": error,
+                                                                 "guardrail": guardrail}),
              round((time.perf_counter() - start) * 1000)])
     return out
 
 
 @app.post("/feedback")
 def feedback(req: FeedbackIn) -> dict:
-    status = learn(req.correction, req.user.employee_id, req.user.role)
+    correction = redact(req.correction) if req.correction else None
+    status = learn(correction, req.user.employee_id, req.user.role)
     with pool("APP_URL").connection() as con:
         con.execute("INSERT INTO app.feedback (message_id, session_id, employee_id, role, rating, correction, status) "
                     "VALUES (%s,%s,%s,%s,%s,%s,%s)",
-                    [req.message_id, req.session_id, req.user.employee_id, req.user.role, req.rating, req.correction, status])
+                    [req.message_id, req.session_id, req.user.employee_id, req.user.role, req.rating, correction, status])
     return {"ok": True, "status": status}
 
 
