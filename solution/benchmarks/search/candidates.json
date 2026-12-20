@@ -1,0 +1,113 @@
+{
+ "what": "Does the writer receive the passage that holds the rule? Writer = best 6 after reranking + passages next to the best ones on their page. Keywords written by the v16 planner, same keywords for each setting.",
+ "mob": "3 phrasings about internal mobility, planned 40, 20 and 20 times",
+ "own": "40 own questions (questions.jsonl)",
+ "chosen": "14 reranked, neighbours of the best 2",
+ "note": "A first test with one phrasing and a wrong site (Lyon instead of Paris) suggested that 14 alone was enough: it is not.",
+ "results": [
+  {
+   "reranked": 10,
+   "neighbours of best": 0,
+   "mob": "72/80",
+   "by phrasing": {
+    "Au bout de combien de tem": "32/40",
+    "How long must I stay in m": "20/20",
+    "Quand puis-je candidater ": "20/20"
+   },
+   "own": "38/40",
+   "passages to writer": 6.0,
+   "characters": 2646
+  },
+  {
+   "reranked": 10,
+   "neighbours of best": 1,
+   "mob": "72/80",
+   "by phrasing": {
+    "Au bout de combien de tem": "32/40",
+    "How long must I stay in m": "20/20",
+    "Quand puis-je candidater ": "20/20"
+   },
+   "own": "38/40",
+   "passages to writer": 6.7,
+   "characters": 2770
+  },
+  {
+   "reranked": 10,
+   "neighbours of best": 2,
+   "mob": "76/80",
+   "by phrasing": {
+    "Au bout de combien de tem": "36/40",
+    "How long must I stay in m": "20/20",
+    "Quand puis-je candidater ": "20/20"
+   },
+   "own": "38/40",
+   "passages to writer": 7.4,
+   "characters": 3046
+  },
+  {
+   "reranked": 10,
+   "neighbours of best": 3,
+   "mob": "76/80",
+   "by phrasing": {
+    "Au bout de combien de tem": "36/40",
+    "How long must I stay in m": "20/20",
+    "Quand puis-je candidater ": "20/20"
+   },
+   "own": "38/40",
+   "passages to writer": 8.3,
+   "characters": 3338
+  },
+  {
+   "reranked": 14,
+   "neighbours of best": 0,
+   "mob": "56/80",
+   "by phrasing": {
+    "Au bout de combien de tem": "36/40",
+    "How long must I stay in m": "20/20",
+    "Quand puis-je candidater ": "0/20"
+   },
+   "own": "38/40",
+   "passages to writer": 6.0,
+   "characters": 2423
+  },
+  {
+   "reranked": 14,
+   "neighbours of best": 1,
+   "mob": "75/80",
+   "by phrasing": {
+    "Au bout de combien de tem": "36/40",
+    "How long must I stay in m": "20/20",
+    "Quand puis-je candidater ": "19/20"
+   },
+   "own": "38/40",
+   "passages to writer": 6.7,
+   "characters": 2571
+  },
+  {
+   "reranked": 14,
+   "neighbours of best": 2,
+   "mob": "80/80",
+   "by phrasing": {
+    "Au bout de combien de tem": "40/40",
+    "How long must I stay in m": "20/20",
+    "Quand puis-je candidater ": "20/20"
+   },
+   "own": "38/40",
+   "passages to writer": 7.4,
+   "characters": 2864
+  },
+  {
+   "reranked": 14,
+   "neighbours of best": 3,
+   "mob": "80/80",
+   "by phrasing": {
+    "Au bout de combien de tem": "40/40",
+    "How long must I stay in m": "20/20",
+    "Quand puis-je candidater ": "20/20"
+   },
+   "own": "38/40",
+   "passages to writer": 8.3,
+   "characters": 3126
+  }
+ ]
+}

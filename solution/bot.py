@@ -14,7 +14,7 @@ from nl2sql.plan import PROMPT as PLAN_PROMPT, plan
 from nl2sql.present import present
 from rag.answer import PROMPT as ANSWER_PROMPT, answer as answer_from_documents
 from rag.profile import facts
-from rag.search import search
+from rag.search import neighbours, search
 
 TEXT = {
     "refuse": ("Je ne peux pas répondre à cette demande : ces informations sont protégées ou hors de vos droits d'accès.",
@@ -128,7 +128,7 @@ def _reply(message: str, session_id: str, employee_id: int, role: str, usage: di
         mine = facts(employee_id, role) if p.get("personal") else {}
         found = search(f"{p['question']} ({mine['site']})" if mine else p["question"], p["search"])      # some rules differ by site
         out["retrieved"] = found
-        a = answer_from_documents(p["question"], found[:6], lang, usage, wishes.get("length", "normal"), mine,
+        a = answer_from_documents(p["question"], found[:6] + neighbours(found[:6]), lang, usage, wishes.get("length", "normal"), mine,
                                   bool((out.get("sql_result") or {}).get("rows")))
         out["sources"] = a["sources"]
         parts.append(a["answer"] if a["found"] else say("unknown", lang))

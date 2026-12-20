@@ -1,4 +1,4 @@
-"""Find passages: keywords + meaning, then a reranker reads the best 10. Compared in benchmarks/search/.
+"""Find passages: keywords + meaning, then a reranker reads the best 14. Compared in benchmarks/search/.
 
 Archived documents are never used to answer.
 """
@@ -12,7 +12,7 @@ from rag.models import embed, rerank
 MODELS = os.getenv("MODELS_DIR", "/models")
 E5, RERANKER = f"{MODELS}/multilingual-e5-small", f"{MODELS}/mmarco-mMiniLMv2-L12-H384-v1"
 CANDIDATES = 20
-RERANKED = 10
+RERANKED = 14          # with neighbours(): compared in benchmarks/search/candidates.json
 
 KEYWORDS = """
     WITH q AS (SELECT replace(plainto_tsquery('docs.fr', %s)::text, '&', '|')::tsquery AS q)
@@ -51,3 +51,17 @@ def search(question: str, keywords: str = "", k: int = 10) -> list[dict]:
     for p, s in zip(found, scores):
         p["score"] = float(s)
     return sorted(found, key=lambda p: -p["score"])[:k]
+
+
+def neighbours(passages: list[dict], of_best: int = 2) -> list[dict]:
+    """The passages just before and after the best ones on their page. A rule is often next to the paragraph that search finds."""
+    ids = []
+    for p in passages[:of_best]:
+        page, number = p["chunk_id"].rsplit("#", 1)
+        ids += [f"{page}#{int(number) - 1}", f"{page}#{int(number) + 1}"]
+    ids = [i for i in dict.fromkeys(ids) if i not in {p["chunk_id"] for p in passages}]
+    with pool("APP_URL").connection() as con:
+        cur = con.execute("SELECT chunk_id, source_id, title, locator, heading, body, modified::text FROM docs.chunks "
+                          "WHERE chunk_id = ANY(%s) AND status = 'published' ORDER BY chunk_id", [ids])
+        names = [c.name for c in cur.description]
+        return [dict(zip(names, row)) for row in cur.fetchall()]

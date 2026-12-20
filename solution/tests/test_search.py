@@ -39,3 +39,15 @@ def test_small_batches_keep_the_order_of_the_passages(monkeypatch):
     passages = ["x" * n for n in (50, 3, 20, 7, 90, 1, 12)]
     assert models.rerank("folder", "q", passages).tolist() == [50, 3, 20, 7, 90, 1, 12]
     assert len(models.rerank("folder", "q", [])) == 0
+
+
+def test_neighbours_come_from_the_same_page_and_never_from_archives():
+    from db.client import pool
+    from rag.search import neighbours
+    with pool("APP_URL").connection() as con:
+        status = dict(con.execute("SELECT chunk_id, status FROM docs.chunks").fetchall())
+    page = "Intranet/careers/internal-mobility.html"
+    assert [p["chunk_id"] for p in neighbours([{"chunk_id": f"{page}#0"}, {"chunk_id": f"{page}#2"}])] == [f"{page}#1", f"{page}#3"]
+    old = [c for c, s in status.items() if s != "published"]
+    assert old and neighbours([{"chunk_id": c} for c in old], of_best=len(old)) == []
+    assert neighbours([]) == []

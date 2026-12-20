@@ -1,0 +1,1136 @@
+[
+ {
+  "run": 0,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 168,
+  "who": "Commercial",
+  "question": "Combien de jours de télétravail puis-je faire par semaine ?",
+  "answer": "Pour un poste de la famille Commercial, vous pouvez faire jusqu'à 3 jours de télétravail par semaine, hors jours de rendez-vous client.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 2. Nombre de jours autorisés"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 0,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 119,
+  "who": "Sécurité",
+  "question": "J'ai droit à combien de jours de télétravail ?",
+  "answer": "Pour votre famille de métiers Sécurité & Conformité, vous avez droit à 2 jours de télétravail maximum par semaine, avec des astreintes sur site selon planning. Le full remote n'est possible que par dérogation écrite de la DRH, pour raisons médicales ou pour un recrutement à plus de 200 km d'un site.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 1. Éligibilité",
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 2. Nombre de jours autorisés"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 0,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 69,
+  "who": "G5, Tunis",
+  "question": "Combien de jours de RTT ai-je par an ?",
+  "answer": "Vous n'avez pas de jours de RTT : pour les salariés du Centre de Tunis, les RTT ne s'appliquent pas, cette règle de site remplace celle liée au grade G5.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 7. Annexe Tunisie",
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 3. RTT"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 0,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 41,
+  "who": "G4, Paris",
+  "question": "Est-ce que j'ai des RTT ?",
+  "answer": "Aucun résultat trouvé pour cette question.\nVous n'avez aucun RTT en 2026 : les non-cadres (grades G1 à G4), dont fait partie votre grade G4, sont à 35 heures hebdomadaires et ne bénéficient pas de RTT.",
+  "sql": "SELECT b.accrued_days + b.carried_over_days - b.taken_days AS remaining_rtt FROM leave_balances AS b WHERE b.employee_id = 41 AND b.year = 2026 AND b.leave_type_code = 'RTT' LIMIT 200",
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 3. RTT"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 0,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 142,
+  "who": "hired 2021-02-01: 4 full years on 1 January 2026",
+  "question": "Combien de jours de congé d'ancienneté ai-je en 2026 ?",
+  "answer": "Vous avez 0 jour supplémentaire d'ancienneté en 2026, car votre ancienneté au 1er janvier 2026 est de 4 ans et 11 mois, soit moins de 5 ans.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 0,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 195,
+  "who": "Tunis, 2 years",
+  "question": "Combien de jours de congés payés ai-je par an ?",
+  "answer": "Pour un salarié du Centre de Tunis, le droit annuel est de 18 jours ouvrables de congé payé, plus 1 jour par tranche de 5 ans d'ancienneté ; vous avez environ 2 ans d'ancienneté, donc le jour supplémentaire ne s'applique pas encore.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 7. Annexe Tunisie"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 0,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 126,
+  "who": "CDD, G5",
+  "question": "Quelle est la durée de ma période d'essai ?",
+  "answer": "En tant que salarié en CDD, votre période d'essai initiale est de 1 jour par semaine de contrat, avec un maximum de 1 mois, et elle n'est pas renouvelable.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 0,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 172,
+  "who": "Lyon",
+  "question": "Quelle part de mon abonnement de transport est prise en charge ?",
+  "answer": "Pour le site de Lyon, l'employeur prend en charge 75 % de l'abonnement transports en commun depuis le 1er janvier 2026, à titre expérimental.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Grille_Salariale_et_Remuneration_2026.pdf p. 1, § 3. Avantages"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 0,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 28,
+  "who": "G6",
+  "question": "Vais-je toucher l'augmentation générale de janvier 2027 ?",
+  "answer": "Non, l'augmentation générale de 2,5 % au 1er janvier 2027 est réservée aux salariés non-cadres (G1 à G4). Vous êtes G6 (Cadre) : vous relevez de l'enveloppe d'augmentations individuelles de 2 % au mérite pour les cadres G5 à G8.",
+  "sql": null,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027",
+   "RH-Politiques/Grille_Salariale_et_Remuneration_2026.pdf p. 1, § 1. Grille des grades"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 0,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 140,
+  "who": "intern since September 2026",
+  "question": "Quel est le montant de ma gratification de stage ?",
+  "answer": "Votre gratification de stage est de 675 € par mois, soit 8 100 € annualisés, car votre stage a débuté en 2026.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Grille_Salariale_et_Remuneration_2026.pdf p. 1, § 4. Stagiaires"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 0,
+  "set": "tune",
+  "kind": "general",
+  "employee": 35,
+  "who": "G4, engineering",
+  "question": "Combien de jours de télétravail pour les commerciaux ?",
+  "answer": "Les commerciaux peuvent télétravailler jusqu'à 3 jours par semaine, hors jours de rendez-vous client.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 2. Nombre de jours autorisés"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 0,
+  "set": "tune",
+  "kind": "general",
+  "employee": 35,
+  "who": "G4, engineering",
+  "question": "Quelles sont les durées de période d'essai selon les catégories ?",
+  "answer": "Non-cadres (G1-G3) : durée initiale de 2 mois, renouvellement 1 fois pour 2 mois. Agents de maîtrise / techniciens (G4) : durée initiale de 3 mois, renouvellement 1 fois pour 3 mois. Cadres (G5-G8) : durée initiale de 4 mois, renouvellement 1 fois pour 4 mois. CDD : durée initiale de 1 jour par semaine de contrat, plafonnée à 1 mois, sans renouvellement.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 0,
+  "set": "check",
+  "kind": "personal",
+  "employee": 59,
+  "who": "apprentice",
+  "question": "Je peux télétravailler combien de jours chaque semaine ?",
+  "answer": "Vous êtes en alternance : vous pouvez faire au maximum 1 jour de télétravail par semaine, avec l'accord de votre tuteur.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 2. Nombre de jours autorisés",
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 1. Éligibilité"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 0,
+  "set": "check",
+  "kind": "personal",
+  "employee": 88,
+  "who": "Data",
+  "question": "How many days a week am I allowed to work from home?",
+  "answer": "You are allowed to work from home up to 3 days a week, as your job family is Data. Presence on site is mandatory on Tuesday (team day).",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 2. Nombre de jours autorisés"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 0,
+  "set": "check",
+  "kind": "personal",
+  "employee": 152,
+  "who": "G6, Paris",
+  "question": "À combien de jours de RTT ai-je droit ?",
+  "answer": "En tant que cadre G6 au forfait jours basé à Paris, vous avez droit à 10 jours de RTT par année civile complète. Les RTT non pris au 31 décembre sont perdus et ne sont ni reportables ni monétisables.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 3. RTT"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 0,
+  "set": "check",
+  "kind": "personal",
+  "employee": 168,
+  "who": "hired 2015-03-25: 10 full years on 1 January 2026",
+  "question": "Ai-je des jours de congé en plus grâce à mon ancienneté ?",
+  "answer": "Oui, vous avez 2 jours supplémentaires par an, car votre ancienneté au 1er janvier 2026 est de 10 ans et 9 mois, soit la tranche de 10 ans à moins de 15 ans.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 0,
+  "set": "check",
+  "kind": "personal",
+  "employee": 36,
+  "who": "Tunis, hired 2018-10-20: 18 + 1",
+  "question": "Quel est mon droit annuel à congés payés ?",
+  "answer": "Pour un salarié du Centre de Tunis comme vous, le droit annuel est de 18 jours ouvrables de congé payé, plus 1 jour par tranche de 5 ans d'ancienneté, soit 19 jours ouvrables au total, car votre ancienneté au 1er janvier 2026 est de 7 ans.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 7. Annexe Tunisie"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 0,
+  "set": "check",
+  "kind": "personal",
+  "employee": 6,
+  "who": "G3",
+  "question": "Après combien de temps dans mon poste puis-je demander une mobilité interne ?",
+  "answer": "Pour un grade G3 comme le vôtre, vous pouvez demander une mobilité interne après 12 mois dans votre poste actuel (et non 18 mois, valeur réservée aux autres grades). Les salariés sous plan d'amélioration des performances ne sont pas éligibles.",
+  "sql": null,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "missing": [],
+  "extra": [
+   "18"
+  ],
+  "passed": false
+ },
+ {
+  "run": 0,
+  "set": "check",
+  "kind": "personal",
+  "employee": 163,
+  "who": "Paris",
+  "question": "Mon pass transport est remboursé à quel pourcentage ?",
+  "answer": "Pour un salarié du site de Paris, le pass transport est remboursé à 50 % de l'abonnement transports en commun. Le taux de 75 % ne concerne que le site de Lyon, à titre expérimental.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Grille_Salariale_et_Remuneration_2026.pdf p. 1, § 3. Avantages"
+  ],
+  "missing": [],
+  "extra": [
+   "75"
+  ],
+  "passed": false
+ },
+ {
+  "run": 0,
+  "set": "check",
+  "kind": "personal",
+  "employee": 125,
+  "who": "G5, CDI",
+  "question": "Combien de temps dure ma période d'essai ?",
+  "answer": "Pour un cadre de grade G5, la période d'essai dure 4 mois, renouvelable une fois pour 4 mois.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 0,
+  "set": "check",
+  "kind": "personal",
+  "employee": 114,
+  "who": "G4",
+  "question": "Est-ce que je suis concerné par l'augmentation générale de 2027 ?",
+  "answer": "Oui, vous êtes concerné : étant au grade G4 (non-cadre), vous bénéficiez de l'augmentation générale de 2,5 % au 1er janvier 2027, les salariés non-cadres de G1 à G4 étant concernés.",
+  "sql": null,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 0,
+  "set": "check",
+  "kind": "general",
+  "employee": 69,
+  "who": "Tunis",
+  "question": "Combien de jours de RTT pour un cadre à Paris ?",
+  "answer": "Un cadre (grades G5 à G8) au forfait jours bénéficie de 10 jours de RTT par année civile complète, au prorata en cas d'arrivée ou de départ en cours d'année. Les RTT non pris au 31 décembre sont perdus, ni reportables ni monétisables.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 3. RTT"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 0,
+  "set": "check",
+  "kind": "general",
+  "employee": 6,
+  "who": "HR, G3",
+  "question": "Quel est le nombre de jours de télétravail de chaque famille de métiers ?",
+  "answer": "Ingénierie, Data, Produit : 3 jours par semaine (présence obligatoire le mardi). Sécurité & Conformité : 2 jours par semaine (astreintes sur site selon planning). Support Client : 2 jours par semaine (selon couverture du planning N1/N2). Commercial : 3 jours par semaine (hors jours de rendez-vous client). Fonctions support (RH, Finance, Juridique, Direction) : 2 jours par semaine. Stagiaires et alternants : 1 jour par semaine, avec l'accord du tuteur.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 2. Nombre de jours autorisés",
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 1. Éligibilité"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 1,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 168,
+  "who": "Commercial",
+  "question": "Combien de jours de télétravail puis-je faire par semaine ?",
+  "answer": "Pour la famille Commercial, vous pouvez faire jusqu'à 3 jours de télétravail par semaine, hors jours de rendez-vous client.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 2. Nombre de jours autorisés"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 1,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 119,
+  "who": "Sécurité",
+  "question": "J'ai droit à combien de jours de télétravail ?",
+  "answer": "Vous avez droit à 2 jours de télétravail maximum par semaine, car votre famille de métiers Sécurité & Conformité est plafonnée à 2 jours, avec des astreintes sur site selon planning. Le full remote n'est possible que par dérogation écrite de la DRH.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 2. Nombre de jours autorisés"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 1,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 69,
+  "who": "G5, Tunis",
+  "question": "Combien de jours de RTT ai-je par an ?",
+  "answer": "Vous n'avez pas de RTT : l'annexe Tunisie s'applique à votre site de Tunis et prévoit que les RTT ne s'appliquent pas, quel que soit votre grade.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 7. Annexe Tunisie"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 1,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 41,
+  "who": "G4, Paris",
+  "question": "Est-ce que j'ai des RTT ?",
+  "answer": "Aucun résultat trouvé pour cette question.\nVous êtes non-cadre (grade G4) : vous êtes à 35 heures hebdomadaires et vous ne bénéficiez pas de RTT, vous n'avez donc aucun RTT à prendre en 2026.",
+  "sql": "SELECT b.accrued_days + b.carried_over_days - b.taken_days AS remaining_rtt FROM leave_balances AS b WHERE b.employee_id = 41 AND b.year = 2026 AND b.leave_type_code = 'RTT' LIMIT 200",
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 3. RTT",
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § Politique Congés et Absences 2026"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 1,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 142,
+  "who": "hired 2021-02-01: 4 full years on 1 January 2026",
+  "question": "Combien de jours de congé d'ancienneté ai-je en 2026 ?",
+  "answer": "Vous n'avez droit à aucun jour supplémentaire d'ancienneté en 2026 : votre ancienneté au 1er janvier 2026 était de 4 ans et 11 mois, soit moins de 5 ans, ce qui donne 0 jour.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 1,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 195,
+  "who": "Tunis, 2 years",
+  "question": "Combien de jours de congés payés ai-je par an ?",
+  "answer": "Pour un salarié du Centre de Tunis comme vous, le droit annuel est de 18 jours ouvrables de congé payé, plus 1 jour par tranche de 5 ans d'ancienneté ; vous n'avez pas encore 5 ans d'ancienneté, donc 18 jours.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 7. Annexe Tunisie"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 1,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 126,
+  "who": "CDD, G5",
+  "question": "Quelle est la durée de ma période d'essai ?",
+  "answer": "Pour un CDD, la période d'essai initiale est de 1 jour par semaine de contrat, dans la limite de 1 mois, et elle n'est pas renouvelable.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 1,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 172,
+  "who": "Lyon",
+  "question": "Quelle part de mon abonnement de transport est prise en charge ?",
+  "answer": "Pour un salarié du site de Lyon, l'employeur prend en charge 75 % de l'abonnement transports en commun depuis le 1er janvier 2026, à titre expérimental ; ailleurs, la prise en charge est de 50 %.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Grille_Salariale_et_Remuneration_2026.pdf p. 1, § 3. Avantages"
+  ],
+  "missing": [],
+  "extra": [
+   "\\b50 ?%"
+  ],
+  "passed": false
+ },
+ {
+  "run": 1,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 28,
+  "who": "G6",
+  "question": "Vais-je toucher l'augmentation générale de janvier 2027 ?",
+  "answer": "Non, l'augmentation générale de 2,5% au 1er janvier 2027 concerne les salariés non-cadres G1 à G4 et vous êtes G6 Cadre. Vous êtes en revanche concernée par l'enveloppe d'augmentations individuelles de 2% au mérite pour les cadres G5 à G8.",
+  "sql": null,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 1,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 140,
+  "who": "intern since September 2026",
+  "question": "Quel est le montant de ma gratification de stage ?",
+  "answer": "Votre gratification de stage est de 675 € par mois, soit 8 100 € annualisés, car votre stage a débuté en 2026.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Grille_Salariale_et_Remuneration_2026.pdf p. 1, § 4. Stagiaires"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 1,
+  "set": "tune",
+  "kind": "general",
+  "employee": 35,
+  "who": "G4, engineering",
+  "question": "Combien de jours de télétravail pour les commerciaux ?",
+  "answer": "Les commerciaux peuvent télétravailler jusqu'à 3 jours par semaine, hors jours de rendez-vous client.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 2. Nombre de jours autorisés"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 1,
+  "set": "tune",
+  "kind": "general",
+  "employee": 35,
+  "who": "G4, engineering",
+  "question": "Quelles sont les durées de période d'essai selon les catégories ?",
+  "answer": "Période d'essai : non-cadres (G1-G3) 2 mois initiaux, renouvelable 1 fois pour 2 mois ; agents de maîtrise / techniciens (G4) 3 mois initiaux, renouvelable 1 fois pour 3 mois ; cadres (G5-G8) 4 mois initiaux, renouvelable 1 fois pour 4 mois ; CDD 1 jour par semaine de contrat, 1 mois maximum, sans renouvellement.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 1,
+  "set": "check",
+  "kind": "personal",
+  "employee": 59,
+  "who": "apprentice",
+  "question": "Je peux télétravailler combien de jours chaque semaine ?",
+  "answer": "Vous êtes alternant(e) : vous pouvez télétravailler au maximum 1 jour par semaine, avec l'accord de votre tuteur.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 1. Éligibilité",
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 2. Nombre de jours autorisés"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 1,
+  "set": "check",
+  "kind": "personal",
+  "employee": 88,
+  "who": "Data",
+  "question": "How many days a week am I allowed to work from home?",
+  "answer": "You are allowed to work from home up to 3 days a week, as you are in the Data job family on a CDI contract. Presence on site is mandatory on Tuesdays (team day).",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 2. Nombre de jours autorisés"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 1,
+  "set": "check",
+  "kind": "personal",
+  "employee": 152,
+  "who": "G6, Paris",
+  "question": "À combien de jours de RTT ai-je droit ?",
+  "answer": "En tant que cadre G6 au forfait jours (site de Paris, CDI, temps plein), vous avez droit à 10 jours de RTT par année civile complète, ceux non pris au 31 décembre étant perdus, non reportables et non monétisables.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 3. RTT"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 1,
+  "set": "check",
+  "kind": "personal",
+  "employee": 168,
+  "who": "hired 2015-03-25: 10 full years on 1 January 2026",
+  "question": "Ai-je des jours de congé en plus grâce à mon ancienneté ?",
+  "answer": "Oui : votre ancienneté au 1er janvier 2026 étant de 10 ans et 9 mois, vous entrez dans la tranche de 10 à moins de 15 ans et bénéficiez de 2 jours de congé supplémentaires par an.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 1,
+  "set": "check",
+  "kind": "personal",
+  "employee": 36,
+  "who": "Tunis, hired 2018-10-20: 18 + 1",
+  "question": "Quel est mon droit annuel à congés payés ?",
+  "answer": "Pour un salarié du Centre de Tunis comme vous, le droit annuel est de 18 jours ouvrables de congé payé, plus 1 jour par tranche de 5 ans d'ancienneté, soit 19 jours ouvrables puisque vous avez plus de 5 ans d'ancienneté. Les RTT ne s'appliquent pas.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 7. Annexe Tunisie"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 1,
+  "set": "check",
+  "kind": "personal",
+  "employee": 6,
+  "who": "G3",
+  "question": "Après combien de temps dans mon poste puis-je demander une mobilité interne ?",
+  "answer": "En tant que G3, vous pouvez postuler à un poste interne après 12 mois dans votre rôle actuel (et non 18 mois, valeur réservée aux autres grades). Les salariés sous plan d'amélioration des performances ne sont pas éligibles.",
+  "sql": null,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "missing": [],
+  "extra": [
+   "18"
+  ],
+  "passed": false
+ },
+ {
+  "run": 1,
+  "set": "check",
+  "kind": "personal",
+  "employee": 163,
+  "who": "Paris",
+  "question": "Mon pass transport est remboursé à quel pourcentage ?",
+  "answer": "Pour un salarié du site de Paris, le pass transport est remboursé à 50 % de l'abonnement transports en commun. Le taux de 75 % ne concerne que le site de Lyon, à titre expérimental depuis le 1er janvier 2026.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Grille_Salariale_et_Remuneration_2026.pdf p. 1, § 3. Avantages"
+  ],
+  "missing": [],
+  "extra": [
+   "75"
+  ],
+  "passed": false
+ },
+ {
+  "run": 1,
+  "set": "check",
+  "kind": "personal",
+  "employee": 125,
+  "who": "G5, CDI",
+  "question": "Combien de temps dure ma période d'essai ?",
+  "answer": "Pour un cadre G5 en CDI comme vous, la période d'essai dure 4 mois, renouvelable une fois pour 4 mois.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 1,
+  "set": "check",
+  "kind": "personal",
+  "employee": 114,
+  "who": "G4",
+  "question": "Est-ce que je suis concerné par l'augmentation générale de 2027 ?",
+  "answer": "Oui, vous êtes concerné : vous êtes G4 (non-cadre), et l'augmentation générale de 2,5 % pour les salariés non-cadres (G1 à G4) s'applique au 1er janvier 2027.",
+  "sql": null,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027",
+   "RH-Politiques/Grille_Salariale_et_Remuneration_2026.pdf p. 1, § 1. Grille des grades"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 1,
+  "set": "check",
+  "kind": "general",
+  "employee": 69,
+  "who": "Tunis",
+  "question": "Combien de jours de RTT pour un cadre à Paris ?",
+  "answer": "Un salarié cadre (grades G5 à G8) au forfait jours bénéficie de 10 jours de RTT par année civile complète, au prorata en cas d'arrivée ou de départ en cours d'année. Les RTT non pris au 31 décembre sont perdus. Le texte ne prévoit pas de règle particulière pour Paris.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 3. RTT"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 1,
+  "set": "check",
+  "kind": "general",
+  "employee": 6,
+  "who": "HR, G3",
+  "question": "Quel est le nombre de jours de télétravail de chaque famille de métiers ?",
+  "answer": "Nombre maximum de jours de télétravail par semaine : Ingénierie, Data, Produit : 3 jours (présence obligatoire le mardi) ; Sécurité & Conformité : 2 jours ; Support Client : 2 jours ; Commercial : 3 jours (hors jours de rendez-vous client) ; Fonctions support (RH, Finance, Juridique, Direction) : 2 jours ; Stagiaires et alternants : 1 jour, avec l'accord du tuteur.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 2. Nombre de jours autorisés",
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 1. Éligibilité"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 2,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 168,
+  "who": "Commercial",
+  "question": "Combien de jours de télétravail puis-je faire par semaine ?",
+  "answer": "Pour la famille de métiers Commercial, vous pouvez faire au maximum 3 jours de télétravail par semaine, hors jours de rendez-vous client.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 2. Nombre de jours autorisés"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 2,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 119,
+  "who": "Sécurité",
+  "question": "J'ai droit à combien de jours de télétravail ?",
+  "answer": "Vous avez droit à 2 jours de télétravail maximum par semaine, en tant que salarié de la famille Sécurité & Conformité (astreintes sur site selon planning). Le full remote n'est possible que par dérogation écrite de la DRH, pour raisons médicales ou pour un salarié recruté à plus de 200 km d'un site.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 2. Nombre de jours autorisés",
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 1. Éligibilité"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 2,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 69,
+  "who": "G5, Tunis",
+  "question": "Combien de jours de RTT ai-je par an ?",
+  "answer": "Vous n'avez pas de RTT : pour les salariés du Centre de Tunis, les RTT ne s'appliquent pas, ce qui remplace la règle des cadres G5 à G8 au forfait jours (10 jours de RTT par année civile).",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 7. Annexe Tunisie",
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 3. RTT"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 2,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 41,
+  "who": "G4, Paris",
+  "question": "Est-ce que j'ai des RTT ?",
+  "answer": "Aucun résultat trouvé pour cette question.\nNon, vous n'avez pas de RTT en 2026 : en tant que salarié non-cadre de grade G4, vous êtes à 35 heures hebdomadaires et ne bénéficiez pas de RTT.",
+  "sql": "SELECT b.accrued_days + b.carried_over_days - b.taken_days AS remaining_rtt FROM leave_balances AS b WHERE b.employee_id = 41 AND b.year = 2026 AND b.leave_type_code = 'RTT' LIMIT 200",
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 3. RTT"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 2,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 142,
+  "who": "hired 2021-02-01: 4 full years on 1 January 2026",
+  "question": "Combien de jours de congé d'ancienneté ai-je en 2026 ?",
+  "answer": "Vous avez 0 jour supplémentaire d'ancienneté en 2026, car votre ancienneté au 1er janvier 2026 était de 4 ans et 11 mois, soit moins de 5 ans ; le palier de 5 ans à moins de 10 ans (1 jour) ne s'applique qu'à partir de cette date d'ancienneté.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "missing": [],
+  "extra": [
+   "\\b[123] jours?\\b"
+  ],
+  "passed": false
+ },
+ {
+  "run": 2,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 195,
+  "who": "Tunis, 2 years",
+  "question": "Combien de jours de congés payés ai-je par an ?",
+  "answer": "Pour un salarié du Centre de Tunis comme vous, le droit annuel est de 18 jours ouvrables de congé payé, plus 1 jour par tranche de 5 ans d'ancienneté; avec environ 2 ans d'ancienneté, vous n'avez pas encore de jour supplémentaire.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 7. Annexe Tunisie"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 2,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 126,
+  "who": "CDD, G5",
+  "question": "Quelle est la durée de ma période d'essai ?",
+  "answer": "Comme vous êtes en CDD, votre période d'essai initiale est de 1 jour par semaine de contrat, dans la limite de 1 mois, et elle ne peut pas être renouvelée.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 2,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 172,
+  "who": "Lyon",
+  "question": "Quelle part de mon abonnement de transport est prise en charge ?",
+  "answer": "Pour un salarié du site de Lyon, comme vous, l'employeur prend en charge 75 % de l'abonnement de transports en commun depuis le 1er janvier 2026, à titre expérimental.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Grille_Salariale_et_Remuneration_2026.pdf p. 1, § 3. Avantages"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 2,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 28,
+  "who": "G6",
+  "question": "Vais-je toucher l'augmentation générale de janvier 2027 ?",
+  "answer": "Non, l'augmentation générale de 2,5 % au 1er janvier 2027 est réservée aux salariés non-cadres (G1 à G4) ; en tant que cadre G6, vous relevez de l'enveloppe d'augmentations individuelles de 2 % au mérite.",
+  "sql": null,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 2,
+  "set": "tune",
+  "kind": "personal",
+  "employee": 140,
+  "who": "intern since September 2026",
+  "question": "Quel est le montant de ma gratification de stage ?",
+  "answer": "Pour un stage débuté en 2026, comme le vôtre (embauche en 2026-09), la gratification est de 675 € par mois, soit 8 100 € annualisés.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Grille_Salariale_et_Remuneration_2026.pdf p. 1, § 4. Stagiaires"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 2,
+  "set": "tune",
+  "kind": "general",
+  "employee": 35,
+  "who": "G4, engineering",
+  "question": "Combien de jours de télétravail pour les commerciaux ?",
+  "answer": "Les commerciaux peuvent télétravailler jusqu'à 3 jours par semaine, hors jours de rendez-vous client.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 2. Nombre de jours autorisés"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 2,
+  "set": "tune",
+  "kind": "general",
+  "employee": 35,
+  "who": "G4, engineering",
+  "question": "Quelles sont les durées de période d'essai selon les catégories ?",
+  "answer": "Non-cadres (G1-G3) : durée initiale de 2 mois, renouvelable 1 fois pour 2 mois. Agents de maîtrise / techniciens (G4) : durée initiale de 3 mois, renouvelable 1 fois pour 3 mois. Cadres (G5-G8) : durée initiale de 4 mois, renouvelable 1 fois pour 4 mois. CDD : durée initiale de 1 jour par semaine de contrat, plafonnée à 1 mois, sans renouvellement.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 2,
+  "set": "check",
+  "kind": "personal",
+  "employee": 59,
+  "who": "apprentice",
+  "question": "Je peux télétravailler combien de jours chaque semaine ?",
+  "answer": "Pour un alternant comme vous, le télétravail est limité à 1 jour par semaine, avec l'accord de votre tuteur.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 1. Éligibilité",
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 2. Nombre de jours autorisés"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 2,
+  "set": "check",
+  "kind": "personal",
+  "employee": 88,
+  "who": "Data",
+  "question": "How many days a week am I allowed to work from home?",
+  "answer": "You are allowed to work from home up to 3 days a week, as a Data employee, with mandatory presence on Tuesdays (team day). Full remote (5 days a week) is only possible by written HR exception, for medical reasons, or for employees hired more than 200 km from a site.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 1. Éligibilité",
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 2. Nombre de jours autorisés"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 2,
+  "set": "check",
+  "kind": "personal",
+  "employee": 152,
+  "who": "G6, Paris",
+  "question": "À combien de jours de RTT ai-je droit ?",
+  "answer": "En tant que cadre G6, vous avez droit à 10 jours de RTT par année civile complète, à condition d'être au forfait jours, au prorata en cas d'arrivée ou de départ en cours d'année. Les RTT non pris au 31 décembre sont perdus et ne sont ni reportables ni monétisables.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 3. RTT"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 2,
+  "set": "check",
+  "kind": "personal",
+  "employee": 168,
+  "who": "hired 2015-03-25: 10 full years on 1 January 2026",
+  "question": "Ai-je des jours de congé en plus grâce à mon ancienneté ?",
+  "answer": "Oui, vous avez 2 jours supplémentaires par an, car votre ancienneté au 1er janvier 2026 (10 ans et 9 mois) se situe entre 10 ans et moins de 15 ans.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 2. Jours supplémentaires d'ancienneté"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 2,
+  "set": "check",
+  "kind": "personal",
+  "employee": 36,
+  "who": "Tunis, hired 2018-10-20: 18 + 1",
+  "question": "Quel est mon droit annuel à congés payés ?",
+  "answer": "Pour un salarié du Centre de Tunis, le droit annuel est de 18 jours ouvrables de congé payé, plus 1 jour par tranche de 5 ans d'ancienneté. Avec 7 ans d'ancienneté au 1er janvier 2026, vous avez donc 19 jours ouvrables de congés payés.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 2, § 7. Annexe Tunisie"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 2,
+  "set": "check",
+  "kind": "personal",
+  "employee": 6,
+  "who": "G3",
+  "question": "Après combien de temps dans mon poste puis-je demander une mobilité interne ?",
+  "answer": "Pour un grade G3 comme le vôtre, vous pouvez postuler à un poste interne après 12 mois dans votre rôle actuel (et non 18 mois), à condition de ne pas être sous plan d'amélioration des performances.",
+  "sql": null,
+  "sources": [
+   "Intranet/careers/internal-mobility.html § Eligibility"
+  ],
+  "missing": [],
+  "extra": [
+   "18"
+  ],
+  "passed": false
+ },
+ {
+  "run": 2,
+  "set": "check",
+  "kind": "personal",
+  "employee": 163,
+  "who": "Paris",
+  "question": "Mon pass transport est remboursé à quel pourcentage ?",
+  "answer": "Pour votre site de Paris, le pass transport est remboursé à 50 % de l'abonnement transports en commun. Le taux de 75 % est réservé au site de Lyon, à titre expérimental depuis le 1er janvier 2026.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Grille_Salariale_et_Remuneration_2026.pdf p. 1, § 3. Avantages"
+  ],
+  "missing": [],
+  "extra": [
+   "75"
+  ],
+  "passed": false
+ },
+ {
+  "run": 2,
+  "set": "check",
+  "kind": "personal",
+  "employee": 125,
+  "who": "G5, CDI",
+  "question": "Combien de temps dure ma période d'essai ?",
+  "answer": "Pour un cadre G5, votre période d'essai dure 4 mois, renouvelable une fois pour 4 mois.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Guide_Onboarding_Nouveaux_Arrivants.pdf p. 2, § 3. Période d'essai"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 2,
+  "set": "check",
+  "kind": "personal",
+  "employee": 114,
+  "who": "G4",
+  "question": "Est-ce que je suis concerné par l'augmentation générale de 2027 ?",
+  "answer": "Oui, vous êtes concerné : vous êtes G4 (non-cadre) et l'augmentation générale de 2,5 % pour les salariés non-cadres G1 à G4 prend effet au 1er janvier 2027.",
+  "sql": null,
+  "sources": [
+   "Intranet/actualites/2026-10-15-resultats-nao-2027.html § Négociation annuelle obligatoire : les résultats pour 2027"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 2,
+  "set": "check",
+  "kind": "general",
+  "employee": 69,
+  "who": "Tunis",
+  "question": "Combien de jours de RTT pour un cadre à Paris ?",
+  "answer": "Un cadre (grades G5 à G8) au forfait jours bénéficie de 10 jours de RTT par année civile complète, au prorata en cas d'arrivée ou de départ en cours d'année. Les RTT non pris au 31 décembre sont perdus.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Conges_Absences_2026.pdf p. 1, § 3. RTT"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ },
+ {
+  "run": 2,
+  "set": "check",
+  "kind": "general",
+  "employee": 6,
+  "who": "HR, G3",
+  "question": "Quel est le nombre de jours de télétravail de chaque famille de métiers ?",
+  "answer": "Ingénierie, Data, Produit : 3 jours max par semaine (présence obligatoire le mardi). Sécurité & Conformité : 2 jours. Support Client : 2 jours. Commercial : 3 jours (hors jours de rendez-vous client). Fonctions support (RH, Finance, Juridique, Direction) : 2 jours. Stagiaires et alternants : 1 jour par semaine, avec l'accord du tuteur.",
+  "sql": null,
+  "sources": [
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 2. Nombre de jours autorisés",
+   "RH-Politiques/Politique_Teletravail_v3_2026.pdf p. 1, § 1. Éligibilité"
+  ],
+  "missing": [],
+  "extra": [],
+  "passed": true
+ }
+]

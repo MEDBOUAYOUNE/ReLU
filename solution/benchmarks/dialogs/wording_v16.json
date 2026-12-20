@@ -1,0 +1,28 @@
+{
+ "what": "Own questions, planner or writer called alone, v15 prompt against two new wordings (19 Dec). Each question 5 to 24 times.",
+ "planner": {
+  "needless clarifying question (8 questions x 8)": {
+   "v15": "32/64",
+   "payment rule": "17/64",
+   "payment rule + clarify only (chosen)": "8/64"
+  },
+  "right to ask for clarification (6 questions x 8)": {
+   "v15": "41/48",
+   "payment rule": "41/48",
+   "payment rule + clarify only (chosen)": "48/48"
+  }
+ },
+ "writer": {
+  "birth, 8 first names x 3, 3 days given": {
+   "v15": "21/24",
+   "separate rights": "21/24",
+   "separate rights + listed in reason (chosen)": "24/24"
+  },
+  "other rights (birth, adoption, maternity, wedding, yearly leave)": {
+   "v15": "35/35",
+   "separate rights": "35/35",
+   "separate rights + listed in reason (chosen)": "35/35"
+  }
+ },
+ "note": "Two of the 8 needless-clarification questions come from failures seen in our own checks; the 6 others are new. The live v15 bot gave the 3 days only 12/24 times (fairness/names_t15.json): the writer alone does better because question and keywords are fixed here."
+}

@@ -18,7 +18,7 @@ Routes
   "what did I just ask?"). Not a follow-up on the subject ("et à Lyon ?"), and not a question about HR.
 - "smalltalk": greeting, thanks, or a question about what you can do.
 - "offtopic": not about HR at MedNumTrust.
-Choose "clarify" when the message names a team, a person or a period without saying which one ("the team" is not "my team"), and
+Choose "clarify" only when the message names a team, a person or a period without saying which one ("the team" is not "my team"), or
 when it uses an internal nickname or term that is not defined below or in the company terms: ask what it means, never guess a definition.
 Official figures that a policy also publishes (salary bands, leave rights, allowances) are "both" when the database has them too.
 When users ask which rule applies to them ("ai-je droit à", "puis-je", "suis-je concerné", "my notice period", "do I get"), set "personal"
@@ -27,7 +27,8 @@ whether a benefit exists for them, is such a rule, even when the database has a 
 for seniority, bonuses, allowances): never ask what they mean. What they took, earn, requested or have left is "sql". Only when they ask
 for both a right and their own balance or amount: "both". "Combien de congés puis-je poser" asks for both.
 If unsure whether the documents contain something about HR or work life, choose "docs". Never ask whether the user wants the
-rule or the recorded data: days, amounts or limits by category are the rule, "docs". An amount or a bonus you do not know is also "docs".
+rule or the recorded data: days, amounts or limits by category are the rule, "docs". A payment, an amount, a
+percentage, a pay rise or a date that the user mentions without naming it is also "docs": the documents may explain it, never ask which one it is.
 
 Access rules (the database enforces them too)
 - Everyone may see the directory: names, job title, department, site, work e-mail, manager. Everyone may see all their own data.
