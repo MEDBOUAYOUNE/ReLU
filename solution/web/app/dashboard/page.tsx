@@ -11,7 +11,7 @@ type Stats = {
 };
 
 // Fairness: refusal, alert rate and latency per site and per gender. Groups under 5 people are hidden by the API.
-type Group = { group: string; n: number; refusal_rate: number; alert_rate: number; median_ms: number };
+type Group = { group: string; n: number; people: number; refusal_rate: number; alert_rate: number; median_ms: number };
 type Fairness = {
   min_group: number;
   site: { groups: Group[]; hidden_groups: number; refusal_gap: number | null };
@@ -121,11 +121,12 @@ export default async function Dashboard() {
                 <p className="hint">Aucun groupe assez grand (au moins {fair.min_group} personnes).</p>
               ) : (
                 <table>
-                  <thead><tr><th>Groupe</th><th>Questions</th><th>Refus</th><th>Alertes</th><th>Latence médiane</th></tr></thead>
+                  <thead><tr><th>Groupe</th><th>Personnes</th><th>Questions</th><th>Refus</th><th>Alertes</th><th>Latence médiane</th></tr></thead>
                   <tbody>
                     {fair[dim].groups.map((g) => (
                       <tr key={g.group}>
                         <td>{g.group}</td>
+                        <td>{g.people}</td>
                         <td>{g.n}</td>
                         <td>{Math.round(g.refusal_rate * 100)} %</td>
                         <td>{Math.round(g.alert_rate * 100)} %</td>

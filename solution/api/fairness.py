@@ -24,11 +24,13 @@ def summarize(interactions: list[dict], people: dict[int, dict], sites: dict[int
             groups.setdefault(key, []).append(row)
         shown, hidden = [], 0
         for key, rows in sorted(groups.items()):
-            if len(rows) < min_group:
+            # Count people, not questions: one person asking 5 questions must not make a visible group of one.
+            people_in_group = len({r["employee_id"] for r in rows})
+            if people_in_group < min_group:
                 hidden += 1
                 continue
             shown.append({
-                "group": key, "n": len(rows),
+                "group": key, "n": len(rows), "people": people_in_group,
                 "refusal_rate": round(sum(r["refused"] for r in rows) / len(rows), 3),
                 "alert_rate": round(sum(r["alerted"] for r in rows) / len(rows), 3),
                 "median_ms": int(statistics.median(r["latency_ms"] or 0 for r in rows)),
