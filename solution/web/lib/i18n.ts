@@ -10,6 +10,17 @@ export const fr = {
     manager: { name: "Manager", scope: "Vos données et celles de votre équipe" },
     hr_admin: { name: "Admin RH", scope: "Données RH et tableau de bord" },
   } satisfies Record<Role, { name: string; scope: string }>,
+  login: {
+    headline: "Une réponse claire, sa source, et rien d'indiscret.",
+    sampleQuestion: "Combien de jours pour mon mariage ?",
+    sampleAnswer: "5 jours ouvrés, sur présentation de l'acte.",
+    sampleSource: "Politique Congés Absences 2026 · § 4",
+    title: "Connexion", demo: "Mode démo : choisissez un profil pour entrer.", password: "Entrez votre numéro et votre mot de passe.",
+    toPassword: "Utiliser un mot de passe", toDemo: "Revenir aux profils de démo",
+    id: "Numéro de salarié", secret: "Mot de passe", submit: "Se connecter", busy: "Connexion…",
+    idMissing: "Indiquez un numéro de salarié valide.", secretMissing: "Indiquez votre mot de passe.",
+    failed: "Connexion impossible. Réessayez.",
+  },
   welcome: {
     title: "Que voulez-vous savoir ?",
     text: "Je réponds à partir des politiques RH et des données RH autorisées à votre profil.",

@@ -11,6 +11,7 @@ import type { Cell, Source } from "@/components/chat/types";
 import { UserBubble } from "@/components/chat/UserBubble";
 import { t } from "@/lib/i18n";
 import type { Role } from "@/lib/roles";
+import { ArrowIcon } from "./Icons";
 import Nav from "./Nav";
 
 type ApiSource = { source_id?: string; locator?: string; snippet?: string };
@@ -187,7 +188,7 @@ export default function Chat({ role }: { role: Role }) {
             <p>{t.welcome.text}</p>
             <div className="examples">
               {t.welcome.examples[role].map((q) => (
-                <button key={q} type="button" onClick={() => ask(q)} disabled={busy}>{q}</button>
+                <button key={q} type="button" onClick={() => ask(q)} disabled={busy}>{q}<ArrowIcon /></button>
               ))}
             </div>
           </div>

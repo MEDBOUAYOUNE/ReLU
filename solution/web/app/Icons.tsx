@@ -84,3 +84,27 @@ export function ThumbIcon({ down }: { down?: boolean }) {
     </svg>
   );
 }
+
+const ROLE_PATHS = {
+  employee: "M10 9.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3.5 17.5c.4-3.4 3-5.3 6.5-5.3s6.100 1.900 6.500 5.300",
+  manager: "M7 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM1.800 16.800c.3-3 2.300-4.800 5.200-4.800s4.900 1.800 5.200 4.800M13 3.300a3 3 0 0 1 0 5.400M14.800 12.400c2 .6 3.200 2.200 3.400 4.400",
+  hr_admin: "M10 2.200 16.500 4.600v4.900c0 4-2.600 6.900-6.500 8.300-3.900-1.400-6.500-4.300-6.500-8.300V4.600ZM7.200 10l2 2 3.600-4",
+} as const;
+
+export function RoleIcon({ role }: { role: keyof typeof ROLE_PATHS }) {
+  return (
+    <svg className="icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6"
+         strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={ROLE_PATHS[role]} />
+    </svg>
+  );
+}
+
+export function ArrowIcon() {
+  return (
+    <svg className="icon" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8"
+         strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 10h12M11 5l5 5-5 5" />
+    </svg>
+  );
+}
