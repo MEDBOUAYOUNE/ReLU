@@ -1,0 +1,83 @@
+/* MNT-RH Assistant: design tokens, copied from the brand kit. The only file with hex colours.
+   next-themes sets data-theme on <html>. The "light" selector lets /design show both themes on one page. */
+
+:root,
+[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f4f7f5;
+  --ink: #0b0b10;
+  --muted: #59625e;
+  --line: #d9e1dc;
+  --brand: #0b5d3b;
+  --brand-hover: #08472d;
+  --brand-soft: #e5f1ea;
+  --on-brand: #ffffff;
+  --accent: #1d4e89;          /* sources and citations only */
+  --accent-soft: #e8eef7;
+  --ok: #1d7037;
+  --ok-soft: #e6f3e9;
+  --warn: #8a4a00;
+  --warn-soft: #fdf1df;
+  --refusal: #3d4757;         /* calm refusal, never red */
+  --refusal-soft: #eef1f5;
+  --refusal-line: #c5cdd8;
+  --error: #b42318;           /* real system errors only */
+  --error-soft: #fdecea;
+  --focus: #0b5d3b;           /* focus ring, 2px offset */
+  --chart-1: #0072b2;
+  --chart-2: #d55e00;
+  --chart-3: #009e73;
+  --chart-4: #cc79a7;
+
+  --font-head: "Space Grotesk", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* App type scale (px) */
+  --fs-h1: 24px;
+  --fs-h2: 18px;
+  --fs-body: 15px;
+  --fs-small: 13px;
+  --fs-label: 12px;
+  --lh-body: 1.55;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b0b10;
+  --surface: #16171d;
+  --ink: #eef1ef;
+  --muted: #a1aaa6;
+  --line: #2b2e36;
+  --brand: #00a862;
+  --brand-hover: #1fbf7a;
+  --brand-soft: #0e2a1e;
+  --on-brand: #0b0b10;
+  --accent: #8fb8ea;          /* sources and citations only */
+  --accent-soft: #16233a;
+  --ok: #56c98f;
+  --ok-soft: #0f2619;
+  --warn: #f0b45c;
+  --warn-soft: #2a1f0e;
+  --refusal: #b9c3d1;         /* calm refusal, never red */
+  --refusal-soft: #1b1f28;
+  --refusal-line: #3a4252;
+  --error: #ff8f85;           /* real system errors only */
+  --error-soft: #2d1513;
+  --focus: #00a862;
+  --chart-1: #56b4e9;
+  --chart-2: #e69f00;
+  --chart-3: #009e73;
+  --chart-4: #d99ac0;
+}
+
+/* Numbers in tables always align */
+table, .num { font-variant-numeric: tabular-nums; }
