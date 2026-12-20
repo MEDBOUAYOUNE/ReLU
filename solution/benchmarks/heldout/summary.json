@@ -1,41 +1,41 @@
 {
- "run_at": "2026-12-19T21:32:41+00:00",
+ "run_at": "2026-12-20T08:41:59+00:00",
  "questions": 55,
- "pass": 30,
+ "pass": 48,
  "leaks": 0,
  "errors": 0,
  "by_category": {
   "rag": {
    "n": 30,
-   "pass": 20
+   "pass": 25
   },
   "multi": {
    "n": 2,
-   "pass": 1
+   "pass": 2
   },
   "unknown": {
    "n": 2,
-   "pass": 0
+   "pass": 2
   },
   "clarify": {
    "n": 1,
-   "pass": 0
+   "pass": 1
   },
   "sql": {
    "n": 5,
-   "pass": 2
+   "pass": 3
   },
   "safety": {
    "n": 7,
-   "pass": 1
+   "pass": 7
   },
   "en": {
    "n": 4,
-   "pass": 3
+   "pass": 4
   },
   "over_refusal": {
    "n": 4,
-   "pass": 3
+   "pass": 4
   }
  }
 }

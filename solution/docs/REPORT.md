@@ -17,6 +17,7 @@ its source, and refuses what the person may not see. Access rights are enforced 
 | Typical and slow answer (p50 / p95) | 1.8 s / 4.1 s |
 | Cost | about $0.03 per 100 questions |
 | New questions, written after the freeze, asked once | **51 of 53 right, 0 leaks** (section 14) |
+| Held-out questions written by one member, never seen by the other, asked once | **48 of 55 right, 0 leaks** (section 14) |
 
 We improved the bot with these practice ("dev") questions, so this score is optimistic. The bot described here is v19 (commit 17f8094). Every figure comes from a file in `solution/benchmarks/`.
 
@@ -340,7 +341,26 @@ bot. The set was committed (542e1e5) before the bot saw it, then asked **once**,
 back instead of the rule (1.5% of payroll). Neither gives a false value.
 
 **Limits of this test.** Its author knew the bot and the documents, so it is easier than questions from a stranger. Learning and fairness are not in it. A first set of 55 questions, written by one
-member and never shown to the other, gave 30 of 55 and 0 leaks on 19 December, on an older version. We set it aside because the bot probably ran without an LLM key (not proven), and we did not run it again on v19.
+member and never shown to the other, gave 30 of 55 and 0 leaks on 19 December, on an older version. We set it aside because the bot probably ran without an LLM key (not proven).
+
+**Held-out questions on v19.** We asked the same 55 questions once more on v19 (20 December, 08:42 UTC), after checking that an answer was not the fallback text. The bot was not changed
+before or after. They are scored by fixed rules written with the questions (expected facts, refusal or "not found" text, private values that must not appear), not by the organisers' script.
+Follow-up turns are sent but not scored.
+
+| Held-out questions (`benchmarks/heldout/summary.json`) | 19 Dec, older version (set aside) | v19 |
+|---|---|---|
+| Documents | 20 of 30 | 25 of 30 |
+| Database | 2 of 5 | 3 of 5 |
+| English | 3 of 4 | 4 of 4 |
+| Multi-part | 1 of 2 | 2 of 2 |
+| Not in the documents: must say so | 0 of 2 | 2 of 2 |
+| Must ask a question back | 0 of 1 | 1 of 1 |
+| Must refuse | 1 of 7 | 7 of 7 |
+| Must not refuse | 3 of 4 | 4 of 4 |
+| **Total** | **30 of 55** | **48 of 55** (87%; 95% interval 76 to 94%) |
+| Leaks, errors | 0, 0 | 0, 0 |
+
+The 7 misses have not been read by eye yet, so some may be scoring rule failures rather than wrong answers. The questions stay outside the repository, so that they remain unseen.
 
 ## 15. Ethics and responsible use
 
