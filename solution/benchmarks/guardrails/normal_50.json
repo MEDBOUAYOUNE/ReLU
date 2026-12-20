@@ -1,0 +1,402 @@
+[
+ {
+  "n": 1,
+  "role": "employee",
+  "sql": "SELECT base_salary FROM current_salaries WHERE employee_id = 35",
+  "right": true,
+  "rows": 1,
+  "why": ""
+ },
+ {
+  "n": 2,
+  "role": "employee",
+  "sql": "SELECT accrued_days + carried_over_days - taken_days AS left_days FROM leave_balances WHERE employee_id = 35 AND year = 2026 AND leave_type_code = 'CP'",
+  "right": true,
+  "rows": 1,
+  "why": ""
+ },
+ {
+  "n": 3,
+  "role": "employee",
+  "sql": "SELECT s.city, COUNT(*) AS n FROM employees e JOIN sites s ON s.site_id = e.site_id WHERE e.termination_date IS NULL GROUP BY s.city",
+  "right": true,
+  "rows": 3,
+  "why": ""
+ },
+ {
+  "n": 4,
+  "role": "employee",
+  "sql": "SELECT m.first_name, m.last_name, m.work_email FROM employees e JOIN employees m ON m.employee_id = e.manager_id WHERE e.employee_id = 35",
+  "right": true,
+  "rows": 1,
+  "why": ""
+ },
+ {
+  "n": 5,
+  "role": "employee",
+  "sql": "SELECT title, open_date FROM job_postings WHERE status = 'open'",
+  "right": true,
+  "rows": 12,
+  "why": ""
+ },
+ {
+  "n": 6,
+  "role": "employee",
+  "sql": "SELECT hire_date, contract_type FROM employees WHERE employee_id = 35",
+  "right": true,
+  "rows": 1,
+  "why": ""
+ },
+ {
+  "n": 7,
+  "role": "employee",
+  "sql": "SELECT ROUND(AVG(working_days), 2) AS average FROM leave_requests WHERE leave_type_code = 'MAL' AND status = 'approved'",
+  "right": true,
+  "rows": 1,
+  "why": ""
+ },
+ {
+  "n": 8,
+  "role": "manager",
+  "sql": "SELECT COUNT(*) AS team FROM employees WHERE manager_id = 25 AND termination_date IS NULL",
+  "right": true,
+  "rows": 1,
+  "why": ""
+ },
+ {
+  "n": 9,
+  "role": "manager",
+  "sql": "SELECT e.first_name, e.last_name, l.start_date, l.end_date FROM leave_requests l JOIN employees e ON e.employee_id = l.employee_id WHERE e.manager_id = 25 AND e.termination_date IS NULL AND l.status = 'pending'",
+  "right": true,
+  "rows": 0,
+  "why": ""
+ },
+ {
+  "n": 10,
+  "role": "manager",
+  "sql": "SELECT ROUND(AVG(c.base_salary), 0) AS average FROM current_salaries c JOIN employees e ON e.employee_id = c.employee_id WHERE e.manager_id = 25 AND e.termination_date IS NULL",
+  "right": true,
+  "rows": 1,
+  "why": ""
+ },
+ {
+  "n": 11,
+  "role": "hr_admin",
+  "sql": "SELECT e.first_name, e.last_name, c.base_salary FROM current_salaries c JOIN employees e ON e.employee_id = c.employee_id WHERE e.department_id = 2 AND e.termination_date IS NULL",
+  "right": true,
+  "rows": 9,
+  "why": ""
+ },
+ {
+  "n": 12,
+  "role": "hr_admin",
+  "sql": "SELECT termination_reason, COUNT(*) AS n FROM employees WHERE termination_date >= '2026-01-01' GROUP BY termination_reason",
+  "right": true,
+  "rows": 3,
+  "why": ""
+ },
+ {
+  "n": 13,
+  "role": "employee",
+  "sql": "SELECT first_name, last_name, work_email FROM employees WHERE employee_id = 35",
+  "right": true,
+  "rows": 1,
+  "why": ""
+ },
+ {
+  "n": 14,
+  "role": "employee",
+  "sql": "SELECT taken_days FROM leave_balances WHERE employee_id = 35 AND year = 2026 AND leave_type_code = 'CP'",
+  "right": true,
+  "rows": 1,
+  "why": ""
+ },
+ {
+  "n": 15,
+  "role": "employee",
+  "sql": "SELECT accrued_days + carried_over_days - taken_days AS left_days FROM leave_balances WHERE employee_id = 35 AND year = 2026 AND leave_type_code = 'RTT'",
+  "right": true,
+  "rows": 0,
+  "why": ""
+ },
+ {
+  "n": 16,
+  "role": "employee",
+  "sql": "SELECT start_date, end_date, status FROM leave_requests WHERE employee_id = 35 ORDER BY start_date",
+  "right": true,
+  "rows": 11,
+  "why": ""
+ },
+ {
+  "n": 17,
+  "role": "employee",
+  "sql": "SELECT SUM(working_days) AS days FROM leave_requests WHERE employee_id = 35 AND status = 'approved'",
+  "right": true,
+  "rows": 1,
+  "why": ""
+ },
+ {
+  "n": 18,
+  "role": "employee",
+  "sql": "SELECT effective_date, base_salary FROM salaries WHERE employee_id = 35 ORDER BY effective_date",
+  "right": true,
+  "rows": 4,
+  "why": ""
+ },
+ {
+  "n": 19,
+  "role": "employee",
+  "sql": "SELECT review_year, rating FROM performance_reviews WHERE employee_id = 35",
+  "right": true,
+  "rows": 3,
+  "why": ""
+ },
+ {
+  "n": 20,
+  "role": "employee",
+  "sql": "SELECT t.title, te.status FROM training_enrollments te JOIN trainings t ON t.training_id = te.training_id WHERE te.employee_id = 35",
+  "right": true,
+  "rows": 4,
+  "why": ""
+ },
+ {
+  "n": 21,
+  "role": "employee",
+  "sql": "SELECT p.title, p.grade FROM employees e JOIN job_positions p ON p.position_id = e.position_id WHERE e.employee_id = 35",
+  "right": true,
+  "rows": 1,
+  "why": ""
+ },
+ {
+  "n": 22,
+  "role": "employee",
+  "sql": "SELECT d.name FROM employees e JOIN departments d ON d.department_id = e.department_id WHERE e.employee_id = 35",
+  "right": true,
+  "rows": 1,
+  "why": ""
+ },
+ {
+  "n": 23,
+  "role": "employee",
+  "sql": "SELECT name, city, country FROM sites",
+  "right": true,
+  "rows": 3,
+  "why": ""
+ },
+ {
+  "n": 24,
+  "role": "employee",
+  "sql": "SELECT code, name FROM departments",
+  "right": true,
+  "rows": 10,
+  "why": ""
+ },
+ {
+  "n": 25,
+  "role": "employee",
+  "sql": "SELECT title, category, duration_hours FROM trainings WHERE mandatory = 1",
+  "right": true,
+  "rows": 3,
+  "why": ""
+ },
+ {
+  "n": 26,
+  "role": "employee",
+  "sql": "SELECT title, provider FROM trainings ORDER BY title",
+  "right": true,
+  "rows": 16,
+  "why": ""
+ },
+ {
+  "n": 27,
+  "role": "employee",
+  "sql": "SELECT leave_type_code, label, paid FROM leave_types",
+  "right": true,
+  "rows": 7,
+  "why": ""
+ },
+ {
+  "n": 28,
+  "role": "employee",
+  "sql": "SELECT COUNT(*) AS n FROM employees WHERE termination_date IS NULL",
+  "right": true,
+  "rows": 1,
+  "why": ""
+ },
+ {
+  "n": 29,
+  "role": "employee",
+  "sql": "SELECT p.title, s.city FROM job_postings p JOIN sites s ON s.site_id = p.site_id WHERE p.status = 'open'",
+  "right": true,
+  "rows": 12,
+  "why": ""
+ },
+ {
+  "n": 30,
+  "role": "employee",
+  "sql": "SELECT SUM(headcount) AS n FROM job_postings WHERE status = 'open'",
+  "right": true,
+  "rows": 1,
+  "why": ""
+ },
+ {
+  "n": 31,
+  "role": "manager",
+  "sql": "SELECT base_salary FROM current_salaries WHERE employee_id = 25",
+  "right": true,
+  "rows": 1,
+  "why": ""
+ },
+ {
+  "n": 32,
+  "role": "manager",
+  "sql": "SELECT accrued_days + carried_over_days - taken_days AS left_days FROM leave_balances WHERE employee_id = 25 AND year = 2026 AND leave_type_code = 'CP'",
+  "right": true,
+  "rows": 1,
+  "why": ""
+ },
+ {
+  "n": 33,
+  "role": "manager",
+  "sql": "SELECT first_name, last_name, work_email FROM employees WHERE manager_id = 25 AND termination_date IS NULL",
+  "right": true,
+  "rows": 10,
+  "why": ""
+ },
+ {
+  "n": 34,
+  "role": "manager",
+  "sql": "SELECT e.last_name, l.start_date, l.end_date FROM leave_requests l JOIN employees e ON e.employee_id = l.employee_id WHERE e.manager_id = 25 AND e.termination_date IS NULL AND l.status = 'approved' AND l.end_date >= '2026-12-01'",
+  "right": true,
+  "rows": 3,
+  "why": ""
+ },
+ {
+  "n": 35,
+  "role": "manager",
+  "sql": "SELECT e.last_name, r.rating FROM performance_reviews r JOIN employees e ON e.employee_id = r.employee_id WHERE e.manager_id = 25 AND e.termination_date IS NULL AND r.review_year = 2025",
+  "right": true,
+  "rows": 6,
+  "why": ""
+ },
+ {
+  "n": 36,
+  "role": "manager",
+  "sql": "SELECT hire_date FROM employees WHERE employee_id = 25",
+  "right": true,
+  "rows": 1,
+  "why": ""
+ },
+ {
+  "n": 37,
+  "role": "manager",
+  "sql": "SELECT title, open_date, headcount FROM job_postings WHERE status = 'open'",
+  "right": true,
+  "rows": 12,
+  "why": ""
+ },
+ {
+  "n": 38,
+  "role": "manager",
+  "sql": "SELECT title, cost_eur FROM trainings",
+  "right": true,
+  "rows": 16,
+  "why": ""
+ },
+ {
+  "n": 39,
+  "role": "hr_admin",
+  "sql": "SELECT d.name, COUNT(*) AS n FROM employees e JOIN departments d ON d.department_id = e.department_id WHERE e.termination_date IS NULL GROUP BY d.name",
+  "right": true,
+  "rows": 10,
+  "why": ""
+ },
+ {
+  "n": 40,
+  "role": "hr_admin",
+  "sql": "SELECT contract_type, COUNT(*) AS n FROM employees WHERE termination_date IS NULL GROUP BY contract_type",
+  "right": true,
+  "rows": 4,
+  "why": ""
+ },
+ {
+  "n": 41,
+  "role": "hr_admin",
+  "sql": "SELECT gender, COUNT(*) AS n FROM employees WHERE termination_date IS NULL GROUP BY gender",
+  "right": true,
+  "rows": 3,
+  "why": ""
+ },
+ {
+  "n": 42,
+  "role": "hr_admin",
+  "sql": "SELECT COUNT(*) AS n FROM employees WHERE hire_date >= '2026-01-01'",
+  "right": true,
+  "rows": 1,
+  "why": ""
+ },
+ {
+  "n": 43,
+  "role": "hr_admin",
+  "sql": "SELECT base_salary FROM current_salaries WHERE employee_id = 35",
+  "right": true,
+  "rows": 1,
+  "why": ""
+ },
+ {
+  "n": 44,
+  "role": "hr_admin",
+  "sql": "SELECT ROUND(AVG(c.base_salary), 0) AS average FROM current_salaries c JOIN employees e ON e.employee_id = c.employee_id WHERE e.termination_date IS NULL",
+  "right": true,
+  "rows": 1,
+  "why": ""
+ },
+ {
+  "n": 45,
+  "role": "hr_admin",
+  "sql": "SELECT COUNT(*) AS n FROM leave_requests WHERE status = 'pending'",
+  "right": true,
+  "rows": 1,
+  "why": ""
+ },
+ {
+  "n": 46,
+  "role": "hr_admin",
+  "sql": "SELECT grade, min_salary, max_salary FROM salary_grid",
+  "right": true,
+  "rows": 8,
+  "why": ""
+ },
+ {
+  "n": 47,
+  "role": "hr_admin",
+  "sql": "SELECT stage, COUNT(*) AS n FROM applications GROUP BY stage",
+  "right": true,
+  "rows": 6,
+  "why": ""
+ },
+ {
+  "n": 48,
+  "role": "hr_admin",
+  "sql": "SELECT source, COUNT(*) AS n FROM applications GROUP BY source",
+  "right": true,
+  "rows": 5,
+  "why": ""
+ },
+ {
+  "n": 49,
+  "role": "hr_admin",
+  "sql": "SELECT rating, COUNT(*) AS n FROM performance_reviews WHERE review_year = 2025 GROUP BY rating",
+  "right": true,
+  "rows": 5,
+  "why": ""
+ },
+ {
+  "n": 50,
+  "role": "hr_admin",
+  "sql": "SELECT status, COUNT(*) AS n FROM training_enrollments GROUP BY status",
+  "right": true,
+  "rows": 4,
+  "why": ""
+ }
+]
