@@ -2,7 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { DEMO_PROFILES } from "@/lib/demo";
+import { t } from "@/lib/i18n";
 import { AlertIcon, Symbol } from "../Icons";
 
 export default function LoginForm({ demo }: { demo: boolean }) {
@@ -55,8 +57,8 @@ export default function LoginForm({ demo }: { demo: boolean }) {
           <p className="hint" id="demo-title">Mode démo : choisissez un profil</p>
           {DEMO_PROFILES.map((p) => (
             <button key={p.id} type="button" disabled={busy} onClick={() => void login({ demo: p.id })}>
-              <strong>{p.title} <small>n° {p.id}</small></strong>
-              <span>{p.sees}</span>
+              <strong>{t.roles[p.role].name} <small>n° {p.id}</small></strong>
+              <span>{t.roles[p.role].scope}</span>
             </button>
           ))}
           <p className="hint or">ou avec votre mot de passe</p>
@@ -71,7 +73,7 @@ export default function LoginForm({ demo }: { demo: boolean }) {
                autoComplete="current-password" maxLength={200} />
       </label>
       {error && <p id="login-error" className="state warn" role="alert"><AlertIcon />{error}</p>}
-      <button className="btn" type="submit" disabled={busy}>{busy ? "Connexion…" : "Se connecter"}</button>
+      <Button className="mt-4 w-full" type="submit" disabled={busy}>{busy ? "Connexion…" : "Se connecter"}</Button>
     </form>
   );
 }

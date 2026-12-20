@@ -2,11 +2,15 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { DataBanner } from "@/components/chat/DataBanner";
+import { RoleBadge } from "@/components/chat/RoleBadge";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { Button } from "@/components/ui/button";
+import { t } from "@/lib/i18n";
+import type { Role } from "@/lib/roles";
 import { Symbol } from "./Icons";
 
-const LABEL: Record<string, string> = { employee: "Salarié", manager: "Manager", hr_admin: "RH" };
-
-export default function Nav({ role, dashboard }: { role: string; dashboard?: boolean }) {
+export default function Nav({ role, dashboard }: { role: Role; dashboard?: boolean }) {
   const router = useRouter();
   async function logout() {
     await fetch("/api/logout", { method: "POST" });
@@ -15,14 +19,18 @@ export default function Nav({ role, dashboard }: { role: string; dashboard?: boo
     router.refresh();
   }
   return (
-    <header className="top">
-      <div className="brandline"><Symbol /><h1>Assistant RH <small>MedNumTrust</small></h1></div>
-      <nav>
-        <span className="role">{LABEL[role] ?? role}</span>
-        {role === "hr_admin" && !dashboard && <Link href="/dashboard">Tableau de bord</Link>}
-        {dashboard && <Link href="/">Retour au chat</Link>}
-        <button className="link" type="button" onClick={logout}>Se déconnecter</button>
-      </nav>
+    <header>
+      <div className="top">
+        <div className="brandline"><Symbol /><h1>{t.app.name} <small>{t.app.company}</small></h1></div>
+        <nav>
+          <RoleBadge role={role} />
+          {role === "hr_admin" && !dashboard && <Link href="/dashboard">{t.nav.dashboard}</Link>}
+          {dashboard && <Link href="/">{t.nav.chat}</Link>}
+          <Button variant="link" size="inline" type="button" onClick={logout}>{t.nav.logout}</Button>
+          <ThemeToggle />
+        </nav>
+      </div>
+      <DataBanner />
     </header>
   );
 }

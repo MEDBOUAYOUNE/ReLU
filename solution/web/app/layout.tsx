@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Inter, Space_Grotesk } from "next/font/google";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import "./globals.css";
 
-// Fonts are served by the app itself: no outside request, and nothing to download during the build.
-const inter = localFont({ src: "./fonts/inter-latin.woff2", weight: "100 900", variable: "--font-inter" });
-const spaceGrotesk = localFont({ src: "./fonts/space-grotesk-latin.woff2", weight: "300 700", variable: "--font-space-grotesk" });
+// Downloaded once during the build, then served by the app itself: the browser never calls Google.
+const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-body" });
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-head" });
 
 export const metadata: Metadata = {
   title: "Assistant RH MedNumTrust",
@@ -16,9 +17,10 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // The font classes sit on <body>, so they win over the fallback names in tokens.css. next-themes changes <html> before React starts.
   return (
-    <html lang="fr" className={`${inter.variable} ${spaceGrotesk.variable}`}>
-      <body>{children}</body>
+    <html lang="fr" suppressHydrationWarning>
+      <body className={`${inter.variable} ${spaceGrotesk.variable}`}><ThemeProvider>{children}</ThemeProvider></body>
     </html>
   );
 }
