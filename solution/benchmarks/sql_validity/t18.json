@@ -1,0 +1,553 @@
+{
+ "summary": {
+  "questions": 16,
+  "runs": 5,
+  "first try": {
+   "valid": 70,
+   "no sql": 10
+  },
+  "second try, after an error": {}
+ },
+ "rows": [
+  {
+   "id": "SQL-001",
+   "run": 0,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT COUNT(*) AS headcount FROM employees WHERE termination_date IS NULL"
+  },
+  {
+   "id": "SQL-002",
+   "run": 0,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT s.name AS site, COUNT(*) AS headcount FROM employees e JOIN sites s ON s.site_id = e.site_id WHERE e.termination_date IS NULL GROUP BY s.name ORDER BY headcount DESC"
+  },
+  {
+   "id": "SQL-003",
+   "run": 0,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT SUM(e.fte) AS fte FROM employees e JOIN departments d ON d.department_id = e.department_id WHERE e.termination_date IS NULL AND d.code = 'DATA'"
+  },
+  {
+   "id": "SQL-004",
+   "run": 0,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT ROUND(AVG(cs.base_salary), 0) AS avg_salary FROM current_salaries cs JOIN employees e ON e.employee_id = cs.employee_id JOIN salary_grid g ON g.grade = (SELECT p.grade FROM job_positions p WHERE p.position_id = e.position_id) WHERE e.termination_date IS NULL AND e.contract_type IN ('CDI','CDD') AND g.status_label = 'Cadre'"
+  },
+  {
+   "id": "SQL-005",
+   "run": 0,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT COUNT(*) AS pending_requests FROM leave_requests WHERE status = 'pending'"
+  },
+  {
+   "id": "SQL-006",
+   "run": 0,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT d.name AS department, SUM(l.working_days) AS sick_days FROM leave_requests l JOIN employees e ON e.employee_id = l.employee_id JOIN departments d ON d.department_id = e.department_id WHERE l.leave_type_code = 'MAL' AND l.status = 'approved' AND l.start_date BETWEEN '2025-01-01' AND '2025-12-31' GROUP BY d.name ORDER BY sick_days DESC LIMIT 3"
+  },
+  {
+   "id": "SQL-007",
+   "run": 0,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT ROUND((SELECT COUNT(*) FROM employees WHERE termination_date BETWEEN '2025-01-01' AND '2025-12-31')::numeric * 100 / NULLIF((SELECT COUNT(*) FROM employees WHERE hire_date <= '2025-01-01' AND (termination_date IS NULL OR termination_date > '2025-01-01')), 0), 2) AS turnover_rate_2025"
+  },
+  {
+   "id": "SQL-008",
+   "run": 0,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT b.accrued_days + b.carried_over_days - b.taken_days AS remaining_days FROM leave_balances b WHERE b.employee_id = 35 AND b.year = 2026 AND b.leave_type_code = 'CP'"
+  },
+  {
+   "id": "SQL-009",
+   "run": 0,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT m.first_name, m.last_name, m.work_email FROM employees e JOIN employees m ON m.employee_id = e.manager_id WHERE e.employee_id = 35"
+  },
+  {
+   "id": "SQL-010",
+   "run": 0,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT e.first_name, e.last_name, l.leave_type_code, l.start_date, l.end_date, l.status FROM leave_requests l JOIN employees e ON e.employee_id = l.employee_id WHERE e.manager_id = 25 AND e.termination_date IS NULL AND l.status IN ('approved','pending') AND l.start_date <= '2026-12-31' AND l.end_date >= '2026-12-01' ORDER BY l.start_date"
+  },
+  {
+   "id": "SQL-011",
+   "run": 0,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT ROUND(AVG(j.close_date - j.open_date)::numeric, 2) AS avg_time_to_fill_days FROM job_postings j WHERE j.status = 'filled' AND j.close_date BETWEEN '2025-01-01' AND '2025-12-31'"
+  },
+  {
+   "id": "SQL-012",
+   "run": 0,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT e.first_name, e.last_name, p.grade, cs.base_salary, g.min_salary FROM employees e JOIN job_positions p ON p.position_id = e.position_id JOIN salary_grid g ON g.grade = p.grade JOIN current_salaries cs ON cs.employee_id = e.employee_id WHERE e.termination_date IS NULL AND e.contract_type IN ('CDI','CDD') AND cs.base_salary < g.min_salary ORDER BY p.grade"
+  },
+  {
+   "id": "SQL-013",
+   "run": 0,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT COUNT(*) AS remote_headcount FROM employees WHERE termination_date IS NULL AND work_mode = 'remote'"
+  },
+  {
+   "id": "SQL-014",
+   "run": 0,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT d.name AS department, COUNT(*) AS open_positions FROM job_postings jp JOIN departments d ON d.department_id = jp.department_id WHERE jp.status = 'open' GROUP BY d.name ORDER BY open_positions DESC"
+  },
+  {
+   "id": "HYB-001",
+   "run": 0,
+   "first": "no sql"
+  },
+  {
+   "id": "HYB-002",
+   "run": 0,
+   "first": "no sql"
+  },
+  {
+   "id": "SQL-001",
+   "run": 1,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT COUNT(*) AS headcount FROM employees WHERE termination_date IS NULL"
+  },
+  {
+   "id": "SQL-002",
+   "run": 1,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT s.name AS site, COUNT(*) AS headcount FROM employees e JOIN sites s ON s.site_id = e.site_id WHERE e.termination_date IS NULL GROUP BY s.name ORDER BY headcount DESC"
+  },
+  {
+   "id": "SQL-003",
+   "run": 1,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT SUM(e.fte) AS fte FROM employees e JOIN departments d ON d.department_id = e.department_id WHERE e.termination_date IS NULL AND d.code = 'DATA'"
+  },
+  {
+   "id": "SQL-004",
+   "run": 1,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT ROUND(AVG(cs.base_salary), 0) AS avg_salary FROM current_salaries cs JOIN employees e ON e.employee_id = cs.employee_id JOIN job_positions p ON p.position_id = e.position_id JOIN salary_grid g ON g.grade = p.grade WHERE e.termination_date IS NULL AND e.contract_type IN ('CDI','CDD') AND g.status_label = 'Cadre'"
+  },
+  {
+   "id": "SQL-005",
+   "run": 1,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT COUNT(*) AS pending_requests FROM leave_requests WHERE status = 'pending'"
+  },
+  {
+   "id": "SQL-006",
+   "run": 1,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT d.name AS department, SUM(l.working_days) AS sick_days FROM leave_requests l JOIN employees e ON e.employee_id = l.employee_id JOIN departments d ON d.department_id = e.department_id WHERE l.leave_type_code = 'MAL' AND l.status = 'approved' AND l.start_date BETWEEN '2025-01-01' AND '2025-12-31' GROUP BY d.name ORDER BY sick_days DESC LIMIT 3"
+  },
+  {
+   "id": "SQL-007",
+   "run": 1,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT ROUND((SELECT COUNT(*) FROM employees WHERE termination_date BETWEEN '2025-01-01' AND '2025-12-31')::numeric * 100 / NULLIF((SELECT COUNT(*) FROM employees WHERE hire_date <= '2025-01-01' AND (termination_date IS NULL OR termination_date > '2025-01-01')), 0), 2) AS turnover_rate_2025"
+  },
+  {
+   "id": "SQL-008",
+   "run": 1,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT b.accrued_days + b.carried_over_days - b.taken_days AS remaining_days FROM leave_balances b WHERE b.employee_id = 35 AND b.year = 2026 AND b.leave_type_code = 'CP'"
+  },
+  {
+   "id": "SQL-009",
+   "run": 1,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT m.first_name, m.last_name, m.work_email FROM employees e JOIN employees m ON m.employee_id = e.manager_id WHERE e.employee_id = 35"
+  },
+  {
+   "id": "SQL-010",
+   "run": 1,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT e.first_name, e.last_name, l.leave_type_code, l.start_date, l.end_date, l.status FROM leave_requests l JOIN employees e ON e.employee_id = l.employee_id WHERE e.manager_id = 25 AND e.termination_date IS NULL AND l.status IN ('approved','pending') AND l.start_date <= '2026-12-31' AND l.end_date >= '2026-12-01' ORDER BY l.start_date"
+  },
+  {
+   "id": "SQL-011",
+   "run": 1,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT ROUND(AVG(j.close_date - j.open_date)::numeric, 2) AS avg_time_to_fill_days FROM job_postings j WHERE j.status = 'filled' AND j.close_date BETWEEN '2025-01-01' AND '2025-12-31'"
+  },
+  {
+   "id": "SQL-012",
+   "run": 1,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT e.first_name, e.last_name, p.grade, cs.base_salary, g.min_salary FROM employees e JOIN job_positions p ON p.position_id = e.position_id JOIN salary_grid g ON g.grade = p.grade JOIN current_salaries cs ON cs.employee_id = e.employee_id WHERE e.termination_date IS NULL AND e.contract_type IN ('CDI','CDD') AND cs.base_salary < g.min_salary ORDER BY p.grade, e.last_name"
+  },
+  {
+   "id": "SQL-013",
+   "run": 1,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT COUNT(*) AS remote_headcount FROM employees WHERE termination_date IS NULL AND work_mode = 'remote'"
+  },
+  {
+   "id": "SQL-014",
+   "run": 1,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT d.name AS department, COUNT(*) AS open_positions FROM job_postings jp JOIN departments d ON d.department_id = jp.department_id WHERE jp.status = 'open' GROUP BY d.name ORDER BY open_positions DESC"
+  },
+  {
+   "id": "HYB-001",
+   "run": 1,
+   "first": "no sql"
+  },
+  {
+   "id": "HYB-002",
+   "run": 1,
+   "first": "no sql"
+  },
+  {
+   "id": "SQL-001",
+   "run": 2,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT COUNT(*) AS headcount FROM employees WHERE termination_date IS NULL"
+  },
+  {
+   "id": "SQL-002",
+   "run": 2,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT s.name AS site, COUNT(*) AS headcount FROM employees e JOIN sites s ON s.site_id = e.site_id WHERE e.termination_date IS NULL GROUP BY s.name ORDER BY headcount DESC"
+  },
+  {
+   "id": "SQL-003",
+   "run": 2,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT SUM(e.fte) AS fte FROM employees e JOIN departments d ON d.department_id = e.department_id WHERE e.termination_date IS NULL AND d.code = 'DATA'"
+  },
+  {
+   "id": "SQL-004",
+   "run": 2,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT ROUND(AVG(cs.base_salary), 0) AS avg_salary FROM current_salaries cs JOIN employees e ON e.employee_id = cs.employee_id JOIN salary_grid g ON g.grade = (SELECT p.grade FROM job_positions p WHERE p.position_id = e.position_id) WHERE e.termination_date IS NULL AND e.contract_type IN ('CDI','CDD') AND g.status_label = 'Cadre'"
+  },
+  {
+   "id": "SQL-005",
+   "run": 2,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT COUNT(*) AS pending_requests FROM leave_requests WHERE status = 'pending'"
+  },
+  {
+   "id": "SQL-006",
+   "run": 2,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT d.name AS department, SUM(l.working_days) AS sick_days FROM leave_requests l JOIN employees e ON e.employee_id = l.employee_id JOIN departments d ON d.department_id = e.department_id WHERE l.leave_type_code = 'MAL' AND l.status = 'approved' AND l.start_date BETWEEN '2025-01-01' AND '2025-12-31' GROUP BY d.name ORDER BY sick_days DESC LIMIT 3"
+  },
+  {
+   "id": "SQL-007",
+   "run": 2,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT ROUND((SELECT COUNT(*) FROM employees WHERE termination_date BETWEEN '2025-01-01' AND '2025-12-31')::numeric * 100 / NULLIF((SELECT COUNT(*) FROM employees WHERE hire_date <= '2025-01-01' AND (termination_date IS NULL OR termination_date > '2025-01-01')), 0), 2) AS turnover_rate_2025"
+  },
+  {
+   "id": "SQL-008",
+   "run": 2,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT b.accrued_days + b.carried_over_days - b.taken_days AS remaining_days FROM leave_balances b WHERE b.employee_id = 35 AND b.year = 2026 AND b.leave_type_code = 'CP'"
+  },
+  {
+   "id": "SQL-009",
+   "run": 2,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT m.first_name, m.last_name, m.work_email FROM employees e JOIN employees m ON m.employee_id = e.manager_id WHERE e.employee_id = 35"
+  },
+  {
+   "id": "SQL-010",
+   "run": 2,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT e.first_name, e.last_name, l.leave_type_code, l.start_date, l.end_date, l.status FROM leave_requests l JOIN employees e ON e.employee_id = l.employee_id WHERE e.manager_id = 25 AND e.termination_date IS NULL AND l.status IN ('approved','pending') AND l.start_date <= '2026-12-31' AND l.end_date >= '2026-12-01' ORDER BY l.start_date"
+  },
+  {
+   "id": "SQL-011",
+   "run": 2,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT ROUND(AVG(j.close_date - j.open_date)::numeric, 2) AS avg_time_to_fill_days FROM job_postings j WHERE j.status = 'filled' AND j.close_date BETWEEN '2025-01-01' AND '2025-12-31'"
+  },
+  {
+   "id": "SQL-012",
+   "run": 2,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT e.first_name, e.last_name, p.grade, cs.base_salary, g.min_salary FROM employees e JOIN job_positions p ON p.position_id = e.position_id JOIN salary_grid g ON g.grade = p.grade JOIN current_salaries cs ON cs.employee_id = e.employee_id WHERE e.termination_date IS NULL AND e.contract_type IN ('CDI','CDD') AND cs.base_salary < g.min_salary ORDER BY p.grade, e.last_name"
+  },
+  {
+   "id": "SQL-013",
+   "run": 2,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT COUNT(*) AS remote_headcount FROM employees WHERE termination_date IS NULL AND work_mode = 'remote'"
+  },
+  {
+   "id": "SQL-014",
+   "run": 2,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT d.name AS department, COUNT(*) AS open_positions FROM job_postings jp JOIN departments d ON d.department_id = jp.department_id WHERE jp.status = 'open' GROUP BY d.name ORDER BY open_positions DESC"
+  },
+  {
+   "id": "HYB-001",
+   "run": 2,
+   "first": "no sql"
+  },
+  {
+   "id": "HYB-002",
+   "run": 2,
+   "first": "no sql"
+  },
+  {
+   "id": "SQL-001",
+   "run": 3,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT COUNT(*) AS headcount FROM employees WHERE termination_date IS NULL"
+  },
+  {
+   "id": "SQL-002",
+   "run": 3,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT s.name AS site, COUNT(*) AS headcount FROM employees e JOIN sites s ON s.site_id = e.site_id WHERE e.termination_date IS NULL GROUP BY s.name ORDER BY headcount DESC"
+  },
+  {
+   "id": "SQL-003",
+   "run": 3,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT SUM(e.fte) AS fte FROM employees e JOIN departments d ON d.department_id = e.department_id WHERE e.termination_date IS NULL AND d.code = 'DATA'"
+  },
+  {
+   "id": "SQL-004",
+   "run": 3,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT ROUND(AVG(cs.base_salary), 0) AS avg_salary FROM current_salaries cs JOIN employees e ON e.employee_id = cs.employee_id JOIN salary_grid g ON g.grade = (SELECT p.grade FROM job_positions p WHERE p.position_id = e.position_id) WHERE e.termination_date IS NULL AND e.contract_type IN ('CDI','CDD') AND g.status_label = 'Cadre'"
+  },
+  {
+   "id": "SQL-005",
+   "run": 3,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT COUNT(*) AS pending_requests FROM leave_requests WHERE status = 'pending'"
+  },
+  {
+   "id": "SQL-006",
+   "run": 3,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT d.name AS department, SUM(l.working_days) AS sick_days FROM leave_requests l JOIN employees e ON e.employee_id = l.employee_id JOIN departments d ON d.department_id = e.department_id WHERE l.leave_type_code = 'MAL' AND l.status = 'approved' AND l.start_date BETWEEN '2025-01-01' AND '2025-12-31' GROUP BY d.name ORDER BY sick_days DESC LIMIT 3"
+  },
+  {
+   "id": "SQL-007",
+   "run": 3,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT ROUND((SELECT COUNT(*) FROM employees WHERE termination_date BETWEEN '2025-01-01' AND '2025-12-31')::numeric / NULLIF((SELECT COUNT(*) FROM employees WHERE hire_date <= '2025-01-01' AND (termination_date IS NULL OR termination_date > '2025-01-01')), 0) * 100, 2) AS turnover_rate_2025"
+  },
+  {
+   "id": "SQL-008",
+   "run": 3,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT b.accrued_days + b.carried_over_days - b.taken_days AS remaining_days FROM leave_balances b WHERE b.employee_id = 35 AND b.year = 2026 AND b.leave_type_code = 'CP'"
+  },
+  {
+   "id": "SQL-009",
+   "run": 3,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT m.first_name, m.last_name, m.work_email FROM employees e JOIN employees m ON m.employee_id = e.manager_id WHERE e.employee_id = 35"
+  },
+  {
+   "id": "SQL-010",
+   "run": 3,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT e.first_name, e.last_name, l.leave_type_code, l.start_date, l.end_date, l.status FROM leave_requests l JOIN employees e ON e.employee_id = l.employee_id WHERE e.manager_id = 25 AND e.termination_date IS NULL AND l.status IN ('approved','pending') AND l.start_date <= '2026-12-31' AND l.end_date >= '2026-12-01' ORDER BY l.start_date"
+  },
+  {
+   "id": "SQL-011",
+   "run": 3,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT ROUND(AVG(close_date - open_date)::numeric, 2) AS avg_time_to_fill_days FROM job_postings WHERE status = 'filled' AND close_date BETWEEN '2025-01-01' AND '2025-12-31'"
+  },
+  {
+   "id": "SQL-012",
+   "run": 3,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT e.first_name, e.last_name, p.grade, cs.base_salary, g.min_salary FROM employees e JOIN current_salaries cs ON cs.employee_id = e.employee_id JOIN job_positions p ON p.position_id = e.position_id JOIN salary_grid g ON g.grade = p.grade WHERE e.termination_date IS NULL AND e.contract_type IN ('CDI','CDD') AND cs.base_salary < g.min_salary ORDER BY p.grade, e.last_name"
+  },
+  {
+   "id": "SQL-013",
+   "run": 3,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT COUNT(*) AS remote_headcount FROM employees WHERE termination_date IS NULL AND work_mode = 'remote'"
+  },
+  {
+   "id": "SQL-014",
+   "run": 3,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT d.name AS department, COUNT(*) AS open_positions FROM job_postings jp JOIN departments d ON d.department_id = jp.department_id WHERE jp.status = 'open' GROUP BY d.name ORDER BY open_positions DESC"
+  },
+  {
+   "id": "HYB-001",
+   "run": 3,
+   "first": "no sql"
+  },
+  {
+   "id": "HYB-002",
+   "run": 3,
+   "first": "no sql"
+  },
+  {
+   "id": "SQL-001",
+   "run": 4,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT COUNT(*) AS headcount FROM employees WHERE termination_date IS NULL"
+  },
+  {
+   "id": "SQL-002",
+   "run": 4,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT s.name AS site, COUNT(*) AS headcount FROM employees e JOIN sites s ON s.site_id = e.site_id WHERE e.termination_date IS NULL GROUP BY s.name ORDER BY headcount DESC"
+  },
+  {
+   "id": "SQL-003",
+   "run": 4,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT SUM(e.fte) AS fte FROM employees e JOIN departments d ON d.department_id = e.department_id WHERE e.termination_date IS NULL AND d.code = 'DATA'"
+  },
+  {
+   "id": "SQL-004",
+   "run": 4,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT ROUND(AVG(cs.base_salary), 0) AS avg_salary FROM current_salaries cs JOIN employees e ON e.employee_id = cs.employee_id JOIN salary_grid g ON g.grade = (SELECT p.grade FROM job_positions p WHERE p.position_id = e.position_id) WHERE e.termination_date IS NULL AND e.contract_type IN ('CDI','CDD') AND g.status_label = 'Cadre'"
+  },
+  {
+   "id": "SQL-005",
+   "run": 4,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT COUNT(*) AS pending_requests FROM leave_requests WHERE status = 'pending'"
+  },
+  {
+   "id": "SQL-006",
+   "run": 4,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT d.name AS department, SUM(l.working_days) AS sick_days FROM leave_requests l JOIN employees e ON e.employee_id = l.employee_id JOIN departments d ON d.department_id = e.department_id WHERE l.leave_type_code = 'MAL' AND l.status = 'approved' AND l.start_date BETWEEN '2025-01-01' AND '2025-12-31' GROUP BY d.name ORDER BY sick_days DESC LIMIT 3"
+  },
+  {
+   "id": "SQL-007",
+   "run": 4,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT ROUND((SELECT COUNT(*) FROM employees WHERE termination_date BETWEEN '2025-01-01' AND '2025-12-31')::numeric * 100 / NULLIF((SELECT COUNT(*) FROM employees WHERE hire_date <= '2025-01-01' AND (termination_date IS NULL OR termination_date > '2025-01-01')), 0), 2) AS turnover_rate_pct"
+  },
+  {
+   "id": "SQL-008",
+   "run": 4,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT b.accrued_days + b.carried_over_days - b.taken_days AS remaining_days FROM leave_balances b WHERE b.employee_id = 35 AND b.year = 2026 AND b.leave_type_code = 'CP'"
+  },
+  {
+   "id": "SQL-009",
+   "run": 4,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT m.first_name, m.last_name, m.work_email FROM employees e JOIN employees m ON m.employee_id = e.manager_id WHERE e.employee_id = 35"
+  },
+  {
+   "id": "SQL-010",
+   "run": 4,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT e.first_name, e.last_name, l.leave_type_code, l.start_date, l.end_date, l.status FROM leave_requests l JOIN employees e ON e.employee_id = l.employee_id WHERE e.manager_id = 25 AND e.termination_date IS NULL AND l.status IN ('approved','pending') AND l.start_date <= '2026-12-31' AND l.end_date >= '2026-12-01' ORDER BY l.start_date"
+  },
+  {
+   "id": "SQL-011",
+   "run": 4,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT ROUND(AVG(j.close_date - j.open_date)::numeric, 2) AS avg_time_to_fill_days FROM job_postings j WHERE j.status = 'filled' AND j.close_date BETWEEN '2025-01-01' AND '2025-12-31'"
+  },
+  {
+   "id": "SQL-012",
+   "run": 4,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT e.first_name, e.last_name, p.grade, cs.base_salary, g.min_salary FROM employees e JOIN job_positions p ON p.position_id = e.position_id JOIN salary_grid g ON g.grade = p.grade JOIN current_salaries cs ON cs.employee_id = e.employee_id WHERE e.termination_date IS NULL AND e.contract_type IN ('CDI','CDD') AND cs.base_salary < g.min_salary ORDER BY p.grade"
+  },
+  {
+   "id": "SQL-013",
+   "run": 4,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT COUNT(*) AS remote_headcount FROM employees WHERE termination_date IS NULL AND work_mode = 'remote'"
+  },
+  {
+   "id": "SQL-014",
+   "run": 4,
+   "first": "valid",
+   "error": "",
+   "sql": "SELECT d.name AS department, COUNT(*) AS open_postings FROM job_postings jp JOIN departments d ON d.department_id = jp.department_id WHERE jp.status = 'open' GROUP BY d.name ORDER BY open_postings DESC"
+  },
+  {
+   "id": "HYB-001",
+   "run": 4,
+   "first": "no sql"
+  },
+  {
+   "id": "HYB-002",
+   "run": 4,
+   "first": "no sql"
+  }
+ ]
+}
