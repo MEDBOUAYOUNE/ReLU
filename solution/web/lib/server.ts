@@ -1,5 +1,6 @@
 // Server-only helpers. Nothing here is sent to the browser.
 import { cookies } from "next/headers";
+import type { Role } from "@/lib/roles";
 
 export const COOKIE = "relu_session";
 export const SESSION_SECONDS = 8 * 60 * 60;
@@ -10,7 +11,6 @@ export const SECURE_COOKIE = process.env.SECURE_COOKIES === "1";
 export const DEMO_PASSWORD = process.env.DEMO_PASSWORD ?? "";
 export const DEMO_LOGIN = process.env.DEMO_LOGIN === "1" && DEMO_PASSWORD !== "";
 
-export type Role = "employee" | "manager" | "hr_admin";
 export type Who = { employee_id: number; role: Role; token: string };
 
 /** Call the API from the server. The internal token is added here and never reaches the browser. */
