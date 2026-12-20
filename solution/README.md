@@ -1,18 +1,34 @@
-# Your solution goes here
+# MNT-RH Assistant (team reLU)
 
-Suggested layout (adapt freely):
+An HR assistant that answers from the HR database and the policies, shows its source, and refuses what the person may not see.
+
+**Report:** [docs/REPORT.pdf](docs/REPORT.pdf) (same text in [docs/REPORT.md](docs/REPORT.md))
+
+## Start
+
+You need Docker and an internet connection. The first build downloads the models and takes about 15 minutes.
 
 ```
-solution/
-├── docker-compose.yml        # db (PostgreSQL + pgvector) + api, one-command start
-├── ingestion/                # PDF / HTML / OCR-VLM / chunking → SQL
-├── nl2sql/                   # Datrics KB training, retrieval, generation, validation
-├── rag/                      # document retrieval, reranking, citations
-├── guardrails/               # input, data-layer access control, output filters
-├── memory/                   # short-term, long-term, feedback learning
-├── api/                      # POST /chat, POST /feedback
-├── monitoring/               # logs + dashboard
-└── benchmarks/               # your own evaluation sets and notebooks
+cd solution
+cp .env.example .env        # then write ANTHROPIC_API_KEY (or LLM_API_KEY for Gemini) in .env
+docker compose up --build
 ```
 
-The jury starts your system with `docker compose up` from this folder and calls `http://<host>:8000/chat`.
+Everything is on http://127.0.0.1:8000. Without a key the bot still starts, but it only shows the closest passages.
+
+- **Web app:** choose Employé, Manager or Admin RH on the login page. The dashboard is for Admin RH.
+- **API:** `POST /chat` and `POST /feedback`, in the format of the challenge README.
+- `DEMO_LOGIN=0` in `.env` turns off the one-click profiles.
+
+## Where things are
+
+| Folder | Content |
+|---|---|
+| `bot.py`, `llm.py` | The path of one question, and the calls to the language model |
+| `api/` | `/chat`, `/feedback`, logins, dashboard figures |
+| `nl2sql/` | Planner, HR rules and example queries |
+| `rag/`, `ingestion/` | Document search and citations; PDF, HTML and OCR reading |
+| `guardrails/`, `db/` | SQL validator, output check; database views and rights |
+| `memory/` | Conversation, preferences, terms learned from feedback |
+| `web/` | Web app and dashboard |
+| `benchmarks/`, `tests/` | Every measurement quoted in the report; automatic tests |
