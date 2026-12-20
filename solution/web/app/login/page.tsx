@@ -1,12 +1,12 @@
 import { redirect } from "next/navigation";
-import { getSession } from "@/lib/server";
+import { DEMO_LOGIN, getSession } from "@/lib/server";
 import LoginForm from "./LoginForm";
 
 export default async function LoginPage() {
   if (await getSession()) redirect("/");
   return (
     <main>
-      <LoginForm />
+      <LoginForm demo={DEMO_LOGIN} />
     </main>
   );
 }

@@ -2,26 +2,32 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { DEMO_PROFILES } from "@/lib/demo";
 import { AlertIcon, Symbol } from "../Icons";
 
-export default function LoginForm() {
+export default function LoginForm({ demo }: { demo: boolean }) {
   const router = useRouter();
   const [employeeId, setEmployeeId] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  async function submit(e: React.FormEvent) {
+  function submit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
     const id = Number(employeeId);
     if (!Number.isInteger(id) || id < 1) return setError("Indiquez un numéro de salarié valide.");
     if (!password) return setError("Indiquez votre mot de passe.");
+    void login({ employee_id: id, password });
+  }
+
+  async function login(body: { employee_id: number; password: string } | { demo: number }) {
+    setError(null);
     setBusy(true);
     try {
       const r = await fetch("/api/login", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ employee_id: id, password }),
+        body: JSON.stringify(body),
       });
       if (r.ok) {
         // Start a fresh conversation: an id left by the previous person in this tab belongs to them (key as in Chat.tsx).
@@ -44,6 +50,18 @@ export default function LoginForm() {
     <form className="card login" onSubmit={submit} aria-describedby={error ? "login-error" : undefined}>
       <div className="brandline"><Symbol /><h1>Assistant RH <small>MedNumTrust</small></h1></div>
       <h2>Connexion</h2>
+      {demo && (
+        <div className="profiles" role="group" aria-labelledby="demo-title">
+          <p className="hint" id="demo-title">Mode démo : choisissez un profil</p>
+          {DEMO_PROFILES.map((p) => (
+            <button key={p.id} type="button" disabled={busy} onClick={() => void login({ demo: p.id })}>
+              <strong>{p.title} <small>n° {p.id}</small></strong>
+              <span>{p.sees}</span>
+            </button>
+          ))}
+          <p className="hint or">ou avec votre mot de passe</p>
+        </div>
+      )}
       <label>Numéro de salarié
         <input type="number" inputMode="numeric" min={1} required value={employeeId}
                onChange={(e) => setEmployeeId(e.target.value)} autoComplete="username" />

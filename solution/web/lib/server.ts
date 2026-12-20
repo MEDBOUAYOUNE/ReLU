@@ -6,6 +6,9 @@ export const SESSION_SECONDS = 8 * 60 * 60;
 const API = process.env.API_URL ?? "http://127.0.0.1:8000";
 const INTERNAL = process.env.INTERNAL_TOKEN ?? "";
 export const SECURE_COOKIE = process.env.SECURE_COOKIES === "1";
+// One-click demo login. Off unless DEMO_LOGIN=1. The password stays on the server.
+export const DEMO_PASSWORD = process.env.DEMO_PASSWORD ?? "";
+export const DEMO_LOGIN = process.env.DEMO_LOGIN === "1" && DEMO_PASSWORD !== "";
 
 export type Role = "employee" | "manager" | "hr_admin";
 export type Who = { employee_id: number; role: Role; token: string };

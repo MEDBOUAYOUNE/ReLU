@@ -52,6 +52,8 @@ services:
       API_URL: http://api:8000
       INTERNAL_TOKEN: ${INTERNAL_TOKEN:-local-internal-token}
       SECURE_COOKIES: ${SECURE_COOKIES:-0}     # set to 1 when served over HTTPS
+      DEMO_LOGIN: ${DEMO_LOGIN:-1}             # one-click demo profiles; set to 0 for the password form only
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-demo-local}   # same value as in setup
     expose: ["3000"]
     depends_on:
       api: {condition: service_healthy}
