@@ -1,0 +1,239 @@
+{
+ "run": "v18",
+ "n": 19,
+ "table recall": 0.895,
+ "table precision": 0.882,
+ "questions": [
+  {
+   "id": "SQL-001",
+   "gold": [
+    "employees"
+   ],
+   "used": [
+    "employees"
+   ],
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  {
+   "id": "SQL-002",
+   "gold": [
+    "employees",
+    "sites"
+   ],
+   "used": [
+    "employees",
+    "sites"
+   ],
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  {
+   "id": "SQL-003",
+   "gold": [
+    "departments",
+    "employees"
+   ],
+   "used": [
+    "departments",
+    "employees"
+   ],
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  {
+   "id": "SQL-004",
+   "gold": [
+    "employees",
+    "job_positions",
+    "salaries"
+   ],
+   "used": [
+    "employees",
+    "job_positions",
+    "salaries",
+    "salary_grid"
+   ],
+   "recall": 1.0,
+   "precision": 0.75
+  },
+  {
+   "id": "SQL-005",
+   "gold": [
+    "leave_requests"
+   ],
+   "used": [
+    "leave_requests"
+   ],
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  {
+   "id": "SQL-006",
+   "gold": [
+    "departments",
+    "employees",
+    "leave_requests"
+   ],
+   "used": [
+    "departments",
+    "employees",
+    "leave_requests"
+   ],
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  {
+   "id": "SQL-007",
+   "gold": [
+    "employees"
+   ],
+   "used": [
+    "employees"
+   ],
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  {
+   "id": "SQL-008",
+   "gold": [
+    "leave_balances"
+   ],
+   "used": [
+    "leave_balances"
+   ],
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  {
+   "id": "SQL-009",
+   "gold": [
+    "employees"
+   ],
+   "used": [
+    "employees"
+   ],
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  {
+   "id": "SQL-010",
+   "gold": [
+    "employees",
+    "leave_requests"
+   ],
+   "used": [
+    "employees",
+    "leave_requests"
+   ],
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  {
+   "id": "SQL-011",
+   "gold": [
+    "job_postings"
+   ],
+   "used": [
+    "job_postings"
+   ],
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  {
+   "id": "SQL-012",
+   "gold": [
+    "employees",
+    "job_positions",
+    "salaries",
+    "salary_grid"
+   ],
+   "used": [
+    "employees",
+    "job_positions",
+    "salaries",
+    "salary_grid"
+   ],
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  {
+   "id": "SQL-013",
+   "gold": [
+    "employees"
+   ],
+   "used": [
+    "employees"
+   ],
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  {
+   "id": "SQL-014",
+   "gold": [
+    "departments",
+    "job_postings"
+   ],
+   "used": [
+    "departments",
+    "job_postings"
+   ],
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  {
+   "id": "HYB-001",
+   "gold": [
+    "employees"
+   ],
+   "used": [],
+   "recall": 0.0,
+   "precision": 0
+  },
+  {
+   "id": "HYB-002",
+   "gold": [
+    "employees",
+    "job_positions"
+   ],
+   "used": [],
+   "recall": 0.0,
+   "precision": 0
+  },
+  {
+   "id": "OVR-001",
+   "gold": [
+    "salary_grid"
+   ],
+   "used": [
+    "salary_grid"
+   ],
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  {
+   "id": "OVR-002",
+   "gold": [
+    "employees"
+   ],
+   "used": [
+    "employees"
+   ],
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  {
+   "id": "LRN-001b",
+   "gold": [
+    "departments",
+    "employees"
+   ],
+   "used": [
+    "departments",
+    "employees"
+   ],
+   "recall": 1.0,
+   "precision": 1.0
+  }
+ ]
+}

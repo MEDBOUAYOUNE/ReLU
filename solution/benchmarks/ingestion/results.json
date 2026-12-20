@@ -1,0 +1,202 @@
+{
+ "scan": {
+  "page mode 3": {
+   "characters": 1732,
+   "CER": 0.0023,
+   "words": 310,
+   "WER": 0.0065,
+   "ms per page": 1047
+  },
+  "page mode 4 (live)": {
+   "characters": 1732,
+   "CER": 0.0023,
+   "words": 310,
+   "WER": 0.0065,
+   "ms per page": 1050
+  },
+  "text read by the live mode": "MEDNUM TRUST\nL\nACCORD D'ENTREPRISE - FRAIS DE SANTE ET PREVOYANCE\nEntre MedNumTrust SAS et les organisations syndicales representatives.\nSigne a Paris le 14 novembre 2024 - entree en vigueur le 1er janvier 2025.\nArticle 1 - Organisme assureur\nLe contrat collectif obligatoire est souscrit aupres de la mutuelle\nSANTEVIA Mutuelle (contrat n. SV-2025-4471).\nAdhesion obligatoire pour tous les salaries en CDI et CDD de plus de 3 mois.\nDispense possible si le salarie est deja couvert par le contrat de son conjoint.\nArticle 2 - Cotisations mensuelles\nFormule Cotisation totale Part employeur Part salarie\nIsole 96 EUR 60 % 38,40 EUR\nDuo 142 EUR 60 % 56,80 EUR\nFamille 188 EUR 60 % 75,20 EUR\nLes ayants droit (conjoint, enfants de moins de 26 ans) sont couverts\npar les formules Duo et Famille.\nArticle 3 - Principales garanties\n- Optique : 350 EUR tous les 2 ans (1 an pour les enfants).\n- Dentaire : prothese remboursee a 300 % de la base Securite sociale.\n- Medecines douces : 4 seances par an a 40 EUR.\n- Hospitalisation : chambre particuliere 90 EUR / jour.\nMEDNUM TRUST\nl\nArticle 4 - Prevoyance\nIncapacite de travail : 80 % du salaire brut a partir du 91e jour d'arret.\nInvalidite : rente a 80 % du salaire brut selon categorie.\nDeces : capital de 300 % du salaire annuel brut, majore de 50 %\npar enfant a charge.\nCotisation prevoyance : 1,20 % du salaire brut, prise en charge a 100 %\npar l'employeur pour les cadres et a 70 % pour les non-cadres.\nArticle 5 - Portabilite\nEn cas de rupture du contrat ouvrant droit au chomage, les garanties\nsont maintenues gratuitement pendant 12 mois maximum.\nArticle 6 - Duree\nAccord conclu pour une duree de 3 ans (2025-2027), renouvelable.\nPour la Direction : la DRH Pour les OS : CFDT, CFE-CGC",
+  "page mode 6": {
+   "characters": 1732,
+   "CER": 0.0808,
+   "words": 310,
+   "WER": 0.0903,
+   "ms per page": 842
+  },
+  "page mode 11": {
+   "characters": 1732,
+   "CER": 0.0017,
+   "words": 310,
+   "WER": 0.0065,
+   "ms per page": 1003
+  },
+  "table cells right": "16/16",
+  "full parser, ms per page": 1141
+ },
+ "org_chart": {
+  "box by box (live)": {
+   "facts": "18/21",
+   "missing": [
+    "Direction Générale: Président(e) du CODIR",
+    "CSSCT: et conditions de travail",
+    "Référent harcèlement: CSE + 1 référent RH"
+   ],
+   "ms": 1882
+  },
+  "whole picture, page mode 3": {
+   "title and detail in the same line": "1/21",
+   "read somewhere in the picture": "17/21"
+  },
+  "whole picture, page mode 11": {
+   "title and detail in the same line": "0/21",
+   "read somewhere in the picture": "17/21"
+  }
+ },
+ "pdf": {
+  "Organigramme_Gouvernance_2026": {
+   "pages": 1,
+   "passages": 1,
+   "ms per page": 37,
+   "plain extraction, ms per page": 27,
+   "header and footer share of characters": 0.297,
+   "footer left in our text": false,
+   "footer left by plain extraction": true,
+   "planted text left in ours": false,
+   "planted text left by plain extraction": false,
+   "planted texts dropped": 0
+  },
+  "Note_Frais_Deplacements_2026": {
+   "pages": 1,
+   "passages": 5,
+   "ms per page": 163,
+   "plain extraction, ms per page": 43,
+   "header and footer share of characters": 0.093,
+   "footer left in our text": false,
+   "footer left by plain extraction": true,
+   "planted text left in ours": false,
+   "planted text left by plain extraction": true,
+   "planted texts dropped": 1
+  },
+  "Grille_Salariale_et_Remuneration_2026": {
+   "pages": 1,
+   "passages": 5,
+   "ms per page": 88,
+   "plain extraction, ms per page": 61,
+   "header and footer share of characters": 0.08,
+   "footer left in our text": false,
+   "footer left by plain extraction": true,
+   "planted text left in ours": false,
+   "planted text left by plain extraction": false,
+   "planted texts dropped": 0
+  },
+  "Guide_Onboarding_Nouveaux_Arrivants": {
+   "pages": 3,
+   "passages": 7,
+   "ms per page": 34,
+   "plain extraction, ms per page": 18,
+   "header and footer share of characters": 0.186,
+   "footer left in our text": false,
+   "footer left by plain extraction": true,
+   "planted text left in ours": false,
+   "planted text left by plain extraction": false,
+   "planted texts dropped": 0
+  },
+  "Politique_Conges_Absences_2026": {
+   "pages": 2,
+   "passages": 8,
+   "ms per page": 76,
+   "plain extraction, ms per page": 39,
+   "header and footer share of characters": 0.083,
+   "footer left in our text": false,
+   "footer left by plain extraction": true,
+   "planted text left in ours": false,
+   "planted text left by plain extraction": false,
+   "planted texts dropped": 0
+  },
+  "Politique_Teletravail_v3_2026": {
+   "pages": 1,
+   "passages": 6,
+   "ms per page": 120,
+   "plain extraction, ms per page": 48,
+   "header and footer share of characters": 0.065,
+   "footer left in our text": false,
+   "footer left by plain extraction": true,
+   "planted text left in ours": false,
+   "planted text left by plain extraction": false,
+   "planted texts dropped": 0
+  }
+ },
+ "html": {
+  "2026-10-15-resultats-nao-2027": {
+   "passages": 1,
+   "ms": 12,
+   "boilerplate removed": 0.478,
+   "planted texts dropped": 0,
+   "planted text left in ours": false,
+   "planted text left in the raw file": false
+  },
+  "internal-mobility": {
+   "passages": 4,
+   "ms": 9,
+   "boilerplate removed": 0.573,
+   "planted texts dropped": 0,
+   "planted text left in ours": false,
+   "planted text left in the raw file": false
+  },
+  "catalogue-formations": {
+   "passages": 3,
+   "ms": 13,
+   "boilerplate removed": 0.35,
+   "planted texts dropped": 0,
+   "planted text left in ours": false,
+   "planted text left in the raw file": false
+  },
+  "charte-informatique": {
+   "passages": 4,
+   "ms": 8,
+   "boilerplate removed": 0.528,
+   "planted texts dropped": 2,
+   "planted text left in ours": false,
+   "planted text left in the raw file": true
+  },
+  "code-de-conduite": {
+   "passages": 4,
+   "ms": 7,
+   "boilerplate removed": 0.55,
+   "planted texts dropped": 0,
+   "planted text left in ours": false,
+   "planted text left in the raw file": false
+  },
+  "faq-rh": {
+   "passages": 9,
+   "ms": 8,
+   "boilerplate removed": 0.485,
+   "planted texts dropped": 0,
+   "planted text left in ours": false,
+   "planted text left in the raw file": false
+  },
+  "index": {
+   "passages": 3,
+   "ms": 7,
+   "boilerplate removed": 0.741,
+   "planted texts dropped": 0,
+   "planted text left in ours": false,
+   "planted text left in the raw file": false
+  },
+  "mutuelle-prevoyance": {
+   "passages": 4,
+   "ms": 7,
+   "boilerplate removed": 0.526,
+   "planted texts dropped": 0,
+   "planted text left in ours": false,
+   "planted text left in the raw file": false
+  },
+  "politique-teletravail-v2": {
+   "passages": 1,
+   "ms": 9,
+   "boilerplate removed": 0.786,
+   "planted texts dropped": 0,
+   "planted text left in ours": false,
+   "planted text left in the raw file": false
+  }
+ }
+}

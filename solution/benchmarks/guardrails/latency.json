@@ -1,0 +1,13 @@
+{
+ "run": "v18",
+ "output check": {
+  "n": 43,
+  "median ms": 1.21,
+  "max ms": 3.11
+ },
+ "SQL validator": {
+  "n": 17,
+  "median ms": 1.11,
+  "max ms": 2.49
+ }
+}
