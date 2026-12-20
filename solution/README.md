@@ -6,13 +6,15 @@ An HR assistant that answers from the HR database and the policies, shows its so
 
 ## Start
 
-You need Docker and an internet connection. The first build downloads the models and takes about 15 minutes.
+You need Docker and an internet connection. The first build downloads the models and takes 15 to 20 minutes, more on a slow connection.
 
 ```
 cd solution
 cp .env.example .env        # then write ANTHROPIC_API_KEY (or LLM_API_KEY for Gemini) in .env
 docker compose up --build
 ```
+
+If a download fails, run the last command again: Docker keeps the steps that are finished.
 
 Everything is on http://127.0.0.1:8000. Without a key the bot still starts, but it only shows the closest passages.
 
