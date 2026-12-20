@@ -116,6 +116,8 @@ def _reply(message: str, session_id: str, employee_id: int, role: str, usage: di
                 else:
                     reason = str(e).splitlines()[0]
                     p = p | plan(message, employee_id, role, past, usage, terms, f"SQL: {p['sql']}\nError: {reason}", lang)
+                    if p["route"] == "refuse":
+                        return out | {"answer": say("refuse", lang), "refused": True}
             else:
                 out |= {"sql": checked.sql, "sql_result": result}
                 parts.append(say("future", lang) if in_the_future(p["question"], result) else present(result, p["sentence"], lang))

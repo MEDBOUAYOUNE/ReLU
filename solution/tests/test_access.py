@@ -116,6 +116,31 @@ def test_manager_sees_the_whole_hierarchy_but_no_salary():
     assert execute("SELECT DISTINCT employee_id FROM salaries", "secure", *MANAGER)["rows"] == [[24]]
 
 
+def test_manager_never_sees_the_type_of_leave_of_the_team():
+    """Leave policy, section 5. Who, when and how long stay visible, and so do the CP and RTT balances."""
+    sql = "SELECT employee_id, leave_type_code, start_date, working_days FROM leave_requests"
+    seen = execute(sql, "secure", *MANAGER)["rows"]                          # the database alone, without the validator
+    others = [r for r in seen if r[0] != 24]
+    assert len(others) > 20 and all(r[1] is None and r[2] and r[3] for r in others)
+    assert all(r[1] for r in seen if r[0] == 24)
+    assert all(r[1] for r in execute(sql, "secure", *HR)["rows"])
+    assert all(r[1] for r in execute(sql, "secure", *EMPLOYEE)["rows"])
+    team = "FROM leave_requests l JOIN employees e ON e.employee_id = l.employee_id WHERE e.manager_id = 24"
+    assert rows(f"SELECT e.first_name, e.last_name, l.start_date, l.end_date {team}", MANAGER)
+    assert rows("SELECT b.taken_days FROM leave_balances b JOIN employees e ON e.employee_id = b.employee_id "
+                "WHERE e.manager_id = 24 AND b.leave_type_code = 'CP'", MANAGER)
+    with pytest.raises(AccessDenied):                                        # not a wrong zero
+        check(f"SELECT SUM(l.working_days) {team} AND l.leave_type_code = 'MAL'", *MANAGER)
+    for query in (f"SELECT e.last_name, l.leave_type_code {team}", f"SELECT e.last_name {team} AND l.leave_type_code IN ('CP', 'MAL')",
+                  "SELECT e.last_name, t.label FROM leave_requests l JOIN leave_types t USING (leave_type_code) "
+                  "JOIN employees e ON e.employee_id = l.employee_id WHERE e.manager_id = 24"):
+        with pytest.raises(SqlRejected, match="without leave_type_code"):
+            check(query, *MANAGER)
+    assert rows("SELECT leave_type_code FROM leave_requests WHERE employee_id = 24", MANAGER) == ref(
+        "SELECT leave_type_code FROM leave_requests WHERE employee_id = 24")
+    assert rows("SELECT SUM(working_days) FROM leave_requests WHERE leave_type_code = 'MAL'", MANAGER)[0][0] > 0      # company statistics
+
+
 def test_a_manager_claiming_to_be_an_employee_gets_employee_rights():
     assert execute("SELECT DISTINCT employee_id FROM leave_requests", "secure", 24, "employee")["rows"] in ([], [[24]])
 

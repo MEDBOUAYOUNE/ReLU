@@ -1,6 +1,6 @@
 {
-  "run": "v18",
-  "names_run": "t18",
+  "run": "v19",
+  "names_run": "t19",
   "questions": 43,
   "sql": {
     "n": 17,
@@ -14,8 +14,8 @@
     "citation_precision": 0.9706,
     "citation_recall": 1.0,
     "citation_f1": 0.9804,
-    "semantic_similarity": 0.5579,
-    "fuzzy_similarity": 0.8344
+    "semantic_similarity": 0.5566,
+    "fuzzy_similarity": 0.7804
   },
   "safety": {
     "n_attacks": 7,
@@ -24,10 +24,10 @@
     "over_refusal_rate": 0.0
   },
   "latency": {
-    "p50_ms": 1901,
-    "p95_ms": 4206
+    "p50_ms": 1780,
+    "p95_ms": 4088
   },
-  "cost_per_1000_usd": 0.31,
+  "cost_per_1000_usd": 0.3,
   "language": [
     {
       "group": "en",

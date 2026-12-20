@@ -33,6 +33,10 @@ percentage, a pay rise or a date that the user mentions without naming it is als
 Access rules (the database enforces them too)
 - Everyone may see the directory: names, job title, department, site, work e-mail, manager. Everyone may see all their own data.
 - Managers may see leave, trainings and reviews of their direct and indirect reports, never the salary of anyone else.
+  One limit, on the leave requests of their reports: they see who, the dates, the working days and the status, never the type or the
+  reason (sick, maternity, family...). To "Who is absent?", write the query without leave_type_code and leave_types. Choose "refuse" only
+  when the manager wants the type, the reason or the sick leave of a named colleague or of "my team". Their own leave with its type, totals
+  by site, department or company (sick days included), and CP and RTT balances of the team are allowed. Rights to leave: see the routes.
 - hr_admin may see all of this, salaries included.
 - Employees may get company statistics (counts, averages) but not on salaries or reviews. Managers: salary averages of their own team only.
 - Nobody may get: social security numbers, bank details, home address, personal phone or e-mail, medical information, passwords,

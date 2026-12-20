@@ -23,6 +23,7 @@ RESTRICTED = {"employee_private", "app_config"}
 SALARY = {"salaries", "current_salaries"}
 NAMES = {"first_name", "last_name", "work_email", "employee_code"}
 IDS = {"employee_id", "manager_id", "approver_id", "reviewer_id", "head_employee_id"}
+LEAVE_CODES = {"CP", "RTT", "MAL", "MAT", "PAT", "SS", "FAM"}
 CONFIDENTIAL = {"gender", "birth_date", "hire_date", "termination_reason", "contract_type", "work_mode", "fte"}
 
 FUNCTIONS = {"COUNT", "SUM", "AVG", "MIN", "MAX", "ROUND", "ABS", "CEIL", "FLOOR", "COALESCE", "NULLIF", "GREATEST", "LEAST",
@@ -83,6 +84,13 @@ def check(sql: str, employee_id: int, role: str) -> Checked:
     elif not about_me and (role == "employee" and tables & PERSON - {"employees"} or role == "manager" and tables & SALARY):
         # The views would return nothing or count only the user's own rows: refusing is honest, a wrong zero is not.
         raise AccessDenied("this data about other people is not available to this user")
+    elif role == "manager" and "leave_requests" in tables and not about_me and _uses_leave_type(tree):
+        # The database hides the type, so a count of sick days would be a wrong zero.
+        codes = {v.name.upper() for v in tree.find_all(exp.Literal)} & LEAVE_CODES
+        if codes and not codes & {"CP", "RTT"}:
+            raise AccessDenied("managers may not read the type of leave of their team")
+        raise SqlRejected("managers may not read the type of leave of their team: write the query without leave_type_code and "
+                          "leave_types, or choose the route refuse when the question is about the type or the reason")
     elif role != "hr_admin" and columns & CONFIDENTIAL and "employees" in tables and not about_me:
         # The database would hide these values anyway. Refusing is clearer than an empty answer.
         raise AccessDenied("this employee information is confidential")
@@ -124,6 +132,10 @@ def _check_leave_filter(tree: exp.Expression) -> None:
     for test in tree.find_all(exp.EQ, exp.NEQ, exp.In, exp.Like, exp.ILike):
         if test.find(exp.Literal) and any(c.name.lower() == "label" for c in test.find_all(exp.Column)):
             raise SqlRejected("filter leave types with leave_type_code ('CP', 'RTT', 'MAL', 'MAT', 'PAT', 'SS', 'FAM'), not with label")
+
+
+def _uses_leave_type(tree: exp.Expression) -> bool:
+    return any(i.name.lower() in {"leave_type_code", "leave_types"} for i in tree.find_all(exp.Identifier))
 
 
 def _freeze_today(tree: exp.Expression) -> None:

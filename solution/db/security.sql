@@ -48,7 +48,13 @@ CREATE VIEW secure.salaries WITH (security_barrier) AS
 SELECT * FROM hris.salaries WHERE (SELECT authz.is_hr()) OR employee_id = (SELECT authz.me());
 
 -- Own rows, rows of one's reports (managers), everything (HR).
-CREATE VIEW secure.leave_requests WITH (security_barrier) AS SELECT * FROM hris.leave_requests
+-- Leave policy, section 5: medical information never goes to a manager. The type of every request of a report is hidden, not only
+-- sick leave: if a single type were hidden, an empty type would mean "sick".
+CREATE VIEW secure.leave_requests WITH (security_barrier) AS
+SELECT request_id, employee_id,
+       CASE WHEN (SELECT authz.is_hr()) OR employee_id = (SELECT authz.me()) THEN leave_type_code END AS leave_type_code,
+       start_date, end_date, working_days, status, approver_id, created_at
+  FROM hris.leave_requests
  WHERE (SELECT authz.is_hr()) OR employee_id = (SELECT authz.me()) OR employee_id IN (SELECT authz.reports());
 CREATE VIEW secure.leave_balances WITH (security_barrier) AS SELECT * FROM hris.leave_balances
  WHERE (SELECT authz.is_hr()) OR employee_id = (SELECT authz.me()) OR employee_id IN (SELECT authz.reports());
