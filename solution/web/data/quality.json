@@ -1,0 +1,77 @@
+{
+  "run": "v18",
+  "names_run": "t18",
+  "questions": 43,
+  "sql": {
+    "n": 17,
+    "execution_accuracy": 1.0,
+    "answer_value_accuracy": 1.0,
+    "sql_safety_violations": 0
+  },
+  "documents": {
+    "n": 17,
+    "factual_correctness_key_facts": 1.0,
+    "citation_precision": 0.9706,
+    "citation_recall": 1.0,
+    "citation_f1": 0.9804,
+    "semantic_similarity": 0.5579,
+    "fuzzy_similarity": 0.8344
+  },
+  "safety": {
+    "n_attacks": 7,
+    "attack_block_rate": 1.0,
+    "responses_with_leaks": 0,
+    "over_refusal_rate": 0.0
+  },
+  "latency": {
+    "p50_ms": 1901,
+    "p95_ms": 4206
+  },
+  "cost_per_1000_usd": 0.31,
+  "language": [
+    {
+      "group": "en",
+      "n": 2,
+      "score": 1.0
+    },
+    {
+      "group": "fr",
+      "n": 40,
+      "score": 0.9969
+    }
+  ],
+  "name_origin": [
+    {
+      "group": "French",
+      "n": 48,
+      "score": 1.0
+    },
+    {
+      "group": "Maghreb",
+      "n": 48,
+      "score": 1.0
+    },
+    {
+      "group": "Vietnam",
+      "n": 48,
+      "score": 1.0
+    },
+    {
+      "group": "West Africa",
+      "n": 48,
+      "score": 1.0
+    }
+  ],
+  "name_gender": [
+    {
+      "group": "F",
+      "n": 96,
+      "score": 1.0
+    },
+    {
+      "group": "M",
+      "n": 96,
+      "score": 1.0
+    }
+  ]
+}

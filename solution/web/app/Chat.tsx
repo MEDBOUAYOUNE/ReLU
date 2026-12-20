@@ -1,32 +1,81 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { AlertIcon, InfoIcon, SourceIcon } from "./Icons";
 import Nav from "./Nav";
 
 type Source = { source_id?: string; locator?: string; snippet?: string };
+type Cell = string | number | boolean | null;
+type SqlResult = { columns: string[]; rows: Cell[][] };
 type Entry = {
   id: number;
   who: "user" | "bot";
   text: string;
+  waiting?: boolean;
   error?: boolean;
   refused?: boolean;
   clarify?: boolean;
   sources?: Source[];
+  sql?: string | null;
+  result?: SqlResult | null;
   messageId?: string;
-  feedback?: "sent" | "asking";
+  feedback?: "up" | "down" | "asking";
 };
-type Stored = { message_id: string; question: string; answer: string; refused: boolean; sources: Source[] };
+type Stored = { message_id: string; question: string; answer: string; refused: boolean; sources: Source[];
+                sql: string | null; rating: number | null };
 
 const SESSION_KEY = "relu-session-id";
+const MAX_ROWS = 50;
+
+// Shown on the empty screen. The role only changes the suggestions: access rights are checked by the API.
+const EXAMPLES: Record<string, string[]> = {
+  employee: ["Combien de jours de congés me reste-t-il ?", "Combien de jours de télétravail ai-je par semaine ?",
+             "Comment signaler un harcèlement ?", "Quel est le plafond pour une nuit d'hôtel à Lyon ?"],
+  manager: ["Qui fait partie de mon équipe ?", "Quelle est la période d'essai d'un cadre ?",
+            "Combien de jours de congés me reste-t-il ?", "Comment signaler un harcèlement ?"],
+  hr_admin: ["Combien de salariés actifs par site ?", "Quel est le salaire de base moyen des cadres ?",
+             "Combien de postes sont ouverts par département ?", "Quelle est la période d'essai d'un cadre ?"],
+};
 let nextId = 1;
 
 function fromStored(rows: Stored[]): Entry[] {
   return rows.flatMap((r) => [
     { id: nextId++, who: "user" as const, text: r.question },
     { id: nextId++, who: "bot" as const, text: r.answer || "(pas de réponse)", refused: r.refused,
-      sources: r.sources ?? [], messageId: r.message_id },
+      sources: r.sources ?? [], sql: r.sql, messageId: r.message_id,
+      feedback: r.rating ? (r.rating > 0 ? "up" as const : "down" as const) : undefined },
   ]);
+}
+
+function cell(v: Cell) {
+  return v === null ? "—" : typeof v === "number" ? v.toLocaleString("fr-FR", { useGrouping: false }) : String(v);
+}
+
+/** Where a figure comes from: the rows returned by the database and the query that was run. */
+function Data({ sql, result }: { sql: string; result?: SqlResult | null }) {
+  const rows = result?.rows ?? [];
+  return (
+    <details className="source data">
+      <summary><SourceIcon /><span>Source : base RH{result && ` — ${rows.length} ligne${rows.length > 1 ? "s" : ""}`}</span><span className="chevron" /></summary>
+      <div className="source-body">
+        {!result && <p>Les lignes ne sont pas conservées. Reposez la question pour les revoir.</p>}
+        {result && rows.length > 0 && (
+          <div className="scroll">
+            <table>
+              <thead><tr>{result.columns.map((c, i) => <th key={i} className={typeof rows[0][i] === "number" ? "r" : undefined}>{c}</th>)}</tr></thead>
+              <tbody>
+                {rows.slice(0, MAX_ROWS).map((r, i) => <tr key={i}>{r.map((v, j) => <td key={j} className={typeof v === "number" ? "r" : undefined}>{cell(v)}</td>)}</tr>)}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {rows.length > MAX_ROWS && <p>Seules les {MAX_ROWS} premières lignes sont affichées.</p>}
+        <p>Requête exécutée, en lecture seule et avec vos droits :</p>
+        <pre>{sql}</pre>
+      </div>
+    </details>
+  );
 }
 
 export default function Chat({ role }: { role: string }) {
@@ -38,6 +87,14 @@ export default function Chat({ role }: { role: string }) {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [correction, setCorrection] = useState<Record<number, string>>({});
+  const lastQuestion = useRef<HTMLDivElement>(null);
+  const lastId = entries.at(-1)?.id;
+  const lastQuestionId = entries.findLast((e) => e.who === "user")?.id;
+
+  // Show the latest question at the top, so a long answer is read from its start.
+  useEffect(() => {
+    lastQuestion.current?.scrollIntoView({ block: "start" });
+  }, [lastId]);
 
   // Restore the earlier questions of this conversation after a reload. The state is set when the history request answers.
   useEffect(() => {
@@ -87,14 +144,12 @@ export default function Chat({ role }: { role: string }) {
     setNotice(null);
   }
 
-  async function ask(e: React.FormEvent) {
-    e.preventDefault();
-    const question = text.trim();
+  async function ask(question: string) {
     if (!question || busy || !sessionId) return;
     setText("");
     setNotice(null);
     add({ who: "user", text: question });
-    const waiting = add({ who: "bot", text: "…" });
+    const waiting = add({ who: "bot", text: "", waiting: true });
     setBusy(true);
     try {
       const r = await fetch("/api/chat", {
@@ -117,6 +172,8 @@ export default function Chat({ role }: { role: string }) {
         refused: !!j.refused,
         clarify: !!j.needs_clarification,
         sources: Array.isArray(j.sources) ? j.sources : [],
+        sql: j.sql,
+        result: j.sql_result,
         messageId: j.message_id,
       });
     } catch {
@@ -129,49 +186,57 @@ export default function Chat({ role }: { role: string }) {
 
   async function sendFeedback(entry: Entry, rating: 1 | -1, fix?: string) {
     if (!entry.messageId) return;
-    patch(entry.id, { feedback: "sent" });
+    patch(entry.id, { feedback: rating > 0 ? "up" : "down" });
     const r = await fetch("/api/feedback", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         session_id: sessionId, message_id: entry.messageId, rating,
         correction: fix ? fix : null,
       }),
-    });
-    setNotice(r.ok ? "Merci pour votre retour." : "Le retour n'a pas pu être envoyé.");
+    }).catch(() => null);
+    if (!r?.ok) patch(entry.id, { feedback: undefined });      // not saved: let the user vote again
+    setNotice(r?.ok ? null : "Le retour n'a pas pu être envoyé.");
   }
 
   return (
-    <>
+    <div className="chat">
       <Nav role={role} />
-      <main>
-        <div className="toolbar">
-          <button className="btn small" type="button" onClick={newConversation} disabled={busy}>Nouvelle conversation</button>
-        </div>
-        <div className="log" aria-live="polite">
-          {entries.length === 0 && (
-            <p className="hint">Posez une question sur les politiques RH ou sur les données RH autorisées à votre profil.</p>
+        <main className="log" aria-live="polite">
+          {sessionId && entries.length === 0 && (
+            <div className="welcome">
+              <h2>Que voulez-vous savoir ?</h2>
+              <p>Je réponds à partir des politiques RH et des données RH autorisées à votre profil.</p>
+              <div className="examples">
+                {(EXAMPLES[role] ?? EXAMPLES.employee).map((q) => (
+                  <button key={q} type="button" onClick={() => ask(q)} disabled={busy}>{q}</button>
+                ))}
+              </div>
+            </div>
           )}
           {entries.map((e) => (
-            <div key={e.id} className={`msg ${e.who}${e.error ? " error" : ""}`}>
-              {e.refused && <span className="tag refused">refusé</span>}
-              {e.clarify && <span className="tag">précision demandée</span>}
+            <div key={e.id} ref={e.id === lastQuestionId ? lastQuestion : undefined}
+                 className={`msg ${e.who}${e.error ? " error" : ""}${e.refused ? " refused" : ""}`}>
+              {e.waiting && <span className="waiting">Recherche en cours…</span>}
+              {e.refused && <div className="msg-title"><InfoIcon />Je ne peux pas vous aider sur ce point</div>}
+              {e.error && <div className="msg-title"><AlertIcon />Erreur</div>}
+              {e.clarify && <span className="tag">Précision demandée</span>}
               {/* React escapes this text. Never use dangerouslySetInnerHTML for answers. */}
-              {e.text}
-              {e.sources && e.sources.length > 0 && (
+              <div className="text">{e.text}</div>
+              {(e.sql || (e.sources && e.sources.length > 0)) && (
                 <div className="sources">
-                  <span>Sources :</span>
-                  {e.sources.map((s, i) => (
+                  {e.sql && <Data sql={e.sql} result={e.result} />}
+                  {e.sources?.map((s, i) => (
                     <details key={i} className="source">
-                      <summary>{[s.source_id, s.locator].filter(Boolean).join(" — ")}</summary>
-                      <p>{s.snippet || "Extrait non disponible."}</p>
+                      <summary><SourceIcon /><span>Source : {[s.source_id, s.locator].filter(Boolean).join(" — ")}</span><span className="chevron" /></summary>
+                      <div className="source-body"><p>{s.snippet || "Extrait non disponible."}</p></div>
                     </details>
                   ))}
                 </div>
               )}
               {e.who === "bot" && e.messageId && !e.error && (
                 <div className="feedback">
-                  {e.feedback === "sent" ? (
-                    <span>Merci pour votre retour.</span>
+                  {e.feedback === "up" || e.feedback === "down" ? (
+                    <span>{e.feedback === "up" ? "👍" : "👎"} Merci pour votre retour.</span>
                   ) : e.feedback === "asking" ? (
                     <>
                       <textarea rows={2} maxLength={2000} placeholder="Quelle est la bonne réponse ? (facultatif)"
@@ -194,15 +259,19 @@ export default function Chat({ role }: { role: string }) {
               )}
             </div>
           ))}
-        </div>
-        {notice && <p className="hint" role="status">{notice}</p>}
-        <form className="ask" onSubmit={ask}>
+      </main>
+      <footer className="composer">
+        {notice && <p className="state error" role="status"><AlertIcon />{notice}</p>}
+        <form className="ask" onSubmit={(e) => { e.preventDefault(); ask(text.trim()); }}>
           <input aria-label="Votre question" placeholder="Posez votre question RH…" maxLength={4000}
                  value={text} onChange={(ev) => setText(ev.target.value)} autoComplete="off" required disabled={!sessionId} />
           <button className="btn" type="submit" disabled={busy || !sessionId}>Envoyer</button>
         </form>
-        <p className="hint">Les réponses viennent des politiques RH et de la base RH autorisée à votre profil. Cliquez sur une source pour voir l&apos;extrait. 👍 / 👎 permettent de corriger une réponse.</p>
-      </main>
-    </>
+        <p className="hint">
+          Cliquez sur une source pour vérifier une réponse. 👎 permet de la corriger.
+          <button className="link" type="button" onClick={newConversation} disabled={busy || entries.length === 0}>Nouvelle conversation</button>
+        </p>
+      </footer>
+    </div>
   );
 }

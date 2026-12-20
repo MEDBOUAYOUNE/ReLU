@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { AlertIcon, Symbol } from "../Icons";
 
 export default function LoginForm() {
   const router = useRouter();
@@ -41,7 +42,8 @@ export default function LoginForm() {
 
   return (
     <form className="card login" onSubmit={submit} aria-describedby={error ? "login-error" : undefined}>
-      <h1 style={{ fontSize: 20, margin: "0 0 8px" }}>Connexion</h1>
+      <div className="brandline"><Symbol /><h1>Assistant RH <small>MedNumTrust</small></h1></div>
+      <h2>Connexion</h2>
       <label>Numéro de salarié
         <input type="number" inputMode="numeric" min={1} required value={employeeId}
                onChange={(e) => setEmployeeId(e.target.value)} autoComplete="username" />
@@ -50,7 +52,7 @@ export default function LoginForm() {
         <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)}
                autoComplete="current-password" maxLength={200} />
       </label>
-      {error && <p id="login-error" className="error" role="alert">{error}</p>}
+      {error && <p id="login-error" className="state warn" role="alert"><AlertIcon />{error}</p>}
       <button className="btn" type="submit" disabled={busy}>{busy ? "Connexion…" : "Se connecter"}</button>
     </form>
   );
